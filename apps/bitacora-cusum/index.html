@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="es" data-mode="shared">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bitácora personal de procedimientos de anestesiología con curva de aprendizaje CUSUM. Los registros se guardan solo en tu dispositivo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bitácora">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<style>:root{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}</style>
+<title>Bitácora de anestesiología</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Diseño: herramienta de trabajo en una columna, pestañas arriba, verde azulado sobrio, estado de la nube junto a los contadores. */
+:root{--bg:#f2f5f7;--card:#fff;--ink:#14212b;--mute:#5b6b78;--line:#d5dde3;--acc:#0f766e;--onacc:#fff;--bad:#b42318;--ok:#15803d;--warn:#b45309;--soft:#e7f1f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a22;--card:#16252f;--ink:#e6edf2;--mute:#9db0bd;--line:#2a3e4b;--acc:#4fd1c5;--onacc:#06201e;--bad:#f87171;--ok:#4ade80;--warn:#fbbf24;--soft:#1b3a3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a22;--card:#16252f;--ink:#e6edf2;--mute:#9db0bd;--line:#2a3e4b;--acc:#4fd1c5;--onacc:#06201e;--bad:#f87171;--ok:#4ade80;--warn:#fbbf24;--soft:#1b3a3a;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#chips{display:contents}
+.chip{background:var(--soft);border-radius:99px;padding:3px 12px;font-size:13px}.chip b{font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:6px}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mute);padding:10px 14px;font-weight:500;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 14px;padding:12px 0 0;min-width:0}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{padding:0;font-weight:600;font-size:14px;color:var(--acc);float:left;width:100%;margin-bottom:10px}
+legend+*{clear:both}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.wide{grid-column:1/-1}.pair{display:flex;gap:6px}.pair input{flex:1;min-width:0}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;max-width:100%}
+input:not([type=checkbox]):not([type=radio]),select{width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{cursor:pointer;background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:500}
+button:disabled{opacity:.6;cursor:default}
+button.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+button.mini{padding:2px 8px;font-size:13px;margin-top:6px}
+.ck{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--ink)}.ck input{width:auto}
+.seg{display:flex;position:relative}.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{flex:1;text-align:center;margin:0;padding:8px 10px;border:1px solid var(--line);color:var(--ink);cursor:pointer;background:var(--bg)}
+.seg label:nth-of-type(1){border-radius:6px 0 0 6px}.seg label:nth-of-type(2){border-radius:0 6px 6px 0;border-left:0}
+.seg input:checked+label.o{background:var(--ok);color:#fff;border-color:var(--ok)}
+.seg input:checked+label.x{background:var(--bad);color:#fff;border-color:var(--bad)}
+.seg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:1px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--mute)}
+.status{font-weight:600;margin:0 0 12px}
+.f{color:var(--bad)}.s{color:var(--ok)}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.ih{display:flex;justify-content:space-between;gap:8px;align-items:center}.ih b{font-weight:600}
+.badge{font-size:12px;font-weight:600;padding:1px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.m1{font-size:13px;color:var(--mute)}.m2{font-size:14px;margin:2px 0 0}
+svg{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--mute)}
+textarea{width:100%;min-height:90px;font-family:ui-monospace,monospace;font-size:12px}
+.ok{color:var(--ok);font-size:14px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.top h1{margin:0}
+.xl{display:inline-flex;align-items:center;gap:6px;padding:8px 14px}
+.xl svg{width:16px;height:16px;flex:none}
+#msgTop:empty{display:none}
+#msgTop{margin:-6px 0 12px}
+.banner{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.banner span{min-width:0}
+.bbtn{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{display:flex;gap:8px;flex-wrap:wrap}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--mute);font-size:13px}
+details[open] summary{margin-bottom:10px}
+.backlink{display:inline-block;font-size:13px;color:var(--mute);text-decoration:none;margin:0 0 8px}
+.backlink:hover,.backlink:focus-visible{color:var(--acc);text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<a class="backlink" href="../../">← Mis apps y plantillas</a>
+<div class="top"><h1>Bitácora de anestesiología</h1><div class="tbtn"><button type="button" class="sec" id="installBtn" hidden>Instalar app</button><button type="button" class="xl" id="xlTop"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10"/></svg>Descargar Excel</button></div></div>
+<div class="chips"><span id="chips"></span><span class="chip" id="cloudChip"><span class="dot" id="cloudDot"></span><span id="cloudTxt">Este dispositivo</span></span></div>
+<div class="banner" id="migBanner" hidden><span id="migTxt"></span><button type="button" id="migBtn">Subir a la nube</button></div>
+<div class="banner" id="authBanner" hidden><span id="authTxt"></span><button type="button" id="authGo">Iniciar sesión</button></div>
+<div class="banner" id="bkBanner" hidden><span id="bkTxt"></span><span class="bbtn"><button type="button" id="bkBtn">Descargar Excel</button><button type="button" class="sec" id="bkLater">Más tarde</button></span></div>
+<p class="note" id="msgTop" role="status"></p>
+<nav role="tablist" aria-label="Secciones">
+<button role="tab" data-tab="reg" aria-selected="true">Registrar</button>
+<button role="tab" data-tab="curva" aria-selected="false">Curva CUSUM</button>
+<button role="tab" data-tab="lista" aria-selected="false">Mis registros</button>
+<button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
+</nav>
+
+<section id="t-reg">
+<form id="form" autocomplete="off">
+<fieldset><legend>1 · Caso</legend>
+<div class="grid">
+<div><label for="fDate">Fecha</label><input id="fDate" type="date" required></div>
+<div><label for="fTime">Hora</label><input id="fTime" type="time"></div>
+<div><label for="fRot">Rotación / especialidad</label><input id="fRot" list="rotList" placeholder="Ej. Ortopedia"></div>
+<div><label for="fSv">Supervisor</label><input id="fSv" list="supList" placeholder="Nombre del supervisor"></div>
+</div>
+</fieldset>
+<fieldset><legend>2 · Paciente</legend>
+<div class="grid">
+<div><label for="fAge">Edad</label><div class="pair"><input id="fAge" type="number" min="0" max="120" inputmode="numeric"><select id="fAgeU" style="width:auto" aria-label="Unidad de edad"><option>años</option><option>meses</option><option>días</option></select></div></div>
+<div><label for="fSex">Sexo</label><select id="fSex"><option value=""></option><option>Femenino</option><option>Masculino</option><option>Otro</option></select></div>
+<div><label for="fAsa">ASA</label><select id="fAsa"><option value=""></option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>VI</option></select><label class="ck"><input type="checkbox" id="fAsaE"> Urgencia (E)</label></div>
+<div class="wide"><label for="fDx">Diagnóstico</label><input id="fDx" placeholder="Diagnóstico o cirugía"></div>
+</div>
+</fieldset>
+<fieldset><legend>3 · Anestesia y procedimiento</legend>
+<div class="grid">
+<div><label for="fTipo">Tipo de anestesia</label><select id="fTipo"><option value=""></option><option>General</option><option>Neuroaxial</option><option>Bloqueo periférico</option><option>Combinada (general + regional)</option><option>Sedación</option><option>Local con monitoreo</option><option>Otra</option></select></div>
+<div class="wide"><label for="fProc">Procedimiento realizado</label><select id="fProc" required></select></div>
+<div><label for="fSup">Nivel de supervisión</label><select id="fSup"><option>Independiente</option><option>Supervisado</option><option>Con ayuda</option></select></div>
+<div><label id="resLbl">Resultado</label><div class="seg" role="radiogroup" aria-labelledby="resLbl"><input type="radio" name="res" id="rOk" value="1" checked><label for="rOk" class="o">Éxito</label><input type="radio" name="res" id="rNo" value="0"><label for="rNo" class="x">Fallo</label></div></div>
+<div class="wide"><label for="fNote">Nota (opcional)</label><input id="fNote"></div>
+</div>
+</fieldset>
+<div class="actions"><button type="submit" id="fSave">Guardar registro</button><p class="ok" id="msgF" role="status"></p></div>
+<p class="note">Tras guardar se conservan rotación, supervisor y tipo de anestesia para agilizar el siguiente registro.</p>
+</form>
+<datalist id="rotList"></datalist><datalist id="supList"></datalist>
+</section>
+
+<section id="t-curva" hidden>
+<div style="max-width:420px;margin-bottom:14px"><label for="sel">Procedimiento</label><select id="sel"></select></div>
+<div class="stats" id="stats"></div>
+<p class="status" id="status"></p>
+<div id="chart"></div>
+<p class="note">El CUSUM suma (1 − s) en cada fallo y resta s en cada éxito. Cruzar el límite inferior (verde) indica competencia según los parámetros elegidos; cruzar el superior (rojo), desempeño inaceptable.</p>
+</section>
+
+<section id="t-lista" hidden>
+<div class="grid" style="margin-bottom:14px">
+<div class="wide"><label for="lProc">Procedimiento</label><select id="lProc"></select></div>
+<div class="wide"><label for="lQ">Buscar (supervisor, diagnóstico, rotación, nota)</label><input id="lQ" type="search"></div>
+</div>
+<p class="note" id="lCount"></p>
+<div id="list"></div>
+</section>
+
+<section id="t-ajustes" hidden>
+<h2 id="dataH">Nube y sincronización</h2>
+<p class="note" id="cloudInfo"></p>
+<div id="syncBox" hidden>
+<div id="cfgBox" hidden>
+<div class="grid">
+<div class="wide"><label for="sbUrl">URL del proyecto de Supabase</label><input id="sbUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://xxxxxxxx.supabase.co"></div>
+<div class="wide"><label for="sbKey">Clave publicable (publishable key)</label><input id="sbKey" autocomplete="off" spellcheck="false" placeholder="sb_publishable_…"></div>
+</div>
+<div class="actions"><button type="button" id="sbSave">Guardar conexión</button></div>
+</div>
+<form id="loginBox" hidden>
+<div class="grid">
+<div><label for="lgEmail">Correo</label><input id="lgEmail" type="email" autocomplete="username" required></div>
+<div><label for="lgPass">Contraseña</label><input id="lgPass" type="password" autocomplete="current-password" required></div>
+</div>
+<div class="actions"><button type="submit" id="lgBtn">Iniciar sesión</button><button type="button" class="sec" id="lgForgot">Olvidé mi contraseña</button><button type="button" class="sec" id="sbReset" hidden>Cambiar conexión</button></div>
+</form>
+<form id="newPassBox" hidden>
+<div class="grid"><div class="wide"><label for="npPass">Contraseña nueva (mínimo 8 caracteres)</label><input id="npPass" type="password" autocomplete="new-password" minlength="8" required></div></div>
+<div class="actions"><button type="submit" id="npBtn">Guardar contraseña</button></div>
+</form>
+<div id="sessBox" hidden>
+<p class="note" id="sessTxt"></p>
+<div class="actions"><button type="button" class="sec" id="syncBtn">Sincronizar ahora</button><button type="button" class="sec" id="outBtn">Cerrar sesión</button></div>
+</div>
+<p class="note" id="syncMsg" role="status"></p>
+</div>
+<p class="note" id="persistInfo" hidden></p>
+<p class="note" id="installInfo" hidden>Para usarla como app: en Android abre el menú del navegador y elige Instalar app o Agregar a la pantalla principal; en iPhone toca Compartir y luego Agregar a inicio. En iPhone la app instalada y Safari guardan datos por separado, así que registra siempre desde el mismo lugar.</p>
+<div class="actions"><button class="sec" type="button" id="migBtn2" hidden>Subir registros de este dispositivo</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h2>Parámetros del procedimiento</h2>
+<div class="grid">
+<div class="wide"><label for="pSel">Procedimiento a editar</label><select id="pSel"></select></div>
+<div class="wide"><label for="pName">Nombre</label><input id="pName"></div>
+<div><label for="p0">p0 fallo aceptable</label><input id="p0" type="number" step="0.01" min="0.01" max="0.98"></div>
+<div><label for="p1">p1 fallo inaceptable</label><input id="p1" type="number" step="0.01" min="0.02" max="0.99"></div>
+<div><label for="pa">α</label><input id="pa" type="number" step="0.01" min="0.01" max="0.5"></div>
+<div><label for="pb">β</label><input id="pb" type="number" step="0.01" min="0.01" max="0.5"></div>
+</div>
+<p class="note" id="pcalc"></p>
+<div class="actions"><button class="sec" id="newP" type="button">Agregar procedimiento</button><button class="sec" id="delP" type="button">Eliminar procedimiento</button></div>
+<p class="note">Los valores iniciales (10/20 %, 15/25 % o 20/30 % según la dificultad) son marcadores de ejemplo, no estándares oficiales. Defínelos con tu programa y la literatura de cada técnica. Solo se elimina un procedimiento sin registros.</p>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h2>Respaldo y restauración</h2>
+<p class="note" id="bkInfo"></p>
+<div class="actions" style="margin:0 0 10px"><button class="sec" id="xlSet" type="button">Descargar Excel (.xlsx)</button><button class="sec" id="shareBtn" type="button" hidden>Enviar Excel…</button><button class="sec" id="restBtn" type="button">Restaurar desde Excel o CSV</button><input type="file" id="fileIn" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
+<p class="note" id="msgS" role="status">Restaurar agrega los registros del archivo a los que ya tienes; los repetidos se omiten.</p>
+<details><summary>Opciones con CSV</summary>
+<div class="actions" style="margin:0 0 10px"><button class="sec" id="dlCsvBtn" type="button">Descargar CSV</button><button class="sec" id="exp" type="button">Generar CSV como texto</button><button class="sec" id="cp" type="button">Copiar</button><button class="sec" id="imp" type="button">Importar texto pegado</button></div>
+<textarea id="csv" aria-label="Contenido CSV" placeholder="Genera el CSV para copiarlo, o pega aquí uno anterior y pulsa Importar."></textarea>
+</details>
+</section>
+</main>
+<script>
+(function(){
+const KEY="bitacora-cusum-v1",UIKEY="bitacora-cusum-ui",BKKEY="bitacora-cusum-bk",$=i=>document.getElementById(i);
+const MODE=document.documentElement.getAttribute("data-mode")||"claude",SHARED=MODE==="shared",SYNC=MODE==="sync",STANDALONE=SHARED||SYNC;
+const E=[.10,.20],M=[.15,.25],D=[.20,.30];
+const DEF=[
+["Vía aérea",[["Intubación orotraqueal (laringoscopia directa) – dormido",E],["Intubación orotraqueal (laringoscopia directa) – despierto",D],["Videolaringoscopia – dormido",E],["Videolaringoscopia – despierto",D],["Fibroscopio flexible – dormido",M],["Fibroscopio flexible – despierto",D],["Intubación nasotraqueal – dormido",M],["Intubación nasotraqueal – despierto",D],["Intubación de secuencia rápida",E],["Dispositivo supraglótico (mascarilla laríngea)",E],["Ventilación con mascarilla facial",E],["Tubo de doble luz / bloqueador bronquial",D],["Vía aérea pediátrica",M]]],
+["Neuroaxial",[["Anestesia espinal",E],["Anestesia epidural lumbar",M],["Anestesia epidural torácica",D],["Espinal-epidural combinada",M],["Analgesia epidural obstétrica",M]]],
+["Accesos vasculares",[["Vía venosa periférica difícil (ecoguiada)",M],["Catéter venoso central yugular interna",E],["Catéter venoso central subclavio",M],["Catéter venoso central femoral",E],["Catéter central de inserción periférica (PICC)",M],["Línea arterial radial",M],["Línea arterial femoral",M],["Canalización venosa pediátrica",D],["Catéter de arteria pulmonar",D]]],
+["Bloqueos de miembro superior",[["Bloqueo interescalénico",M],["Bloqueo supraclavicular",M],["Bloqueo infraclavicular",M],["Bloqueo axilar",M]]],
+["Bloqueos de miembro inferior",[["Bloqueo del nervio femoral",E],["Bloqueo del canal de los aductores",M],["Bloqueo ciático (subglúteo/poplíteo)",M],["Bloqueo fascia ilíaca",M],["Bloqueo PENG",D]]],
+["Bloqueos de tronco",[["Bloqueo TAP",M],["Bloqueo del cuadrado lumbar",D],["Bloqueo del erector de la espina",M],["Bloqueo paravertebral",D],["Bloqueo PECS",M],["Bloqueo del serrato anterior",M],["Bloqueo de la vaina de los rectos",M],["Bloqueo caudal pediátrico",M]]],
+["Ecografía y monitoreo",[["Ecografía pulmonar / POCUS",M],["Ecocardiografía transesofágica",D],["Ecografía gástrica",M],["Medición ecográfica de la vaina del nervio óptico",D]]],
+["Sedación",[["Sedación para procedimientos",E]]]
+];
+const ROT=["Cirugía general","Ortopedia y traumatología","Ginecología y obstetricia","Analgesia de parto","Pediatría","Cardiovascular y torácica","Neurocirugía","Urología","Otorrinolaringología","Oftalmología","Cirugía plástica","Cirugía vascular","Trasplantes","Trauma y urgencias","Anestesia fuera de quirófano","Cuidados intensivos","Clínica del dolor","Consulta preanestésica","Recuperación"];
+const CATS=DEF.map(c=>c[0]).concat(["Otros"]);
+const flat=[];DEF.forEach(c=>c[1].forEach(d=>flat.push({name:d[0],p0:d[1][0],p1:d[1][1],cat:c[0]})));
+const slug=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80)||"x";
+const defId=n=>"d_"+slug(n);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const say=t=>{const m=$("msgTop");m.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>{m.textContent=""},9000)};
+// ---- Estado local (este navegador) ----
+let local={procs:flat.map((d,i)=>({id:"p"+i,name:d.name,p0:d.p0,p1:d.p1,a:.05,b:.2,cat:d.cat})),log:[],sel:"p0",nid:100,last:{}};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.procs&&o.log)local=o}}catch(e){}
+local.last=local.last||{};
+const REN={"Intubación orotraqueal (laringoscopia directa)":"Intubación orotraqueal (laringoscopia directa) – dormido","Videolaringoscopia":"Videolaringoscopia – dormido","Intubación con fibroscopio flexible":"Fibroscopio flexible – dormido","Intubación nasotraqueal":"Intubación nasotraqueal – dormido"};
+local.procs.forEach(p=>{if(REN[p.name])p.name=REN[p.name]});
+local.procs.forEach(p=>{if(!p.cat){const f=flat.find(d=>d.name===p.name);p.cat=f?f.cat:"Otros"}});
+flat.forEach(d=>{if(!local.procs.some(p=>p.name===d.name))local.procs.push({id:"p"+local.nid++,name:d.name,p0:d.p0,p1:d.p1,a:.05,b:.2,cat:d.cat})});
+if(!local.procs.some(p=>p.id===local.sel))local.sel=local.procs[0].id;
+let st=local,cloud=null;
+const saveUI=()=>{try{localStorage.setItem(UIKEY,JSON.stringify({sel:st.sel,last:st.last}))}catch(e){}};
+const save=()=>{try{if(cloud&&cloud.on)saveUI();else localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(local))}catch(e){}};
+// ---- Cálculo CUSUM ----
+const proc=id=>st.procs.find(p=>p.id===id);
+const calc=p=>{const P=Math.log(p.p1/p.p0),Q=Math.log((1-p.p0)/(1-p.p1)),s=Q/(P+Q);return{s,h0:-Math.log((1-p.a)/p.b)/(P+Q),h1:Math.log((1-p.b)/p.a)/(P+Q)}};
+const key=r=>r.date+" "+(r.time||"00:00");
+const idc=(a,b)=>{const x=+a,y=+b;return !isNaN(x)&&!isNaN(y)?x-y:(String(a)<String(b)?-1:String(a)>String(b)?1:0)};
+const cmp=(a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:((a.ts||0)-(b.ts||0))||idc(a.id,b.id);
+function series(id){const c=calc(proc(id));let cum=0;return st.log.filter(r=>r.proc===id).sort(cmp).map((r,i)=>{cum+=r.ok?-c.s:1-c.s;return{r,k:i+1,v:cum}})}
+const pad=n=>("0"+n).slice(-2);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const nowT=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())};
+const fmt=(x,d)=>Number(x).toFixed(d==null?2:d);
+const bag=list=>{const m=new Map();list.forEach(r=>{const k=sigR(r);m.set(k,(m.get(k)||0)+1)});return m};
+const take=(m,k)=>{const n=m.get(k)||0;if(n>0){m.set(k,n-1);return true}return false};
+const sigR=r=>[r.date,r.time||"",r.proc,r.ok,r.sup||"",r.sv||"",r.dx||"",r.age==null?"":r.age,r.note||"",r.tipo||"",r.rot||"",r.asa||"",r.sex||""].join("|");
+// ---- Nube ----
+const CHIP={conn:["warn","Nube: conectando…"],sync:["warn","Nube: sincronizando…"],ok:["ok","Nube: sincronizada"],loc:["","Solo este dispositivo"],dev:["ok","Guardado en este dispositivo"],s_ok:["ok","Sincronizado"],s_busy:["warn","Sincronizando…"],s_pend:["warn","Cambios por subir"],s_off:["warn","Sin conexión"],s_unr:["warn","Sin contacto con la nube"],s_err:["warn","Error al sincronizar"],s_auth:["warn","Sin iniciar sesión"],s_cfg:["","Sincronización sin configurar"],ro:["warn","Nube: solo lectura"],err:["warn","Nube: sin conexión"]};
+const INFO={
+ conn:"Conectando con la base de datos de este artefacto…",
+ sync:"Conectado. Esperando la primera sincronización…",
+ ok:"Tus registros se guardan en la base de datos de este artefacto y se sincronizan entre tus dispositivos cuando abres el enlace con tu cuenta de Claude. Claude puede leerlos desde una conversación. Descarga el Excel con regularidad como respaldo.",
+ loc:"Los datos se guardan solo en este navegador porque la nube no está disponible en esta vista. Haz respaldo con el Excel o el CSV.",
+ s_ok:"Tus registros se guardan en este dispositivo y en tu base de datos de Supabase, y se sincronizan con tus otros dispositivos. Funciona sin señal: los cambios se suben cuando vuelve la conexión. Supabase gratis no hace copias de seguridad: descarga el Excel de vez en cuando.",
+ s_busy:"Sincronizando con tu base de datos…",
+ s_pend:"Hay cambios guardados en este dispositivo que aún no se suben. Se subirán en unos segundos.",
+ s_off:"Sin conexión. Puedes seguir registrando: los cambios quedan guardados en este dispositivo y se suben cuando vuelva la conexión.",
+ s_unr:"No se pudo conectar con Supabase aunque hay internet. Revisa la URL en config.js; si tu proyecto se pausó tras una semana sin uso, reactívalo desde el panel de Supabase. Tus registros siguen guardados en este dispositivo.",
+ s_auth:"Inicia sesión para subir tus registros y ver los de tus otros dispositivos. Mientras tanto, lo que registres queda guardado en este dispositivo.",
+ s_cfg:"Falta conectar tu base de datos. Pega la URL del proyecto y la clave publicable de Supabase, o escríbelas en config.js antes de publicar la página.",
+ dev:"Tus registros se guardan solo en este dispositivo y en este navegador. Nadie más los ve, ni siquiera quien te compartió la app. Si borras los datos del navegador o cambias de celular, solo podrás recuperarlos desde un respaldo: descarga el Excel con regularidad y guárdalo en tu correo o en tu nube personal.",
+ ro:"No tienes permiso para guardar en la nube. Puedes ver los datos, pero los cambios nuevos no se guardarán.",
+ err:"Se perdió la conexión con la nube. Esta vista pasó a modo local: recarga la página para volver a conectar."};
+function setCloud(k,info){const c=CHIP[k];$("cloudDot").className="dot "+c[0];$("cloudTxt").textContent=c[1];$("cloudInfo").textContent=info||INFO[k]}
+const isDefaultId=id=>flat.some(d=>defId(d.name)===id);
+function pickP(o){const r={};["name","p0","p1","a","b","cat"].forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r}
+function rebuild(){
+ const s=cloud.st,ov=cloud.docs.procs,procs=[];
+ flat.forEach(d=>{const id=defId(d.name),o=ov.get(id),base={id,name:d.name,p0:d.p0,p1:d.p1,a:.05,b:.2,cat:d.cat};
+  if(o&&o.deleted)return;procs.push(o?Object.assign(base,pickP(o)):base)});
+ ov.forEach((o,id)=>{if(isDefaultId(id)||o.deleted)return;procs.push(Object.assign({id,name:"Procedimiento",p0:.1,p1:.2,a:.05,b:.2,cat:"Otros"},pickP(o)))});
+ const log=[];cloud.docs.log.forEach((r,id)=>log.push(Object.assign({},r,{id})));
+ const have=new Set(procs.map(p=>p.id));
+ log.forEach(r=>{if(!have.has(r.proc)){have.add(r.proc);procs.push({id:r.proc,name:"(Procedimiento eliminado)",p0:.1,p1:.2,a:.05,b:.2,cat:"Otros"})}});
+ s.procs=procs;s.log=log;if(!have.has(s.sel))s.sel=procs[0].id}
+const chain=new Map();
+async function cwRaw(path,data){
+ if(cloud&&cloud.sync)return syncWrite(path,data);
+ const ref=cloud.db.doc(path),go=()=>data===null?ref.delete():ref.set(data);
+ try{await go();return true}
+ catch(e){
+  if(e&&e.code==="unavailable"){await new Promise(r=>setTimeout(r,400+Math.random()*600));try{await go();return true}catch(e2){e=e2}}
+  const c=e&&e.code;
+  if(c==="invalid_argument"){cloud.ro=true;setCloud("ro");updateMig()}
+  say(c==="quota_exceeded"?"La base de datos está llena. Descarga un respaldo y borra registros que no necesites.":c==="resource_exhausted"?"Demasiadas operaciones seguidas. Espera unos segundos e inténtalo de nuevo.":c==="invalid_argument"?"No tienes permiso para guardar en la nube.":"No se pudo guardar en la nube. Inténtalo de nuevo.");
+  return false}}
+function cw(path,data){const prev=chain.get(path)||Promise.resolve(),p=prev.then(()=>cwRaw(path,data));chain.set(path,p.catch(()=>{}));return p}
+async function bulk(items,prog){let i=0,done=0,fail=0;
+ const worker=async()=>{while(i<items.length&&!fail){const k=i++,ok=await cw(items[k][0],items[k][1]);if(ok)done++;else fail++;if(prog)prog(done,items.length)}};
+ await Promise.all([worker(),worker(),worker(),worker()]);return{done,fail}}
+const isCustom=p=>{const d=flat.find(f=>f.name===p.name);return !d||d.p0!==p.p0||d.p1!==p.p1||p.a!==.05||p.b!==.2||(p.cat||"Otros")!==d.cat};
+function updateMig(){
+ const on=!!(cloud&&cloud.on&&!cloud.ro),n=local.log.filter(r=>!r.mig).length,pc=local.procMig?0:local.procs.filter(isCustom).length,need=on&&(n>0||pc>0);
+ $("migBanner").hidden=!need;$("migBtn2").hidden=!need;
+ if(need)$("migTxt").textContent=[n?n+(n===1?" registro":" registros"):"",pc?pc+(pc===1?" procedimiento propio o modificado":" procedimientos propios o modificados"):""].filter(Boolean).join(" y ")+" guardados solo en este dispositivo."}
+async function migrate(){
+ if(!cloud||!cloud.on||cloud.ro){say("La nube no está disponible para subir registros.");return}
+ if(!cloud.defin){say("Espera un momento: la nube aún se está sincronizando.");return}
+ const btns=[$("migBtn"),$("migBtn2")];btns.forEach(b=>{b.disabled=true});
+ try{
+  const pend=local.log.filter(r=>!r.mig).slice().sort((a,b)=>idc(a.id,b.id)),map={},used=new Set(),items=[];
+  local.procs.forEach(p=>{const dn=flat.find(f=>f.name===p.name);let id=dn?defId(p.name):"u_"+slug(p.name||"procedimiento");const base=id;let k=2;while(used.has(id))id=base+"-"+k++;used.add(id);map[p.id]=id;
+   const ex=cloud.docs.procs.get(id);
+   if((isCustom(p)&&!ex)||(ex&&ex.deleted&&pend.some(r=>r.proc===p.id)))items.push(["procs/"+id,{name:p.name,p0:p.p0,p1:p.p1,a:p.a,b:p.b,cat:p.cat||"Otros"}])});
+  const seen=bag([...cloud.docs.log.values()]);
+  let k=0,skipped=0,rows=0;
+  pend.forEach(r=>{const nr=Object.assign({},r,{proc:map[r.proc]||r.proc});delete nr.id;delete nr.mig;nr.ts=r.ts||(++k);
+   if(take(seen,sigR(nr))){skipped++;return}rows++;items.push(["log/"+uid("r"),nr])});
+  if(!items.length){local.log.forEach(r=>{r.mig=true});local.procMig=true;saveLocal();updateMig();say("No había nada nuevo que subir.");return}
+  const res=await bulk(items,(d,t)=>say("Subiendo a la nube: "+d+" de "+t+"…"));
+  if(res.fail){say("Se subieron "+res.done+" de "+items.length+". Espera unos segundos y pulsa de nuevo: no se duplicarán.");return}
+  local.log.forEach(r=>{r.mig=true});local.procMig=true;saveLocal();updateMig();
+  say(rows+(rows===1?" registro subido":" registros subidos")+" a la nube"+(skipped?" ("+skipped+" ya estaban)":"")+".")
+ }finally{btns.forEach(b=>{b.disabled=false})}}
+function goLocal(kind){if(cloud){cloud.unsub.forEach(f=>{try{f()}catch(e){}});cloud.on=false}st=local;refresh();updateMig();setCloud(kind)}
+async function connectCloud(){
+ if(!(window.claude&&window.claude.use)){setCloud("loc");return}
+ setCloud("conn");
+ let db=null,user=null;
+ try{db=await window.claude.use("db")}catch(e){}
+ if(!db){setCloud("loc");return}
+ try{user=await window.claude.use("user")}catch(e){}
+ let can=null;try{if(user&&typeof user.can==="function")can=await user.can("data.write")}catch(e){}
+ if(can===false){setCloud("loc","Esta bitácora es privada de su dueño. Puedes usarla en este navegador: tus datos quedan solo en este dispositivo.");return}
+ let ui={};try{ui=JSON.parse(localStorage.getItem(UIKEY)||"{}")||{}}catch(e){}
+ cloud={db,on:false,ro:false,defin:false,docs:{log:new Map(),procs:new Map()},got:{log:false,procs:false},unsub:[],st:{procs:[],log:[],sel:ui.sel||"",nid:0,last:ui.last||{}}};
+ setCloud("sync");
+ ["log","procs"].forEach(name=>{
+  const u=db.collection(name).onSnapshot(snap=>{
+   const m=new Map();snap.docs.forEach(d=>{const v=d.data();if(v)m.set(d.id,v)});
+   cloud.docs[name]=m;cloud.got[name]=true;if(name==="log"&&!snap.metadata.fromCache)cloud.defin=true;
+   if(!cloud.got.log||!cloud.got.procs)return;
+   if(!cloud.on){cloud.on=true;st=cloud.st}
+   rebuild();refresh();updateMig();setCloud(cloud.ro?"ro":cloud.defin?"ok":"sync")
+  },err=>{goLocal(err&&err.code==="revoked"?"loc":"err")});
+  cloud.unsub.push(u)})}
+// ---- Sincronización propia (Supabase) para la versión personal fuera de Claude ----
+const AUTHKEY="bitacora-sync-auth",CFGKEY="bitacora-sync-cfg";
+const S={url:"",key:"",src:"file",sess:null,meta:{cursor:"",owner:"",last:0},out:new Map(),seq:0,busy:false,again:false,state:"",err:"",recovery:false};
+const IDB={db:null,
+ open(){if(this.db)return this.db;return this.db=new Promise((res,rej)=>{const r=indexedDB.open("bitacora-sync",1);
+  r.onupgradeneeded=()=>{const d=r.result;["log","procs","out","meta"].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n)})};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error("blocked"))})},
+ async all(store){const d=await this.open();return new Promise((res,rej)=>{const out=[],c=d.transaction(store).objectStore(store).openCursor();
+  c.onsuccess=()=>{const k=c.result;if(k){out.push([k.key,k.value]);k.continue()}else res(out)};c.onerror=()=>rej(c.error)})},
+ async tx(ops){const d=await this.open(),names=[...new Set(ops.map(o=>o[0]))];return new Promise((res,rej)=>{const t=d.transaction(names,"readwrite");
+  ops.forEach(([s,op,k,v])=>{const o=t.objectStore(s);if(op==="put")o.put(v,k);else o.delete(k)});t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+ async clear(){const d=await this.open(),n=["log","procs","out","meta"];return new Promise((res,rej)=>{const t=d.transaction(n,"readwrite");n.forEach(x=>t.objectStore(x).clear());t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}};
+let idbQ=[],idbT=null,idbOk=true;
+function idbq(store,op,key,val){if(!idbOk)return;idbQ.push([store,op,key,val]);if(!idbT)idbT=setTimeout(idbFlush,0)}
+async function idbFlush(){idbT=null;const ops=idbQ;idbQ=[];if(!ops.length)return;
+ try{await IDB.tx(ops)}catch(e){idbOk=false;say("Este navegador no permite guardar datos en el dispositivo. Tus cambios se subirán a la nube mientras la página siga abierta y con conexión.")}}
+const saveMeta=()=>idbq("meta","put","m",Object.assign({},S.meta));
+const syncMsg=t=>{$("syncMsg").textContent=t};
+function loadCfg(){const c=window.BITACORA_CONFIG||{},good=v=>typeof v==="string"&&v.trim()&&!/PEGA_AQUI/i.test(v);let u="",k="",src="file";
+ if(good(c.url)&&good(c.key)){u=c.url;k=c.key}else{let l={};try{l=JSON.parse(localStorage.getItem(CFGKEY)||"{}")||{}}catch(e){}u=l.url||"";k=l.key||"";src="ui"}
+ S.url=String(u).trim().replace(/\/+$/,"");S.key=String(k).trim();S.src=src}
+function loadSess(){try{S.sess=JSON.parse(localStorage.getItem(AUTHKEY)||"null")}catch(e){S.sess=null}}
+function setSess(j){if(!j){S.sess=null;try{localStorage.removeItem(AUTHKEY)}catch(e){}return}
+ const now=Math.floor(Date.now()/1000),u=j.user||(S.sess&&S.sess.user)||{};
+ S.sess={access_token:j.access_token,refresh_token:j.refresh_token||(S.sess&&S.sess.refresh_token)||"",expires_at:+j.expires_at||(now+(+j.expires_in||3600)),user:{id:u.id||"",email:u.email||""}};
+ try{localStorage.setItem(AUTHKEY,JSON.stringify(S.sess))}catch(e){}}
+let refreshing=null;
+async function token(){const s=S.sess;if(!s)return null;if(Date.now()/1000<(s.expires_at||0)-60)return s.access_token;
+ if(!refreshing)refreshing=(async()=>{let res;
+  try{res=await fetch(S.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:S.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})})}catch(e){throw{code:"net"}}
+  if(!res.ok){if(res.status>=400&&res.status<500){setSess(null);throw{code:"auth",msg:"La sesión expiró. Inicia sesión de nuevo."}}throw{code:"http",status:res.status}}
+  setSess(await res.json());return S.sess.access_token})().finally(()=>{refreshing=null});
+ return refreshing}
+async function api(path,opt){opt=opt||{};const h=Object.assign({apikey:S.key},opt.headers||{});
+ if(!opt.anon){const t=await token();if(!t)throw{code:"auth"};h.Authorization="Bearer "+t}
+ let res;try{res=await fetch(S.url+path,{method:opt.method||"GET",headers:h,body:opt.body})}catch(e){throw{code:"net"}}
+ if(res.status===401&&!opt.anon&&!opt.retry&&S.sess){S.sess.expires_at=0;return api(path,Object.assign({},opt,{retry:true}))}
+ if(!res.ok){let j={};try{j=await res.json()}catch(e){}throw{code:res.status===401?"auth":"http",status:res.status,msg:j.msg||j.message||j.error_description||j.error||"",pg:j.code||j.error_code||""}}
+ return res}
+function syncErrText(e){
+ if(e.status===404||e.pg==="PGRST205"||e.pg==="42P01")return"No se encontró la tabla bitacora. Ejecuta el archivo supabase.sql en el editor SQL de tu proyecto.";
+ if(e.status===403||e.pg==="42501")return"La base de datos rechazó el cambio por permisos. Revisa que ejecutaste completo el archivo supabase.sql.";
+ if(e.status>=500)return"Supabase no respondió. Si tu proyecto se pausó por inactividad, reactívalo desde su panel. Tus registros siguen guardados en este dispositivo.";
+ return e.msg||"Error desconocido."}
+function syncWrite(path,data){const i=path.indexOf("/"),k=path.slice(0,i),id=path.slice(i+1);
+ if(data===null)cloud.docs[k].delete(id);else cloud.docs[k].set(id,data);
+ const o={d:data,at:++S.seq};S.out.set(path,o);
+ if(data===null)idbq(k,"del",id);else idbq(k,"put",id,data);idbq("out","put",path,o);
+ schedRebuild();schedSync();return true}
+let rbT=null,syT=null;
+function schedRebuild(){clearTimeout(rbT);rbT=setTimeout(()=>{rebuild();refresh();updateMig();drawSync()},30)}
+function schedSync(){clearTimeout(syT);syT=setTimeout(syncNow,1200)}
+async function push(){
+ while(S.out.size){const batch=[...S.out.entries()].slice(0,500),u=S.sess.user.id;
+  const body=batch.map(([p,o])=>{const i=p.indexOf("/");return{user_id:u,kind:p.slice(0,i),id:p.slice(i+1),data:o.d,deleted:o.d===null}});
+  await api("/rest/v1/bitacora?on_conflict=user_id,kind,id",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(body)});
+  batch.forEach(([p,o])=>{const cur=S.out.get(p);if(cur&&cur.at===o.at){S.out.delete(p);idbq("out","del",p)}})}}
+async function pull(){
+ const c=S.meta.cursor,since=c?new Date(new Date(c).getTime()-5*60e3).toISOString():"";let off=0,max=c,changed=false;
+ for(;;){
+  const rows=await(await api("/rest/v1/bitacora?select=kind,id,data,deleted,updated_at&order=updated_at.asc,kind.asc,id.asc&limit=1000&offset="+off+(since?"&updated_at=gt."+encodeURIComponent(since):""))).json();
+  rows.forEach(r=>{if(r.kind!=="log"&&r.kind!=="procs")return;const p=r.kind+"/"+r.id;if(!max||r.updated_at>max)max=r.updated_at;if(S.out.has(p))return;
+   const m=cloud.docs[r.kind];
+   if(r.deleted||r.data==null){if(m.has(r.id)){m.delete(r.id);idbq(r.kind,"del",r.id);changed=true}}
+   else{const prev=m.get(r.id);if(!prev||JSON.stringify(prev)!==JSON.stringify(r.data)){m.set(r.id,r.data);idbq(r.kind,"put",r.id,r.data);changed=true}}});
+  if(rows.length<1000)break;off+=1000}
+ if(max&&max!==S.meta.cursor)S.meta.cursor=max;
+ if(changed){rebuild();refresh();updateMig()}}
+async function syncNow(){
+ if(!SYNC)return;
+ if(!S.url||!S.key||!S.sess){drawSync();return}
+ if(navigator.onLine===false){S.state="off";drawSync();return}
+ if(S.busy){S.again=true;return}
+ S.busy=true;drawSync();
+ try{await push();await pull();S.meta.last=Date.now();saveMeta();S.state="";S.err=""}
+ catch(e){S.state=e.code==="net"?(navigator.onLine===false?"off":"unr"):e.code==="auth"?"auth":"err";S.err=e.code==="auth"?(e.msg||"Inicia sesión de nuevo."):syncErrText(e);
+  if(e.code==="auth"&&!S.sess)syncMsg(S.err)}
+ finally{S.busy=false;drawSync();if(S.again){S.again=false;setTimeout(syncNow,50)}}}
+function drawSync(){
+ if(!SYNC)return;
+ const cfg=!!(S.url&&S.key),lg=!!S.sess,n=S.out.size,on=navigator.onLine!==false;
+ $("cfgBox").hidden=cfg;$("loginBox").hidden=!cfg||lg;$("newPassBox").hidden=!(lg&&S.recovery);$("sessBox").hidden=!lg;$("sbReset").hidden=S.src!=="ui";
+ const k=!cfg?"s_cfg":!lg?"s_auth":S.busy?"s_busy":(!on||S.state==="off")?"s_off":S.state==="unr"?"s_unr":S.state==="err"?"s_err":n?"s_pend":"s_ok";
+ setCloud(k,k==="s_err"?"No se pudo sincronizar. "+S.err:undefined);
+ const pend=n+(n===1?" cambio pendiente":" cambios pendientes");
+ if(k==="s_off"&&n)$("cloudTxt").textContent="Sin conexión: "+pend;
+ if(k==="s_pend")$("cloudTxt").textContent=pend;
+ if((k==="s_auth"||k==="s_cfg")&&n)$("cloudTxt").textContent=CHIP[k][1]+": "+pend;
+ $("authBanner").hidden=lg;
+ $("authTxt").textContent=cfg?"Inicia sesión para guardar en la nube y ver tus registros en todos tus dispositivos. Lo que registres mientras tanto queda en este dispositivo.":"Conecta tu base de datos de Supabase para sincronizar tus registros entre dispositivos.";
+ $("authGo").textContent=cfg?"Iniciar sesión":"Conectar";
+ if(lg){const last=S.meta.last?new Date(S.meta.last):null;
+  $("sessTxt").textContent="Sesión iniciada como "+(S.sess.user.email||"tu cuenta")+". "+(last?"Última sincronización: "+last.toLocaleString("es-CO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}).replace(/\.$/,"")+". ":"Aún no se ha sincronizado. ")+(n?pend+" de subir.":"Todo está al día.")}}
+function openAjustes(focusId){const t=document.querySelector('[data-tab=ajustes]');if(t)t.click();setTimeout(()=>{const f=$(focusId);if(f){f.scrollIntoView({block:"center"});f.focus()}},30)}
+async function resetLocal(){cloud.docs.log.clear();cloud.docs.procs.clear();S.out.clear();S.meta={cursor:"",owner:"",last:0};idbQ=[];
+ try{await IDB.clear()}catch(e){}rebuild();refresh();updateMig()}
+async function adoptSession(j){
+ setSess(j);
+ if(!S.sess.user.id){const u=await(await api("/auth/v1/user")).json();S.sess.user={id:u.id,email:u.email||""};setSess(S.sess)}
+ if(S.meta.owner&&S.meta.owner!==S.sess.user.id)await resetLocal();
+ S.meta.owner=S.sess.user.id;saveMeta();S.state="";drawSync();await syncNow()}
+async function handleHash(){const h=location.hash.replace(/^#/,"");if(!/(^|&)(access_token|error)=/.test(h))return;
+ const p=new URLSearchParams(h);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ if(p.get("error")){openAjustes("lgEmail");syncMsg("El enlace no es válido o ya expiró ("+(p.get("error_description")||p.get("error"))+"). Pide uno nuevo.");return}
+ try{const rec=p.get("type")==="recovery";if(rec)S.recovery=true;
+  await adoptSession({access_token:p.get("access_token"),refresh_token:p.get("refresh_token"),expires_in:p.get("expires_in"),expires_at:+p.get("expires_at")||0});
+  if(rec){drawSync();openAjustes("npPass");syncMsg("Escribe tu contraseña nueva.")}}
+ catch(e){S.recovery=false;setSess(null);drawSync();syncMsg("No se pudo usar el enlace. Inicia sesión con tu correo y contraseña.")}}
+function wireSync(){
+ $("authGo").onclick=()=>openAjustes(S.url&&S.key?"lgEmail":"sbUrl");
+ $("sbSave").onclick=()=>{const u=$("sbUrl").value.trim().replace(/\/+$/,""),k=$("sbKey").value.trim();
+  if(!/^https?:\/\/[^\s\/]+/i.test(u)||!k){syncMsg("Pega la URL completa del proyecto (empieza por https://) y la clave publicable.");return}
+  try{localStorage.setItem(CFGKEY,JSON.stringify({url:u,key:k}))}catch(e){}loadCfg();drawSync();syncMsg("Conexión guardada. Ahora inicia sesión.");setTimeout(()=>$("lgEmail").focus(),30)};
+ $("sbReset").onclick=()=>{try{localStorage.removeItem(CFGKEY)}catch(e){}loadCfg();drawSync();syncMsg("")};
+ $("loginBox").onsubmit=async e=>{e.preventDefault();const em=$("lgEmail").value.trim(),pw=$("lgPass").value;$("lgBtn").disabled=true;syncMsg("Iniciando sesión…");
+  try{const j=await(await api("/auth/v1/token?grant_type=password",{anon:true,method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw})})).json();
+   await adoptSession(j);$("lgPass").value="";syncMsg(S.state?"Sesión iniciada, pero no se pudo sincronizar: "+S.err:"Sesión iniciada. Tus registros quedaron sincronizados.")}
+  catch(err){if(S.sess&&!S.sess.user.id)setSess(null);
+   syncMsg(err.code==="net"?"No se pudo conectar con Supabase. Revisa tu conexión y la URL del proyecto.":/confirm/i.test(err.msg||"")?"Tu correo aún no está confirmado. Confírmalo desde el correo de Supabase o marca al usuario como confirmado en el panel.":(err.status===400||err.status===401)?"Correo o contraseña incorrectos.":"No se pudo iniciar sesión: "+(err.msg||err.status||""))}
+  finally{$("lgBtn").disabled=false;drawSync()}};
+ $("lgForgot").onclick=async()=>{const em=$("lgEmail").value.trim();if(!em){syncMsg("Escribe tu correo y pulsa de nuevo Olvidé mi contraseña.");$("lgEmail").focus();return}
+  try{await api("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin+location.pathname),{anon:true,method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em})});
+   syncMsg("Si el correo está registrado, te llegará un enlace para crear una contraseña nueva. Ábrelo en este mismo dispositivo.")}
+  catch(e){syncMsg(e.code==="net"?"No se pudo conectar con Supabase.":"No se pudo enviar el correo: "+(e.msg||e.status||""))}};
+ $("newPassBox").onsubmit=async e=>{e.preventDefault();const pw=$("npPass").value;if(pw.length<8){syncMsg("La contraseña debe tener al menos 8 caracteres.");return}
+  try{await api("/auth/v1/user",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw})});S.recovery=false;$("npPass").value="";drawSync();syncMsg("Contraseña actualizada.")}
+  catch(err){syncMsg("No se pudo cambiar la contraseña: "+(err.code==="net"?"sin conexión.":(err.msg||err.status||"")))}};
+ $("syncBtn").onclick=async()=>{syncMsg("Sincronizando…");await syncNow();syncMsg(S.state?S.err||"No se pudo sincronizar.":"Sincronizado.")};
+ let outArm=0;
+ $("outBtn").onclick=async()=>{const n=S.out.size;
+  if(n&&Date.now()>outArm){outArm=Date.now()+5000;syncMsg("Tienes "+n+(n===1?" cambio":" cambios")+" sin subir. Si cierras sesión se borrarán de este dispositivo. Pulsa Sincronizar ahora, o Cerrar sesión otra vez para confirmar.");return}
+  outArm=0;try{if(S.sess)await api("/auth/v1/logout?scope=local",{method:"POST"})}catch(e){}
+  setSess(null);await resetLocal();S.state="";drawSync();syncMsg("Sesión cerrada en este dispositivo. Tus registros siguen en la nube.")};
+ window.addEventListener("online",()=>syncNow());window.addEventListener("offline",drawSync);
+ window.addEventListener("hashchange",()=>{handleHash().then(drawSync)});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncNow()});
+ setInterval(()=>{if(document.visibilityState==="visible")syncNow()},60000)}
+async function bootSync(){
+ let ui={};try{ui=JSON.parse(localStorage.getItem(UIKEY)||"{}")||{}}catch(e){}
+ cloud={sync:true,on:true,ro:false,defin:true,docs:{log:new Map(),procs:new Map()},got:{log:true,procs:true},unsub:[],st:{procs:[],log:[],sel:ui.sel||"",nid:0,last:ui.last||{}}};
+ st=cloud.st;rebuild();refresh();
+ loadCfg();loadSess();wireSync();drawSync();
+ try{const [lg,pr,out,meta]=await Promise.all(["log","procs","out","meta"].map(n=>IDB.all(n)));
+  lg.forEach(([k,v])=>{if(!cloud.docs.log.has(k))cloud.docs.log.set(k,v)});pr.forEach(([k,v])=>{if(!cloud.docs.procs.has(k))cloud.docs.procs.set(k,v)});
+  out.forEach(([k,v])=>{if(!S.out.has(k))S.out.set(k,v);S.seq=Math.max(S.seq,v.at||0)});
+  const m=meta.find(x=>x[0]==="m");if(m)S.meta=Object.assign(S.meta,m[1])}
+ catch(e){idbOk=false;say("Este navegador no permite guardar datos en el dispositivo. Usa otro navegador o desactiva el modo privado.")}
+ rebuild();refresh();updateMig();
+ await handleHash();
+ drawSync();syncNow()}
+// ---- Escritura de datos (local o nube) ----
+async function addLog(r){
+ if(cloud&&cloud.on){r.id=uid("r");const body=Object.assign({},r);delete body.id;cloud.docs.log.set(r.id,body);rebuild();
+  const ok=await cw("log/"+r.id,body);if(!ok){cloud.docs.log.delete(r.id);rebuild();refresh();return false}return true}
+ r.id=st.nid++;st.log.push(r);return true}
+async function delLog(r){
+ if(cloud&&cloud.on){const prev=cloud.docs.log.get(r.id);cloud.docs.log.delete(r.id);rebuild();refresh();
+  const ok=await cw("log/"+r.id,null);if(!ok&&prev){cloud.docs.log.set(r.id,prev);rebuild();refresh()}return}
+ st.log=st.log.filter(z=>z.id!==r.id);save();refresh()}
+// ---- Interfaz ----
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function fill(sel,keep,all){sel.innerHTML="";if(all){const o=el("option","Todos los procedimientos");o.value="";sel.appendChild(o)}
+ CATS.forEach(c=>{const ps=st.procs.filter(p=>(p.cat||"Otros")===c);if(!ps.length)return;const g=document.createElement("optgroup");g.label=c;ps.forEach(p=>{const o=el("option",p.name);o.value=p.id;g.appendChild(o)});sel.appendChild(g)});sel.value=keep}
+function chips(){const m=today().slice(0,7),box=$("chips");box.innerHTML="";
+ [[st.log.length,"registros"],[st.log.filter(r=>r.date.slice(0,7)===m).length,"este mes"],[new Set(st.log.map(r=>r.proc)).size,"procedimientos distintos"]].forEach(a=>{const c=el("span",null,"chip");c.appendChild(el("b",a[0]));c.appendChild(document.createTextNode(" "+a[1]));box.appendChild(c)})}
+function lists(){const rs=Array.from(new Set(ROT.concat(st.log.map(r=>r.rot).filter(Boolean)))).sort(),ss=Array.from(new Set(st.log.map(r=>r.sv).filter(Boolean))).sort();
+ [["rotList",rs],["supList",ss]].forEach(a=>{const d=$(a[0]);d.innerHTML="";a[1].forEach(v=>{const o=document.createElement("option");o.value=v;d.appendChild(o)})})}
+function drawCurve(){
+ const p=proc(st.sel),c=calc(p),S=series(st.sel),n=S.length,fails=S.filter(x=>!x.r.ok).length,cur=n?S[n-1].v:0;
+ const box=$("stats");box.innerHTML="";
+ [[n,"casos"],[fails,"fallos"],[n?fmt(100*fails/n,1)+"%":"–","tasa de fallo"],[fmt(cur),"CUSUM actual"],[fmt(c.h0),"límite inferior h0"],[fmt(c.h1),"límite superior h1"]].forEach(a=>{const d=el("div",null,"stat");d.appendChild(el("b",a[0]));d.appendChild(el("span",a[1]));box.appendChild(d)});
+ let hit=null;S.forEach(x=>{if(hit===null&&x.v<=c.h0)hit=x.k});
+ $("status").textContent=!n?"Aún no hay registros para este procedimiento.":cur<=c.h0?"Competencia alcanzada (primer cruce en el caso "+hit+").":cur>=c.h1?"Desempeño inaceptable según los parámetros fijados.":"En aprendizaje"+(hit?" (cruzó h0 en el caso "+hit+" y volvió a subir)":"")+". Sin fallos, necesitarías unos "+Math.max(0,Math.ceil((cur-c.h0)/c.s))+" éxitos seguidos más para cruzar h0.";
+ const W=640,H=300,m={l:44,r:12,t:12,b:34},xmax=Math.max(n,10);
+ const ys=S.map(x=>x.v).concat([c.h0,c.h1,0]),y0=Math.min(...ys)-.3,y1=Math.max(...ys)+.3;
+ const X=k=>m.l+(k/xmax)*(W-m.l-m.r),Y=v=>m.t+(1-(v-y0)/(y1-y0))*(H-m.t-m.b);
+ let g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curva CUSUM de '+p.name.replace(/[<>&"]/g,"")+'">';
+ g+='<line x1="'+m.l+'" y1="'+Y(0)+'" x2="'+(W-m.r)+'" y2="'+Y(0)+'" stroke="var(--line)"/>';
+ g+='<line x1="'+m.l+'" y1="'+Y(c.h0)+'" x2="'+(W-m.r)+'" y2="'+Y(c.h0)+'" stroke="var(--ok)" stroke-dasharray="6 4" stroke-width="1.5"/>';
+ g+='<line x1="'+m.l+'" y1="'+Y(c.h1)+'" x2="'+(W-m.r)+'" y2="'+Y(c.h1)+'" stroke="var(--bad)" stroke-dasharray="6 4" stroke-width="1.5"/>';
+ g+='<text x="'+(W-m.r)+'" y="'+(Y(c.h0)-4)+'" text-anchor="end" font-size="11" fill="var(--ok)">h0 competencia</text><text x="'+(W-m.r)+'" y="'+(Y(c.h1)-4)+'" text-anchor="end" font-size="11" fill="var(--bad)">h1 inaceptable</text>';
+ g+='<text x="'+(m.l-6)+'" y="'+(Y(0)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">0</text>';
+ g+='<text x="'+((W+m.l)/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--mute)">N.º de caso (1 a '+xmax+')</text>';
+ if(n){g+='<polyline fill="none" stroke="var(--acc)" stroke-width="2" points="'+S.map(x=>X(x.k)+","+Y(x.v)).join(" ")+'"/>';
+  S.forEach(x=>{g+='<circle cx="'+X(x.k)+'" cy="'+Y(x.v)+'" r="'+(x.r.ok?2.5:4)+'" fill="'+(x.r.ok?"var(--acc)":"var(--bad)")+'"/>'})}
+ $("chart").innerHTML=g+"</svg>"}
+function drawParams(){const p=proc(st.sel),c=calc(p),a=document.activeElement,foc=a&&["pName","p0","p1","pa","pb"].includes(a.id);
+ if(!foc){$("pName").value=p.name;$("p0").value=p.p0;$("p1").value=p.p1;$("pa").value=p.a;$("pb").value=p.b}
+ $("pcalc").textContent="s = "+fmt(c.s,3)+"; un fallo suma "+fmt(1-c.s,3)+" y un éxito resta "+fmt(c.s,3)+"; h0 = "+fmt(c.h0,3)+"; h1 = "+fmt(c.h1,3)+"."}
+let armed=null;
+function drawList(){
+ const info={};st.procs.forEach(p=>series(p.id).forEach(x=>{info[x.r.id]=x}));
+ const pf=$("lProc").value,q=$("lQ").value.trim().toLowerCase(),L=$("list");L.innerHTML="";
+ const rows=st.log.filter(r=>(!pf||r.proc===pf)&&(!q||[r.sv,r.dx,r.rot,r.note,r.tipo].join(" ").toLowerCase().includes(q))).sort(cmp).reverse();
+ $("lCount").textContent=rows.length?"Mostrando "+Math.min(rows.length,100)+" de "+rows.length+" (más recientes primero).":"Sin registros para este filtro.";
+ rows.slice(0,100).forEach(r=>{const p=proc(r.proc),x=info[r.id],it=el("div",null,"item"),h=el("div",null,"ih");
+  h.appendChild(el("b",p.name));h.appendChild(el("span",r.ok?"Éxito":"Fallo",r.ok?"badge s":"badge f"));it.appendChild(h);
+  it.appendChild(el("div",r.date+(r.time?" "+r.time:"")+" · caso n.º "+x.k+" · CUSUM "+fmt(x.v),"m1"));
+  const pac=(r.age!=null?r.age+" "+(r.ageU||"años"):"")+(r.sex?(r.age!=null?", ":"")+r.sex:"");
+  const parts=[r.sup,r.sv&&"Sup.: "+r.sv,r.rot,r.asa&&"ASA "+r.asa+(r.asaE?"E":""),r.tipo,pac,r.dx&&"Dx: "+r.dx,r.note].filter(Boolean);
+  it.appendChild(el("div",parts.join(" · "),"m2"));
+  const on=()=>armed&&armed.id===r.id&&Date.now()<armed.until;
+  const b=el("button",on()?"¿Seguro? Pulsa de nuevo":"Borrar","sec mini");b.type="button";
+  b.onclick=()=>{if(!on()){armed={id:r.id,until:Date.now()+3000};b.textContent="¿Seguro? Pulsa de nuevo";setTimeout(()=>{if(armed&&armed.id===r.id){armed=null;drawList()}},3100);return}armed=null;delLog(r)};
+  it.appendChild(b);L.appendChild(it)})}
+function refresh(){const fv=$("fProc").value,lv=$("lProc").value;
+ fill($("sel"),st.sel);fill($("pSel"),st.sel);fill($("fProc"),proc(fv)?fv:st.sel);fill($("lProc"),proc(lv)?lv:"",true);
+ chips();lists();drawCurve();drawParams();drawList();drawBackup()}
+const tabs=document.querySelectorAll("[data-tab]");
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);$("t-"+x.dataset.tab).hidden=!on})});
+$("fDate").value=today();$("fTime").value=nowT();
+$("fSv").value=local.last.sv||"";$("fRot").value=local.last.rot||"";$("fTipo").value=local.last.tipo||"";
+$("form").onsubmit=async e=>{e.preventDefault();
+ if(cloud&&cloud.on&&cloud.ro){say("Solo lectura: no puedes guardar registros en la nube.");return}
+ const btn=$("fSave");btn.disabled=true;
+ try{
+  const age=$("fAge").value,pid=$("fProc").value;
+  const r={date:$("fDate").value||today(),time:$("fTime").value,proc:pid,ok:document.querySelector('input[name=res]:checked').value==="1",sup:$("fSup").value,sv:$("fSv").value.trim(),rot:$("fRot").value.trim(),asa:$("fAsa").value,asaE:$("fAsaE").checked,tipo:$("fTipo").value,dx:$("fDx").value.trim(),age:age===""?null:+age,ageU:$("fAgeU").value,sex:$("fSex").value,note:$("fNote").value.trim(),ts:Date.now()};
+  if(!await addLog(r))return;
+  st.sel=pid;st.last={sv:r.sv,rot:r.rot,tipo:r.tipo};save();if(STANDALONE)askPersist();
+  const x=series(pid).find(z=>z.r.id===r.id);
+  ["fAge","fSex","fAsa","fDx","fNote"].forEach(i=>{$(i).value=""});$("fAsaE").checked=false;$("rOk").checked=true;$("fTime").value=nowT();
+  refresh();$("msgF").textContent="Guardado: "+proc(pid).name+", caso n.º "+x.k+", CUSUM "+fmt(x.v)+".";setTimeout(()=>{$("msgF").textContent=""},6000)
+ }finally{btn.disabled=false}};
+$("sel").onchange=function(){st.sel=this.value;$("fProc").value=this.value;save();refresh()};
+$("pSel").onchange=function(){st.sel=this.value;save();refresh()};
+$("lProc").onchange=drawList;$("lQ").oninput=drawList;
+async function editP(){const p=proc(st.sel),v0=parseFloat($("p0").value),v1=parseFloat($("p1").value),a=parseFloat($("pa").value),b=parseFloat($("pb").value);
+ const f=Object.assign({},pickP(p),{name:$("pName").value.trim()||p.name});
+ if(v0>0&&v1>v0&&v1<1&&a>0&&a<1&&b>0&&b<1){f.p0=v0;f.p1=v1;f.a=a;f.b=b}
+ const k=document.activeElement&&document.activeElement.id;
+ if(["name","p0","p1","a","b"].every(x=>f[x]===p[x])){drawParams();return}
+ if(cloud&&cloud.on){if(cloud.ro){say("Solo lectura: no puedes cambiar parámetros.");return}
+  const id=p.id,prev=cloud.docs.procs.get(id);f.cat=p.cat||"Otros";cloud.docs.procs.set(id,f);rebuild();refresh();if(k)$(k).focus();
+  if(!await cw("procs/"+id,f)){if(prev)cloud.docs.procs.set(id,prev);else cloud.docs.procs.delete(id);rebuild();refresh()}return}
+ Object.assign(p,f);save();refresh();if(k)$(k).focus()}
+["pName","p0","p1","pa","pb"].forEach(i=>{$(i).onchange=editP});
+$("newP").onclick=async()=>{
+ if(cloud&&cloud.on){if(cloud.ro){say("Solo lectura: no puedes agregar procedimientos.");return}
+  const id=uid("u_"),doc={name:"Nuevo procedimiento",p0:.1,p1:.2,a:.05,b:.2,cat:"Otros"};cloud.docs.procs.set(id,doc);rebuild();st.sel=id;save();refresh();$("pName").focus();$("pName").select();
+  if(!await cw("procs/"+id,doc)){cloud.docs.procs.delete(id);rebuild();refresh()}return}
+ const id="p"+st.nid++;st.procs.push({id,name:"Nuevo procedimiento",p0:.1,p1:.2,a:.05,b:.2,cat:"Otros"});st.sel=id;save();refresh();$("pName").focus();$("pName").select()};
+$("delP").onclick=async()=>{
+ if(st.log.some(r=>r.proc===st.sel)||st.procs.length<2){$("msgS").textContent="No se puede eliminar: tiene registros o es el único procedimiento.";return}
+ const id=st.sel,p=proc(id);
+ if(cloud&&cloud.on){if(cloud.ro){say("Solo lectura: no puedes eliminar procedimientos.");return}
+  const prev=cloud.docs.procs.get(id),tomb=isDefaultId(id);
+  if(tomb)cloud.docs.procs.set(id,{deleted:true,name:p.name,cat:p.cat||"Otros"});else cloud.docs.procs.delete(id);
+  rebuild();st.sel=st.procs[0].id;save();refresh();$("msgS").textContent="Procedimiento eliminado.";
+  const ok=await cw("procs/"+id,tomb?{deleted:true,name:p.name,cat:p.cat||"Otros"}:null);
+  if(!ok){if(prev)cloud.docs.procs.set(id,prev);else cloud.docs.procs.delete(id);rebuild();refresh();$("msgS").textContent="No se pudo eliminar."}return}
+ st.procs=st.procs.filter(x=>x.id!==id);st.sel=st.procs[0].id;save();refresh();$("msgS").textContent="Procedimiento eliminado."};
+// ---- CSV y restauración ----
+const q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';
+function csvText(){const rows=["fecha,hora,procedimiento,resultado,supervision,supervisor,rotacion,asa,urgencia,tipo_anestesia,diagnostico,edad,unidad_edad,sexo,nota"];
+ st.log.slice().sort(cmp).forEach(r=>rows.push([r.date,r.time||"",q(proc(r.proc).name),r.ok?"Éxito":"Fallo",r.sup,q(r.sv),q(r.rot),r.asa||"",r.asaE?"Sí":"No",q(r.tipo),q(r.dx),r.age==null?"":r.age,r.ageU||"",r.sex||"",q(r.note)].join(",")));
+ return rows.join("\n")}
+function parse(line,dl){const o=[];let cur="",inq=false;for(let i=0;i<line.length;i++){const ch=line[i];if(inq){if(ch==='"'&&line[i+1]==='"'){cur+='"';i++}else if(ch==='"')inq=false;else cur+=ch}else if(ch==='"')inq=true;else if(ch===dl){o.push(cur);cur=""}else cur+=ch}o.push(cur);return o}
+function csvTable(text){const lines=String(text).replace(/^﻿/,"").split(/\r?\n/).filter(l=>l.trim());if(!lines.length)return[];
+ const h=lines[0],dl=(h.split(";").length>h.split(",").length)?";":(h.split("\t").length>h.split(",").length?"\t":",");
+ return lines.map(l=>parse(l,dl))}
+const nk=s=>String(s==null?"":s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const COLS={fecha:"date",hora:"time",rotacionespecialidad:"rot",rotacion:"rot",especialidad:"rot",supervisor:"sv",edad:"age",unidadedad:"ageU",sexo:"sex",asa:"asa",urgenciae:"asaE",urgencia:"asaE",diagnostico:"dx",tipodeanestesia:"tipo",tipoanestesia:"tipo",procedimiento:"proc",niveldesupervision:"sup",supervision:"sup",resultado:"res",nota:"note"};
+const str=v=>v==null?"":String(v).trim();
+function toDate(v){if(typeof v==="number"&&isFinite(v)){const d=new Date(Math.round((Math.floor(v)-25569)*864e5));return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())}
+ const s=str(v);let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);if(m)return m[1]+"-"+pad(+m[2])+"-"+pad(+m[3]);
+ m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/.exec(s);if(m){const y=m[3].length===2?2000+(+m[3]):+m[3];return y+"-"+pad(+m[2])+"-"+pad(+m[1])}
+ if(/^\d+(\.\d+)?$/.test(s))return toDate(+s);return""}
+function toTime(v){if(typeof v==="number"&&isFinite(v)){const t=Math.round((v-Math.floor(v))*1440)%1440;return pad(Math.floor(t/60))+":"+pad(t%60)}
+ const s=str(v),m=/^(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap])?\.?\s*m?\.?$/i.exec(s);if(!m)return/^0?\.\d+$/.test(s)?toTime(+s):"";
+ let h=+m[1];if(m[3]){const pm=/p/i.test(m[3]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}return h<24?pad(h)+":"+m[2]:""}
+function fromTable(rows){
+ const hi=rows.slice(0,6).findIndex(r=>r&&r.some(c=>nk(c)==="fecha")&&r.some(c=>nk(c)==="procedimiento"));
+ if(hi<0)return null;
+ const map=rows[hi].map(h=>COLS[nk(h)]||null),out=[];
+ rows.slice(hi+1).forEach(r=>{if(!r||!r.some(c=>str(c)!==""))return;const o={};map.forEach((k,i)=>{if(k&&o[k]===undefined)o[k]=r[i]});
+  const age=o.age===undefined||str(o.age)===""?null:+str(o.age).replace(",",".");
+  out.push({date:toDate(o.date),time:toTime(o.time),procName:str(o.proc),ok:o.res===true||/^(e|é)xito$|^1$|^s[ií]$/i.test(str(o.res)),sup:str(o.sup)||"Independiente",sv:str(o.sv),rot:str(o.rot),asa:str(o.asa).toUpperCase(),asaE:o.asaE===true||/^s/i.test(str(o.asaE)),tipo:str(o.tipo),dx:str(o.dx),age:age==null||isNaN(age)?null:age,ageU:str(o.ageU)||"años",sex:str(o.sex),note:str(o.note)})});
+ return out}
+async function importRows(objs,msg){
+ if(!objs){msg("No se encontró la tabla de registros. El archivo debe tener columnas Fecha y Procedimiento, como el Excel o el CSV que descarga la bitácora.");return}
+ if(cloud&&cloud.on&&cloud.ro){msg("Solo lectura: no puedes importar registros.");return}
+ const seen=bag(st.log),names=new Map(),items=[],inCloud=!!(cloud&&cloud.on);let added=0,skip=0,ts=Date.now();
+ objs.forEach(o=>{
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(o.date)||!o.procName||/^EJEMPLO/i.test(o.dx)){skip++;return}
+  let pid=names.get(o.procName)||(st.procs.find(x=>x.name===o.procName)||{}).id;
+  if(!pid){const doc={name:o.procName,p0:.1,p1:.2,a:.05,b:.2,cat:"Otros"};
+   if(inCloud){pid=uid("u_");cloud.docs.procs.set(pid,doc);items.push(["procs/"+pid,doc])}else{pid="p"+st.nid++;st.procs.push(Object.assign({id:pid},doc))}}
+  names.set(o.procName,pid);
+  const r={date:o.date,time:o.time,proc:pid,ok:o.ok,sup:o.sup,sv:o.sv,rot:o.rot,asa:o.asa,asaE:o.asaE,tipo:o.tipo,dx:o.dx,age:o.age,ageU:o.ageU,sex:o.sex,note:o.note,ts:ts++};
+  if(take(seen,sigR(r))){skip++;return}
+  if(inCloud)items.push(["log/"+uid("r"),r]);else{r.id=st.nid++;st.log.push(r)}added++});
+ const tail=skip?" "+skip+(skip===1?" fila omitida":" filas omitidas")+" (repetidas o sin fecha y procedimiento).":"";
+ if(inCloud){rebuild();refresh();const res=await bulk(items,(d,t)=>msg("Guardando en la nube: "+d+" de "+t+"…"));
+  msg(res.fail?"Se guardaron "+res.done+" de "+items.length+". Espera unos segundos y repite: no se duplicarán.":added+(added===1?" registro restaurado.":" registros restaurados.")+tail);return}
+ save();refresh();msg(added+(added===1?" registro restaurado.":" registros restaurados.")+tail)}
+const msgS=t=>{$("msgS").textContent=t};
+$("exp").onclick=()=>{$("csv").value=csvText();msgS(st.log.length+" registros generados. Cópialos y guárdalos en un archivo.")};
+$("cp").onclick=()=>{const t=$("csv");t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ const done=()=>{msgS("Copiado.")},fail=()=>{msgS(ok?"Copiado.":"Selecciona el texto y cópialo manualmente.")};
+ if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done,fail);else fail()};
+$("imp").onclick=()=>{const t=csvTable($("csv").value);if(t.length<2){msgS("Pega un CSV con encabezado.");return}importRows(fromTable(t),msgS)};
+$("restBtn").onclick=()=>$("fileIn").click();
+$("fileIn").onchange=async()=>{const f=$("fileIn").files[0];$("fileIn").value="";if(!f)return;
+ msgS("Leyendo "+f.name+"…");
+ try{
+  if(/\.xlsx$/i.test(f.name)||f.type===XMIME)await importRows(fromTable(await readXlsx(await f.arrayBuffer())),msgS);
+  else if(/\.(csv|txt)$/i.test(f.name)||/^text\//.test(f.type))await importRows(fromTable(csvTable(await f.text())),msgS);
+  else msgS("Elige un archivo .xlsx o .csv descargado desde la bitácora. Si tienes un .xls antiguo, ábrelo y guárdalo como .xlsx.")}
+ catch(e){msgS("No se pudo leer el archivo. Usa un Excel (.xlsx) o un CSV descargado desde la bitácora o la plantilla.")}};
+// ---- Excel (.xlsx) sin librerías externas ----
+const XMIME="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+async function pipeBytes(bytes,stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer())}
+async function zipFiles(files){
+ const enc=new TextEncoder(),parts=[],cd=[],d=new Date();let off=0;
+ const dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+ for(const f of files){
+  const name=enc.encode(f.name),raw=enc.encode(f.data),crc=crc32(raw);let data=raw,method=0;
+  if(typeof CompressionStream==="function"){try{const c=await pipeBytes(raw,new CompressionStream("deflate-raw"));if(c.length<raw.length){data=c;method=8}}catch(e){}}
+  const h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,method,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);
+  h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,raw.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+  const c=new DataView(new ArrayBuffer(46));
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,method,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);
+  c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,raw.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+  parts.push(new Uint8Array(h.buffer),name,data);cd.push(new Uint8Array(c.buffer),name);off+=30+name.length+data.length}
+ const size=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+ return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:XMIME})}
+async function unzip(buf){
+ const u=new Uint8Array(buf),v=new DataView(u.buffer,u.byteOffset,u.byteLength),dec=new TextDecoder(),ent={};let e=-1;
+ for(let i=u.length-22;i>=Math.max(0,u.length-65558);i--){if(v.getUint32(i,true)===0x06054b50){e=i;break}}
+ if(e<0)throw new Error("zip");
+ let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true);
+ for(let k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)throw new Error("zip");
+  const nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),name=dec.decode(u.subarray(p+46,p+46+nl));
+  ent[name.replace(/^\/+/,"").toLowerCase()]={m:v.getUint16(p+10,true),cs:v.getUint32(p+20,true),lo:v.getUint32(p+42,true)};p+=46+nl+xl+cl}
+ return async name=>{const f=ent[String(name).replace(/^\/+/,"").toLowerCase()];if(!f)return null;
+  const s=f.lo+30+v.getUint16(f.lo+26,true)+v.getUint16(f.lo+28,true),data=u.subarray(s,s+f.cs);
+  if(f.m===0)return dec.decode(data);if(f.m===8)return dec.decode(await pipeBytes(data,new DecompressionStream("deflate-raw")));throw new Error("zip")}}
+async function readXlsx(buf){
+ const get=await unzip(buf),P=new DOMParser(),X=t=>P.parseFromString(t,"application/xml");
+ const wbx=await get("xl/workbook.xml");if(!wbx)throw new Error("xlsx");
+ const wb=X(wbx),rels=X(await get("xl/_rels/workbook.xml.rels")||"<r/>");
+ const sheets=[...wb.getElementsByTagName("sheet")],pick=sheets.find(x=>nk(x.getAttribute("name"))==="registro")||sheets[0];if(!pick)throw new Error("xlsx");
+ const rid=pick.getAttribute("r:id")||pick.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
+ const rel=[...rels.getElementsByTagName("Relationship")].find(r=>r.getAttribute("Id")===rid);
+ let tg=rel?rel.getAttribute("Target"):"worksheets/sheet1.xml";tg=tg.startsWith("/")?tg.slice(1):"xl/"+tg.replace(/^\.\//,"");
+ const ssx=await get("xl/sharedStrings.xml");
+ const ss=ssx?[...X(ssx).getElementsByTagName("si")].map(si=>[...si.getElementsByTagName("t")].filter(t=>t.parentNode.nodeName!=="rPh").map(t=>t.textContent).join("")):[];
+ const sx=await get(tg);if(!sx)throw new Error("xlsx");
+ const colIx=ref=>{const m=/^([A-Z]+)/.exec(ref||"");if(!m)return -1;let n=0;for(const ch of m[1])n=n*26+ch.charCodeAt(0)-64;return n-1};
+ const out=[];
+ [...X(sx).getElementsByTagName("row")].forEach(row=>{const ri=(+row.getAttribute("r")||out.length+1)-1,arr=[];let ci=-1;
+  [...row.getElementsByTagName("c")].forEach(c=>{const r=colIx(c.getAttribute("r"));ci=r>=0?r:ci+1;const t=c.getAttribute("t"),ve=c.getElementsByTagName("v")[0],vt=ve?ve.textContent:"";let val;
+   if(t==="s")val=ss[+vt]==null?"":ss[+vt];else if(t==="inlineStr")val=[...c.getElementsByTagName("t")].map(x=>x.textContent).join("");
+   else if(t==="str"||t==="e")val=vt;else if(t==="b")val=vt==="1";else val=vt===""?"":+vt;arr[ci]=val});
+  out[ri]=arr});
+ return out}
+const xe=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const FMTS=["dd/mm/yyyy","hh:mm","0.000","0.0%","0.00","0"];
+const colName=c=>{let n=c,l="";do{l=String.fromCharCode(65+n%26)+l;n=Math.floor(n/26)-1}while(n>=0);return l};
+const XL={utils:{encode_cell:({r,c})=>colName(c)+(r+1),book_new:()=>({sheets:[]}),book_append_sheet:(wb,ws,name)=>{wb.sheets.push({name,ws})}}};
+const absRef=ref=>ref.replace(/([A-Z]+)(\d+)/g,"$$$1$$$2");
+function sheetXml(ws,first){
+ const rows=new Map();
+ for(const k in ws){if(k[0]==="!")continue;const m=/^([A-Z]+)(\d+)$/.exec(k);if(!m)continue;const r=+m[2];if(!rows.has(r))rows.set(r,[]);let n=0;for(const ch of m[1])n=n*26+ch.charCodeAt(0)-64;rows.get(r).push([n,k,ws[k]])}
+ const hdr=!!ws["!hdr"],xmlRows=[...rows.keys()].sort((a,b)=>a-b).map(r=>{
+  const cells=rows.get(r).sort((a,b)=>a[0]-b[0]).map(([,ref,c])=>{
+   const s=hdr&&r===1?7:(c.z?FMTS.indexOf(c.z)+1:0),sa=s>0?' s="'+s+'"':"",num=c.t==="n"&&typeof c.v==="number"&&isFinite(c.v);
+   if(c.f!=null)return num?'<c r="'+ref+'"'+sa+'><f>'+xe(c.f)+'</f><v>'+c.v+'</v></c>':'<c r="'+ref+'"'+sa+' t="str"><f>'+xe(c.f)+'</f><v>'+xe(c.v==null?"":c.v)+'</v></c>';
+   if(num)return'<c r="'+ref+'"'+sa+'><v>'+c.v+'</v></c>';
+   return'<c r="'+ref+'"'+sa+' t="inlineStr"><is><t xml:space="preserve">'+xe(c.v==null?"":c.v)+'</t></is></c>'}).join("");
+  return'<row r="'+r+'"'+(hdr&&r===1?' ht="32" customHeight="1"':"")+'>'+cells+'</row>'}).join("");
+ const cols=(ws["!cols"]||[]).map((c,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+((c.wch||10)+0.7)+'" customWidth="1"/>').join("");
+ return'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+  (ws["!ref"]?'<dimension ref="'+ws["!ref"]+'"/>':"")+
+  '<sheetViews><sheetView workbookViewId="0"'+(first?' tabSelected="1"':"")+'>'+(hdr?'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/>':"")+'</sheetView></sheetViews>'+
+  '<sheetFormatPr defaultRowHeight="15"/>'+(cols?'<cols>'+cols+'</cols>':"")+'<sheetData>'+xmlRows+'</sheetData>'+
+  (ws["!autofilter"]?'<autoFilter ref="'+ws["!autofilter"].ref+'"/>':"")+'</worksheet>'}
+async function xlsxBlob(wb){
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',S=wb.sheets,NS='http://schemas.openxmlformats.org/';
+ const files=[{name:"[Content_Types].xml",data:H+'<Types xmlns="'+NS+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+S.map((x,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'</Types>'},
+  {name:"_rels/.rels",data:H+'<Relationships xmlns="'+NS+'package/2006/relationships"><Relationship Id="rId1" Type="'+NS+'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'}];
+ const dn=S.map((x,i)=>x.ws["!autofilter"]?'<definedName name="_xlnm._FilterDatabase" localSheetId="'+i+'" hidden="1">\''+xe(x.name.replace(/'/g,"''"))+'\'!'+absRef(x.ws["!autofilter"].ref)+'</definedName>':"").join("");
+ files.push({name:"xl/workbook.xml",data:H+'<workbook xmlns="'+NS+'spreadsheetml/2006/main" xmlns:r="'+NS+'officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>'+S.map((x,i)=>'<sheet name="'+xe(x.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join("")+'</sheets>'+(dn?'<definedNames>'+dn+'</definedNames>':"")+'<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'});
+ files.push({name:"xl/_rels/workbook.xml.rels",data:H+'<Relationships xmlns="'+NS+'package/2006/relationships">'+S.map((x,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+NS+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join("")+'<Relationship Id="rId'+(S.length+1)+'" Type="'+NS+'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'});
+ const xf=FMTS.map((f,i)=>'<xf numFmtId="'+(164+i)+'" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>').join("");
+ files.push({name:"xl/styles.xml",data:H+'<styleSheet xmlns="'+NS+'spreadsheetml/2006/main"><numFmts count="'+FMTS.length+'">'+FMTS.map((f,i)=>'<numFmt numFmtId="'+(164+i)+'" formatCode="'+xe(f)+'"/>').join("")+'</numFmts><fonts count="2"><font><sz val="10"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/><family val="2"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3A5F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+(FMTS.length+2)+'"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf+'<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'});
+ S.forEach((x,i)=>files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",data:sheetXml(x.ws,i===0)}));
+ return zipFiles(files)}
+//XLSX-START
+function buildWorkbook(X){
+ const NREG=Math.max(1000,st.log.length+200),PMAX=Math.max(71,st.procs.length+1),PN="'Parámetros'!";
+ const ord=[];CATS.forEach(c=>st.procs.filter(p=>(p.cat||"Otros")===c).forEach(p=>ord.push(p)));
+ const info={};st.procs.forEach(p=>series(p.id).forEach(x=>{info[x.r.id]=x}));
+ const days=d=>{const a=d.split("-").map(Number);return(Date.UTC(a[0],a[1]-1,a[2])-Date.UTC(1899,11,30))/864e5};
+ const frac=t=>{const a=String(t||"").split(":").map(Number);return a.length>1&&!isNaN(a[0])&&!isNaN(a[1])?(a[0]*60+a[1])/1440:null};
+ const num=(v,z)=>{const o={t:"n",v:v};if(z)o.z=z;return o},tx=v=>({t:"s",v:String(v)});
+ const fm=(f,v,z)=>{const o=typeof v==="number"?{t:"n",v:v}:{t:"s",v:v==null?"":String(v)};o.f=f;if(z)o.z=z;return o};
+ const cell=(ws,r,c,o)=>{ws[X.utils.encode_cell({r:r-1,c:c})]=o};
+ const wsR={"!hdr":true},sorted=st.log.slice().sort(cmp);
+ ["Fecha","Hora","Rotación / especialidad","Supervisor","Edad","Unidad edad","Sexo","ASA","Urgencia (E)","Diagnóstico","Tipo de anestesia","Procedimiento","Nivel de supervisión","Resultado","Nota","N° caso (auto)","Incremento (auto)","CUSUM (auto)"].forEach((h,i)=>cell(wsR,1,i,tx(h)));
+ for(let i=0;i<NREG;i++){const R=i+2,r=sorted[i],x=r&&info[r.id];
+  if(r){cell(wsR,R,0,num(days(r.date),"dd/mm/yyyy"));const t=frac(r.time);if(t!=null)cell(wsR,R,1,num(t,"hh:mm"));
+   [[2,r.rot],[3,r.sv],[5,r.age==null?"":r.ageU],[6,r.sex],[7,r.asa],[9,r.dx],[10,r.tipo],[11,proc(r.proc).name],[12,r.sup],[13,r.ok?"Éxito":"Fallo"],[14,r.note]].forEach(a=>{if(a[1])cell(wsR,R,a[0],tx(a[1]))});
+   if(r.age!=null)cell(wsR,R,4,num(r.age));cell(wsR,R,8,tx(r.asaE?"Sí":"No"))}
+  const c=r?calc(proc(r.proc)):null;
+  cell(wsR,R,15,fm('IF(L'+R+'="","",COUNTIF(L$2:L'+R+',L'+R+'))',x?x.k:""));
+  cell(wsR,R,16,fm('IF(OR(L'+R+'="",N'+R+'=""),"",IFERROR(IF(N'+R+'="Fallo",1,0)-INDEX('+PN+'$H$2:$H$'+PMAX+',MATCH(L'+R+','+PN+'$A$2:$A$'+PMAX+',0)),""))',x?(r.ok?-c.s:1-c.s):"","0.000"));
+  cell(wsR,R,17,fm('IF(Q'+R+'="","",SUMIFS(Q$2:Q'+R+',L$2:L'+R+',L'+R+'))',x?x.v:"","0.000"))}
+ wsR["!ref"]="A1:R"+(NREG+1);wsR["!autofilter"]={ref:"A1:R"+(NREG+1)};
+ wsR["!cols"]=[12,8,26,20,7,10,12,6,10,26,28,46,16,10,28,10,12,11].map(w=>({wch:w}));
+ const wsP={"!hdr":true},RL="Registro!$L$2:$L$"+(NREG+1),RN="Registro!$N$2:$N$"+(NREG+1),RQ="Registro!$Q$2:$Q$"+(NREG+1);
+ ["Procedimiento","p0 (fallo aceptable)","p1 (fallo inaceptable)","α","β","P","Q","s","h0 (límite inferior)","h1 (límite superior)","N° casos","Fallos","Tasa de fallo","CUSUM actual","Estado","Categoría"].forEach((h,i)=>cell(wsP,1,i,tx(h)));
+ for(let i=0;i<PMAX-1;i++){const R=i+2,p=ord[i];let v={};
+  if(p){cell(wsP,R,0,tx(p.name));cell(wsP,R,1,num(p.p0,"0.00"));cell(wsP,R,2,num(p.p1,"0.00"));cell(wsP,R,3,num(p.a,"0.00"));cell(wsP,R,4,num(p.b,"0.00"));cell(wsP,R,15,tx(p.cat||"Otros"));
+   const c=calc(p),S=series(p.id),n=S.length,fl=S.filter(z=>!z.r.ok).length,cur=n?S[n-1].v:0;
+   v={P:Math.log(p.p1/p.p0),Q:Math.log((1-p.p0)/(1-p.p1)),s:c.s,h0:c.h0,h1:c.h1,n,fl,rate:n?fl/n:"",cur,st:!n?"":cur<=c.h0?"Competencia alcanzada":cur>=c.h1?"Desempeño inaceptable":"En aprendizaje"}}
+  const G=p?v:{};
+  cell(wsP,R,5,fm('IF(OR($A'+R+'="",$B'+R+'="",$C'+R+'=""),"",LN(C'+R+'/B'+R+'))',p?G.P:"","0.000"));
+  cell(wsP,R,6,fm('IF(F'+R+'="","",LN((1-B'+R+')/(1-C'+R+')))',p?G.Q:"","0.000"));
+  cell(wsP,R,7,fm('IF(F'+R+'="","",G'+R+'/(F'+R+'+G'+R+'))',p?G.s:"","0.000"));
+  cell(wsP,R,8,fm('IF(F'+R+'="","",-LN((1-D'+R+')/E'+R+')/(F'+R+'+G'+R+'))',p?G.h0:"","0.000"));
+  cell(wsP,R,9,fm('IF(F'+R+'="","",LN((1-E'+R+')/D'+R+')/(F'+R+'+G'+R+'))',p?G.h1:"","0.000"));
+  cell(wsP,R,10,fm('IF(A'+R+'="","",COUNTIF('+RL+',A'+R+'))',p?G.n:"","0"));
+  cell(wsP,R,11,fm('IF(A'+R+'="","",COUNTIFS('+RL+',A'+R+','+RN+',"Fallo"))',p?G.fl:"","0"));
+  cell(wsP,R,12,fm('IF(OR(A'+R+'="",K'+R+'=0),"",L'+R+'/K'+R+')',p?G.rate:"","0.0%"));
+  cell(wsP,R,13,fm('IF(OR(A'+R+'="",F'+R+'=""),"",SUMIFS('+RQ+','+RL+',A'+R+'))',p?G.cur:"","0.000"));
+  cell(wsP,R,14,fm('IF(OR(A'+R+'="",F'+R+'="",K'+R+'=0),"",IF(N'+R+'<=I'+R+',"Competencia alcanzada",IF(N'+R+'>=J'+R+',"Desempeño inaceptable","En aprendizaje")))',p?G.st:""))}
+ wsP["!ref"]="A1:P"+PMAX;wsP["!cols"]=[46,12,12,7,7,9,9,9,13,13,10,9,11,12,24,28].map(w=>({wch:w}));
+ const wsL={},L=["Bitácora de anestesiología. Exportación del "+today()+".","","Registro: una fila por procedimiento, en el orden del formulario. Las columnas P a R (N.º de caso, incremento y CUSUM) se calculan solas.","Parámetros: p0, p1, α y β editables por procedimiento; el resumen (casos, fallos, CUSUM y estado) se recalcula al abrir el archivo.","Si agregas filas en Registro, copia hacia abajo las fórmulas de las columnas P a R y anota los casos en orden cronológico.","Para restaurar tus registros en la bitácora, usa Ajustes > Restaurar desde Excel o CSV y elige este archivo.","No escribas nombres ni datos identificables de pacientes en Diagnóstico o Nota."];
+ L.forEach((t,i)=>cell(wsL,i+1,0,tx(t)));wsL["!ref"]="A1:A"+L.length;wsL["!cols"]=[{wch:130}];
+ const wb=X.utils.book_new();X.utils.book_append_sheet(wb,wsR,"Registro");X.utils.book_append_sheet(wb,wsP,"Parámetros");X.utils.book_append_sheet(wb,wsL,"Léeme");
+ return wb}
+//XLSX-END
+// ---- Descargas y respaldo ----
+async function saveFile(name,blob){
+ try{if(window.claude&&window.claude.use){const d=await window.claude.use("downloads");if(d){await d.save({filename:name,data:blob});return"ok"}}}
+ catch(e){if(e&&e.code==="declined")return"declined";if(e&&e.code==="rate_limited")return"wait"}
+ try{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return"ok"}catch(e){return"fail"}}
+const shareOk=()=>{try{return STANDALONE&&!!navigator.canShare&&navigator.canShare({files:[new File(["x"],"x.xlsx",{type:XMIME})]})}catch(e){return false}};
+async function shareFile(name,blob){try{await navigator.share({files:[new File([blob],name,{type:blob.type})],title:name});return"ok"}catch(e){return e&&e.name==="AbortError"?"declined":"fail"}}
+const stamp=()=>today().replace(/-/g,"");
+const outcome=(r,ok)=>r==="ok"?ok:r==="declined"?"Descarga cancelada.":r==="wait"?"Espera unos segundos e inténtalo de nuevo.":"No se pudo guardar el archivo en este dispositivo.";
+function bkGet(){try{return JSON.parse(localStorage.getItem(BKKEY)||"{}")||{}}catch(e){return{}}}
+function bkSet(o){try{localStorage.setItem(BKKEY,JSON.stringify(Object.assign(bkGet(),o)))}catch(e){}}
+function drawBackup(){
+ const b=bkGet(),n=st.log.length,since=b.at?st.log.filter(r=>(r.ts||0)>b.at).length:n,days=b.at?Math.floor((Date.now()-b.at)/864e5):0;
+ const need=!(b.snooze&&Date.now()<b.snooze)&&since>0&&(b.at?(days>=14||since>=30):n>=5);
+ $("bkBanner").hidden=!need;
+ if(need)$("bkTxt").textContent=(since===1?"Tienes 1 registro sin respaldo.":"Tienes "+since+" registros sin respaldo.")+(b.at?" Tu último respaldo fue hace "+days+(days===1?" día.":" días."):"")+" Descarga el Excel y guárdalo fuera de este dispositivo.";
+ $("bkInfo").textContent=b.at?"Último respaldo descargado en este dispositivo: "+new Date(b.at).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})+".":"Aún no has descargado un respaldo en este dispositivo."}
+const btnsXl=()=>[$("xlTop"),$("xlSet"),$("bkBtn"),$("shareBtn")];
+async function dlXlsx(viaShare){
+ btnsXl().forEach(b=>{b.disabled=true});
+ try{const name="Bitacora_anestesiologia_"+stamp()+".xlsx",blob=await xlsxBlob(buildWorkbook(XL));
+  const r=viaShare?await shareFile(name,blob):await saveFile(name,blob);
+  if(r==="ok"){bkSet({at:Date.now(),snooze:0});drawBackup()}
+  say(outcome(r,viaShare?"Excel listo para enviar: "+st.log.length+" registros.":"Excel descargado: "+st.log.length+" registros."))}
+ catch(e){say("No se pudo generar el Excel. Descarga el CSV desde Ajustes, en Opciones con CSV.")}
+ finally{btnsXl().forEach(b=>{b.disabled=false})}}
+async function dlCsv(){const r=await saveFile("Bitacora_anestesiologia_"+stamp()+".csv",new Blob(["﻿"+csvText()],{type:"text/csv;charset=utf-8"}));
+ if(r==="ok"){bkSet({at:Date.now(),snooze:0});drawBackup()}msgS(outcome(r,"CSV descargado ("+st.log.length+" registros)."))}
+const iosApp=STANDALONE&&navigator.standalone===true;
+$("xlTop").onclick=()=>dlXlsx(iosApp&&shareOk());$("xlSet").onclick=()=>dlXlsx(false);$("bkBtn").onclick=()=>dlXlsx(iosApp&&shareOk());
+$("shareBtn").onclick=()=>dlXlsx(true);$("dlCsvBtn").onclick=dlCsv;
+$("bkLater").onclick=()=>{bkSet({snooze:Date.now()+3*864e5});drawBackup()};
+$("migBtn").onclick=migrate;$("migBtn2").onclick=migrate;
+// ---- Modo compartido: instalación y almacenamiento ----
+async function drawPersist(){const el=$("persistInfo");if(!STANDALONE||!navigator.storage||!navigator.storage.persisted)return;
+ let p=false;try{p=await navigator.storage.persisted()}catch(e){}
+ el.hidden=false;el.textContent=p?"Este navegador protege tus datos contra el borrado automático.":"El navegador podría borrar tus datos si el dispositivo se queda sin espacio. Instalar la app y descargar respaldos reduce ese riesgo."}
+let askedPersist=false;
+async function askPersist(){if(askedPersist||!navigator.storage||!navigator.storage.persist)return;askedPersist=true;try{await navigator.storage.persist()}catch(e){}drawPersist()}
+let installEv=null;
+window.addEventListener("beforeinstallprompt",e=>{if(!STANDALONE)return;e.preventDefault();installEv=e;$("installBtn").hidden=false});
+$("installBtn").onclick=async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;$("installBtn").hidden=true};
+window.addEventListener("appinstalled",()=>{$("installBtn").hidden=true;askPersist()});
+refresh();
+if(SHARED){$("dataH").textContent="Dónde se guardan tus datos";$("installInfo").hidden=false;$("shareBtn").hidden=!shareOk();setCloud("dev");drawPersist()}
+else if(SYNC){$("dataH").textContent="Cuenta y sincronización";$("syncBox").hidden=false;$("installInfo").hidden=false;$("shareBtn").hidden=!shareOk();drawPersist();bootSync()}
+else{setCloud("loc");connectCloud()}
+})();
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+</body>
+</html>

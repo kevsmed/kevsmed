@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis herramientas de anestesiología</title>
+<meta name="description" content="Apps, plantillas y recursos de anestesiología.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Portada de una sola columna: encabezado con trazo de capnografía, buscador, y dos rejillas (apps, plantillas). */
+:root{
+ --bg:#f1f5f5;--card:#ffffff;--ink:#132327;--mute:#566b70;--line:#d4e0e0;--acc:#0f766e;--acc-ink:#ffffff;--soft:#e3f0ee;--warn-bg:#fdecea;--warn-ink:#9b1c1c;
+ --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e191c;--card:#152429;--ink:#e3eef0;--mute:#97adb2;--line:#27393e;--acc:#4fd1c5;--acc-ink:#062320;--soft:#18363a;--warn-bg:#3a1717;--warn-ink:#fca5a5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e191c;--card:#152429;--ink:#e3eef0;--mute:#97adb2;--line:#27393e;--acc:#4fd1c5;--acc-ink:#062320;--soft:#18363a;--warn-bg:#3a1717;--warn-ink:#fca5a5;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding-inline:16px;padding-block:calc(28px + env(safe-area-inset-top,0px)) calc(48px + env(safe-area-inset-bottom,0px))}
+header{display:grid;gap:10px;margin-bottom:22px}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.12;font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.lead{margin:0;max-width:62ch;color:var(--mute);font-size:17px}
+.byline{margin:0;font-size:14px;color:var(--mute)}
+.byline b{color:var(--ink);font-weight:500}
+.trace{display:block;width:100%;max-width:420px;height:34px;margin-top:2px}
+.trace path{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.7}
+.trace line{stroke:var(--line);stroke-width:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 26px}
+.search{flex:1 1 280px;max-width:420px;position:relative}
+.search input{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 36px}
+.search svg{position:absolute;left:11px;top:50%;width:16px;height:16px;transform:translateY(-50%);stroke:var(--mute);fill:none;stroke-width:2}
+.search input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.count{font:400 13px/1.4 var(--mono);color:var(--mute);margin:0;font-variant-numeric:tabular-nums}
+section{margin-bottom:34px}
+.sh{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+h2{font-size:20px;font-weight:600;margin:0}
+.sh .n{font:400 13px var(--mono);color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card h3{font-size:17px;font-weight:600;margin:0;line-height:1.3}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:12px;background:var(--soft);color:var(--ink);border-radius:99px;padding:2px 10px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+.meta{font:400 12px/1.4 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.fmt{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);border:1px solid currentColor;border-radius:4px;padding:4px 6px;align-self:flex-start}
+.btn{display:inline-flex;align-items:center;gap:6px;font:500 14px/1 var(--sans);text-decoration:none;color:var(--acc-ink);background:var(--acc);border:1px solid var(--acc);border-radius:7px;padding:9px 14px;white-space:nowrap}
+.btn.sec{background:transparent;color:var(--acc)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.empty{color:var(--mute);font-size:15px;margin:0;padding:18px;border:1px dashed var(--line);border-radius:10px}
+.alert{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:14px 16px;margin:0 0 22px;font-size:15px}
+.alert code{font-family:var(--mono);font-size:13px}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--mute);font-size:13px;display:grid;gap:4px}
+footer p{margin:0;max-width:70ch}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--acc)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <p class="eyebrow" id="ctx">Residencia de Anestesiología</p>
+ <h1 id="ttl">Mis herramientas de anestesiología</h1>
+ <svg class="trace" viewBox="0 0 420 34" aria-hidden="true" preserveAspectRatio="none"><line x1="0" y1="30" x2="420" y2="30"/><path d="M0 30 H22 C26 30 26 8 32 7 L78 5 C82 5 83 30 88 30 H128 C132 30 132 8 138 7 L184 5 C188 5 189 30 194 30 H234 C238 30 238 8 244 7 L290 5 C294 5 295 30 300 30 H340 C344 30 344 8 350 7 L396 5 C400 5 401 30 406 30 H420"/></svg>
+ <p class="lead" id="desc">Apps, plantillas y recursos que he creado durante la residencia.</p>
+ <p class="byline" id="by" hidden></p>
+</header>
+
+<div class="alert" id="err" role="alert" hidden></div>
+
+<div class="toolbar">
+ <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar por nombre o tema" aria-label="Buscar apps y plantillas" autocomplete="off"></label>
+ <p class="count" id="count" aria-live="polite"></p>
+</div>
+
+<section aria-labelledby="hApps">
+ <div class="sh"><h2 id="hApps">Apps</h2><span class="n" id="nApps"></span></div>
+ <div class="grid" id="apps"></div>
+ <p class="empty" id="eApps" hidden></p>
+</section>
+
+<section aria-labelledby="hPl">
+ <div class="sh"><h2 id="hPl">Plantillas y documentos</h2><span class="n" id="nPl"></span></div>
+ <div class="grid" id="pl"></div>
+ <p class="empty" id="ePl" hidden></p>
+</section>
+
+<footer>
+ <p>Las apps de este sitio guardan tus registros en tu propio dispositivo: este sitio no recibe ni almacena información de nadie.</p>
+ <p>No registres nombres, documentos ni historias clínicas de pacientes.</p>
+</footer>
+</div>
+
+<script>
+window.__catErr=null;
+window.addEventListener("error",function(e){if(e&&e.filename&&/catalogo\.js/.test(e.filename))window.__catErr={line:e.lineno,msg:e.message}},true);
+</script>
+<script src="catalogo.js" onerror="window.__catMissing=true"></script>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ var MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+ var problems=[];
+ function fdate(s){var m=/^(\d{4})-(\d{1,2})/.exec(String(s||""));return m&&+m[2]>=1&&+m[2]<=12?MESES[+m[2]-1]+" "+m[1]:(s?String(s):"")}
+ function ext(u){return /^https?:\/\//i.test(String(u||""))}
+ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+ function icon(kind){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 16 16");s.setAttribute("aria-hidden","true");
+  var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",kind==="dl"?"M8 2v8m0 0L5 7m3 3 3-3M3 13h10":kind==="ext"?"M9 3h4v4M13 3 7 9M11 9v4H3V5h4":"M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5");s.appendChild(p);return s}
+ function norm(list,kind){
+  if(!Array.isArray(list)){if(list!=null)problems.push("La lista de "+kind+" no tiene el formato correcto: debe ir entre corchetes [ ].");return[]}
+  var out=[];list.forEach(function(it,i){
+   if(!it||typeof it!=="object"){problems.push("El elemento "+(i+1)+" de "+kind+" está vacío o mal escrito.");return}
+   var link=kind==="apps"?it.enlace:it.archivo;
+   if(!it.nombre||!link){problems.push("El elemento "+(i+1)+" de "+kind+" ("+(it.nombre||"sin nombre")+") no tiene "+(it.nombre?(kind==="apps"?"enlace":"archivo"):"nombre")+".");return}
+   out.push(it)});return out}
+ var C=window.CATALOGO;
+ if(!C){
+  var a=$("err");a.hidden=false;
+  if(window.__catMissing){a.textContent="No se encontró el archivo catalogo.js. Súbelo a la misma carpeta que index.html."}
+  else{var e=window.__catErr;a.innerHTML="";a.appendChild(document.createTextNode("Hay un error de escritura en catalogo.js"+(e&&e.line?", cerca de la línea "+e.line:"")+". Revisa que cada texto esté entre comillas, que haya una coma entre bloques y que no falte ninguna llave } o corchete ]."))}
+  C={};
+ }
+ var S=C.sitio||{};
+ if(S.titulo){$("ttl").textContent=S.titulo;document.title=S.titulo}
+ if(S.contexto)$("ctx").textContent=S.contexto;
+ if(S.descripcion)$("desc").textContent=S.descripcion;
+ if(S.autor&&!/^tu nombre$/i.test(S.autor)){var by=$("by");by.hidden=false;by.appendChild(document.createTextNode("Por "));by.appendChild(el("b",null,S.autor))}
+ var APPS=norm(C.apps,"apps"),PL=norm(C.plantillas,"plantillas");
+ if(problems.length){var a2=$("err");a2.hidden=false;a2.textContent="Revisa catalogo.js: "+problems.join(" ")}
+ function hay(it,q){if(!q)return true;var t=[it.nombre,it.descripcion,it.formato].concat(it.etiquetas||[]).join(" ").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();return q.split(/\s+/).every(function(w){return t.indexOf(w)>=0})}
+ function appCard(it){
+  var c=el("article","card");c.appendChild(el("h3",null,it.nombre));if(it.descripcion)c.appendChild(el("p",null,it.descripcion));
+  if(Array.isArray(it.etiquetas)&&it.etiquetas.length){var ul=el("ul","tags");it.etiquetas.forEach(function(t){ul.appendChild(el("li",null,t))});c.appendChild(ul)}
+  var f=el("div","foot");f.appendChild(el("span","meta",fdate(it.fecha)));
+  var b=el("a","btn");b.href=it.enlace;b.appendChild(document.createTextNode(ext(it.enlace)?"Abrir enlace":"Abrir app"));b.appendChild(icon(ext(it.enlace)?"ext":"go"));
+  if(ext(it.enlace)){b.target="_blank";b.rel="noopener"}
+  f.appendChild(b);c.appendChild(f);return c}
+ function plCard(it){
+  var c=el("article","card");if(it.formato)c.appendChild(el("span","fmt",it.formato));c.appendChild(el("h3",null,it.nombre));if(it.descripcion)c.appendChild(el("p",null,it.descripcion));
+  var f=el("div","foot");f.appendChild(el("span","meta",fdate(it.fecha)));
+  var b=el("a","btn sec");b.href=it.archivo;
+  if(ext(it.archivo)){b.target="_blank";b.rel="noopener";b.appendChild(document.createTextNode("Abrir"));b.appendChild(icon("ext"))}
+  else{b.setAttribute("download","");b.appendChild(document.createTextNode("Descargar"));b.appendChild(icon("dl"))}
+  f.appendChild(b);c.appendChild(f);return c}
+ function render(){
+  var q=$("q").value.trim().normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  var A=APPS.filter(function(x){return hay(x,q)}),P=PL.filter(function(x){return hay(x,q)});
+  var ga=$("apps"),gp=$("pl");ga.innerHTML="";gp.innerHTML="";A.forEach(function(x){ga.appendChild(appCard(x))});P.forEach(function(x){gp.appendChild(plCard(x))});
+  $("nApps").textContent=APPS.length?(q?A.length+" de "+APPS.length:APPS.length):"";$("nPl").textContent=PL.length?(q?P.length+" de "+PL.length:PL.length):"";
+  var ea=$("eApps"),ep=$("ePl");
+  ea.hidden=A.length>0;ea.textContent=APPS.length?"Ninguna app coincide con la búsqueda.":"Aún no hay apps. Agrégalas en catalogo.js.";
+  ep.hidden=P.length>0;ep.textContent=PL.length?"Ninguna plantilla coincide con la búsqueda.":"Aún no hay plantillas. Agrégalas en catalogo.js.";
+  $("count").textContent=APPS.length+(APPS.length===1?" app":" apps")+" · "+PL.length+(PL.length===1?" plantilla":" plantillas")}
+ $("q").addEventListener("input",render);render();
+})();
+</script>
+</body>
+</html>
