@@ -3,6 +3,6 @@
 // Los encuentras en Supabase: botón Connect, o Project Settings > API Keys.
 // La clave publicable puede ir en la página: solo da acceso a lo que permite la seguridad por usuario.
 window.BITACORA_CONFIG = {
-  url: "PEGA_AQUI_LA_URL",   // ejemplo: https://abcdefghijklmnop.supabase.co
-  key: "PEGA_AQUI_LA_CLAVE_PUBLICABLE"    // empieza por sb_publishable_ (sirve también la clave anon heredada)
+  url: "https://kwscxpernkimcxhlbbtb.supabase.co",   // ejemplo: https://abcdefghijklmnop.supabase.co
+  key: "sb_publishable_FXN9l7vwJBUq-iotWC9HOw_oZyOSIg1"    // empieza por sb_publishable_ (sirve también la clave anon heredada)
 };
