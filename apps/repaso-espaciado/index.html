@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anestesia · Repaso espaciado</title>
+<style>
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --panel-2:#faf9f7; --line:#e2dfd8;
+  --ink:#1b1a18; --ink-2:#5c574f; --ink-3:#8b857a;
+  --accent:#2f6f62; --accent-ink:#fff;
+  --again:#b04a3f; --hard:#b4762c; --good:#2f6f62; --easy:#3b6fa8;
+  --ok:#2f6f62; --bad:#b04a3f;
+  --r:14px; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14161a; --panel:#1c1f24; --panel-2:#22262c; --line:#2f343b;
+    --ink:#eceae6; --ink-2:#a8a49c; --ink-3:#77736b;
+    --accent:#4e9b89; --again:#d4675a; --hard:#d49a4a; --good:#4e9b89; --easy:#6396c9;
+    --ok:#4e9b89; --bad:#d4675a;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.55; padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 90px}
+header{
+  position:sticky;top:0;z-index:20;background:var(--bg);
+  padding:14px 0 8px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.brand h1{font-size:15px;margin:0;font-weight:650;letter-spacing:-.01em}
+.brand small{color:var(--ink-3);font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  flex:none;background:transparent;border:1px solid transparent;color:var(--ink-2);
+  padding:7px 13px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;
+}
+nav button.on{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:600}
+.view{display:none;padding-top:16px}
+.view.on{display:block}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card+.card{margin-top:12px}
+.muted{color:var(--ink-2)}
+.tiny{font-size:13px}
+h2{font-size:17px;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:14px;margin:18px 0 8px;color:var(--ink-2);font-weight:600;
+   text-transform:uppercase;letter-spacing:.06em}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{
+  background:var(--panel);border:1px solid var(--line);color:var(--ink-2);
+  padding:6px 11px;border-radius:99px;font-size:13px;cursor:pointer;font-family:inherit;
+}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.chip .n{opacity:.65;margin-left:5px;font-variant-numeric:tabular-nums}
+
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:12px}
+.tag{padding:3px 9px;border-radius:99px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+.tag.lvl{font-weight:600}
+.q{font-size:19px;line-height:1.45;font-weight:550;letter-spacing:-.01em;margin:4px 0 16px;white-space:pre-wrap}
+textarea{
+  width:100%;min-height:76px;background:var(--panel-2);color:var(--ink);
+  border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:15px;resize:vertical;
+}
+.a{white-space:pre-wrap;font-size:15.5px;line-height:1.62;border-top:1px dashed var(--line);
+   margin-top:14px;padding-top:14px}
+.src{margin-top:12px;font-size:12.5px;color:var(--ink-3);border-left:2px solid var(--line);padding-left:9px}
+.btn{
+  display:block;width:100%;background:var(--accent);color:var(--accent-ink);border:0;
+  border-radius:11px;padding:13px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px;
+}
+.btn.sec{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.grades button{
+  border:0;border-radius:11px;padding:11px 4px;color:#fff;font:inherit;font-size:13px;
+  font-weight:600;cursor:pointer;line-height:1.25;
+}
+.grades span{display:block;font-size:10.5px;font-weight:400;opacity:.85;margin-top:2px;
+  font-variant-numeric:tabular-nums}
+.g1{background:var(--again)} .g2{background:var(--hard)} .g3{background:var(--good)} .g4{background:var(--easy)}
+.ops{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.op{
+  text-align:left;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);
+  padding:12px;border-radius:11px;font:inherit;font-size:15px;cursor:pointer;line-height:1.45;
+}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.op.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.op:disabled{cursor:default}
+.row{display:flex;gap:8px;align-items:center}
+.row .btn{margin-top:0}
+input[type=number],input[type=text]{
+  width:100%;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);
+  border-radius:10px;padding:12px;font:inherit;font-size:17px;font-variant-numeric:tabular-nums;
+}
+.unit{color:var(--ink-3);font-size:14px;white-space:nowrap}
+.verdict{margin-top:12px;padding:12px;border-radius:11px;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid var(--ok)}
+.verdict.bad{background:color-mix(in srgb,var(--bad) 12%,transparent);border:1px solid var(--bad)}
+.verdict b{display:block;margin-bottom:5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}
+.stat .v{font-size:25px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .k{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+.bar{height:7px;background:var(--panel-2);border-radius:99px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.list li:last-child{border-bottom:0}
+.right{float:right;color:var(--ink-3);font-size:13px;font-variant-numeric:tabular-nums}
+.empty{text-align:center;padding:44px 18px;color:var(--ink-3)}
+.empty .big{font-size:36px;margin-bottom:10px}
+.caseitem{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:14px;font:inherit;cursor:pointer;margin-bottom:9px;color:var(--ink)}
+.caseitem b{display:block;font-size:16px;margin-bottom:3px}
+.caseitem span{font-size:13px;color:var(--ink-3)}
+.prog{display:flex;gap:4px;margin-bottom:14px}
+.prog i{height:3px;flex:1;background:var(--line);border-radius:99px}
+.prog i.done{background:var(--accent)}
+.flag{background:none;border:0;color:var(--ink-3);font:inherit;font-size:12.5px;cursor:pointer;padding:4px 0}
+.flag.on{color:var(--hard);font-weight:600}
+.warn{background:color-mix(in srgb,var(--hard) 11%,transparent);border:1px solid var(--hard);
+  border-radius:11px;padding:12px;font-size:13.5px;line-height:1.55}
+.scene{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:13px;
+  font-size:14.5px;line-height:1.55;margin-bottom:14px}
+footer{text-align:center;color:var(--ink-3);font-size:12px;padding:26px 0 10px;line-height:1.6}
+</style>
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Barra de Anestesia Kevs -->
+<style>
+#kevs-bar{display:flex;align-items:center;gap:10px;margin:0;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));
+ background:linear-gradient(180deg,#245782,#12304d);border-bottom:2px solid #c99a3c;box-sizing:border-box;width:100%}
+#kevs-bar a{width:auto!important;max-width:100%;display:inline-flex;align-items:center;gap:8px;color:#f3e7cc;text-decoration:none;font:600 13px/1.2 Cinzel,Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
+#kevs-bar a:hover,#kevs-bar a:focus-visible{color:#ffffff;text-decoration:underline;text-underline-offset:3px}
+#kevs-bar a:focus-visible{outline:2px solid #e3c98e;outline-offset:3px}
+#kevs-bar svg{width:14px!important;height:14px!important;min-width:0!important;max-width:14px!important;flex:none!important;margin:0!important;display:block!important}
+#kevs-bar,#kevs-bar *{box-sizing:border-box}
+</style>
+<nav id="kevs-bar" aria-label="Sitio"><a href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H4m0 0 4-4M4 8l4 4"/></svg>Anestesia Kevs</a></nav>
+
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="dot"></div>
+    <h1>Anestesia · Repaso espaciado</h1>
+    <small id="hdrDue"></small>
+  </div>
+  <nav id="nav">
+    <button class="on" data-v="estudiar">Estudiar</button>
+    <button data-v="simulacion">Simulación</button>
+    <button data-v="progreso">Progreso</button>
+    <button data-v="temario">Temario</button>
+  </nav>
+</header>
+
+<section class="view on" id="v-estudiar"></section>
+<section class="view" id="v-simulacion"></section>
+<section class="view" id="v-progreso"></section>
+<section class="view" id="v-temario"></section>
+
+<footer>
+  Herramienta de estudio construida solo con el material de tu Drive.<br>
+  No sustituye el juicio clínico ni sirve para decisiones asistenciales.
+</footer>
+</div>
+
+<script>
+/* ============================================================
+   BANCO DE CONTENIDO — generado solo desde el Drive
+   "Residencia Anestesiología - UPB"
+   Cada tarjeta lleva fuente (archivo + sección).
+   ============================================================ */
+
+const FUENTES = {
+  rnm_doc:   "RELAJANTES NEUROMUSCULARES (resumen propio)",
+  rnm_mil:   "Relajantes neuromusculares Miller.pdf — cap. 24",
+  vm_doc:    "VENTILACIÓN MECÁNICA (resumen propio)",
+  mec_doc:   "MECÁNICA DE LA VENTILACIÓN (resumen propio)",
+  vm_mec:    "VENTILACIÓN MECÁNICA + MECÁNICA DE LA VENTILACIÓN (resúmenes propios)"
+};
+
+/* Temas = mazos. El criterio es por tema, no por rotación. */
+const TEMAS = [
+  { id: "rnm", nombre: "Relajantes neuromusculares", color: "#7c6cf0" },
+  { id: "rev", nombre: "Reversión y bloqueo residual", color: "#d4784a" },
+  { id: "vm",  nombre: "Ventilación mecánica y mecánica respiratoria", color: "#3f9e8c" }
+];
+
+/* Niveles de razonamiento
+   1 dato · 2 mecanismo · 3 qué pasa si · 4 cadena clínica */
+const NIVELES = {
+  1: { nombre: "Dato", desc: "Dosis, cifras, valores" },
+  2: { nombre: "Mecanismo", desc: "Por qué ocurre" },
+  3: { nombre: "¿Qué pasa si…?", desc: "Interacciones y situaciones" },
+  4: { nombre: "Cadena clínica", desc: "Identificar, corregir, prevenir" }
+};
+
+/* tipo: "libre" (escribe y autocalifica) | "mc" (opción múltiple) | "cloze" */
+const TARJETAS = [
+
+/* ---------- RNM · NIVEL 1 · DATO ---------- */
+{ id:"rnm-d01", tema:"rnm", nivel:1, tipo:"libre",
+  p:"DE95 de la succinilcolina. Da el rango clásico y el valor que estimaron las técnicas de dosis-respuesta acumulativa.",
+  r:"Clásica: 0,51–0,63 mg/kg.\nCon técnicas de dosis-respuesta acumulativa (Kopman et al.) la potencia es mucho mayor: DE95 inferior a 0,3 mg/kg.",
+  f:"rnm_mil", sec:"Farmacocinética y farmacodinámica" },
+
+{ id:"rnm-d02", tema:"rnm", nivel:1, tipo:"libre",
+  p:"Succinilcolina 1 mg/kg: ¿en cuánto tiempo suprime por completo la respuesta neuromuscular y cuánto tarda la recuperación del 90% de la fuerza?",
+  r:"Supresión completa en ~60 segundos.\nRecuperación del 90% de la fuerza muscular: 9–13 minutos, en paciente con butirilcolinesterasa genotípicamente normal.",
+  f:"rnm_mil", sec:"Farmacocinética y farmacodinámica" },
+
+{ id:"rnm-d03", tema:"rnm", nivel:1, tipo:"cloze",
+  p:"La semivida de eliminación de la succinilcolina es de ___ y solo el ___ % del fármaco IV llega a la placa neuromuscular.",
+  r:"47 segundos · 10 % (el 90 % se hidroliza antes de llegar)",
+  f:"rnm_doc", sec:"Farmacocinética y farmacodinámica" },
+
+{ id:"rnm-d04", tema:"rnm", nivel:1, tipo:"libre",
+  p:"DE95 (mg/kg) de rocuronio, vecuronio, cisatracurio, atracurio y pancuronio.",
+  r:"Rocuronio 0,305 (0,257–0,521)\nVecuronio 0,043 (0,037–0,059)\nCisatracurio 0,04 (0,032–0,05)\nAtracurio 0,21 (0,13–0,28)\nPancuronio 0,067 (0,059–0,080)\n\nMedianas e intervalos; medidos en aductor del pulgar tras estimulación del cubital.",
+  f:"rnm_mil", sec:"Tabla 24.3 — relaciones dosis-respuesta" },
+
+{ id:"rnm-d05", tema:"rnm", nivel:1, tipo:"libre",
+  p:"Dosis de intubación (mg/kg) de rocuronio, vecuronio, cisatracurio y atracurio.",
+  r:"Rocuronio 0,6–1,0\nVecuronio 0,1–0,2\nCisatracurio 0,15–0,2\nAtracurio 0,5–0,6\n\nSon una guía: la necesidad individual se confirma con monitorización neuromuscular.",
+  f:"rnm_mil", sec:"Tabla 24.4 — guía de dosificación" },
+
+{ id:"rnm-d06", tema:"rnm", nivel:1, tipo:"libre",
+  p:"Dosis de perfusión continua (µg/kg/min) para mantener inhibición de las contracciones del 90–95 % con N₂O/O₂: rocuronio, cisatracurio, atracurio, vecuronio y mivacurio.",
+  r:"Rocuronio 9–12\nCisatracurio 1–2\nAtracurio 4–12\nVecuronio 0,8–1,0\nMivacurio 3–15",
+  f:"rnm_mil", sec:"Tabla 24.4 — perfusión continua" },
+
+{ id:"rnm-d07", tema:"rnm", nivel:1, tipo:"mc",
+  p:"La potencia molar (DE95) del rocuronio corresponde aproximadamente a:",
+  ops:["13 % de la del vecuronio y 9 % de la del cisatracurio",
+       "9 % de la del vecuronio y 13 % de la del cisatracurio",
+       "El doble de la del vecuronio",
+       "La misma que la del atracurio"],
+  ok:0,
+  r:"Rocuronio tiene potencia molar (DE95) de 0,54 µM/kg ≈ 13 % de la del vecuronio y 9 % de la del cisatracurio. Es menos potente, y por eso inicia más rápido.",
+  f:"rnm_mil", sec:"Factores determinantes del inicio de acción" },
+
+{ id:"rnm-d08", tema:"rnm", nivel:1, tipo:"libre",
+  p:"Cuánto aumenta el potasio sérico tras una dosis de succinilcolina en un individuo sano.",
+  r:"Aproximadamente 0,5 mEq/L. En el individuo sano es tolerable y sin repercusiones.\n\n⚠ Tu resumen escribe «0,5 mEq/dL»; la unidad del potasio sérico es mEq/L. Cifra correcta, unidad mal escrita en la fuente.",
+  f:"rnm_doc", sec:"Efectos adversos — electrolíticos" },
+
+{ id:"rnm-d09", tema:"rnm", nivel:1, tipo:"libre",
+  p:"Curso temporal del aumento de la presión intraocular tras succinilcolina.",
+  r:"Empieza a aumentar 1 minuto después de la administración.\nPico máximo entre los 2 y 4 minutos.\nDisminuye hacia los 6 minutos.",
+  f:"rnm_doc", sec:"Efectos adversos — oculares" },
+
+{ id:"rnm-d10", tema:"rnm", nivel:1, tipo:"mc",
+  p:"¿En qué cirugía oftalmológica está contraindicada la succinilcolina?",
+  ops:["En toda cirugía ocular","Solo en cirugía de cámara anterior","Solo en cirugía de retina","No está contraindicada en ninguna"],
+  ok:1,
+  r:"No está contraindicada en cirugías oculares, EXCEPTO en cirugía de cámara anterior.",
+  f:"rnm_doc", sec:"Efectos adversos — oculares" },
+
+{ id:"rnm-d11", tema:"rnm", nivel:1, tipo:"cloze",
+  p:"El aumento de la presión intragástrica por succinilcolina puede causar reflujo si supera la presión del esfínter esofágico inferior, que es de ___ cmH₂O.",
+  r:"28 cmH₂O. Riesgo principal en embarazo, obstrucción intestinal, hernia hiatal o ascitis.\n\n⚠ DISCREPANCIA: el capítulo 24 de Miller señala que la presión de barrera de la unión gastroesofágica es con frecuencia inferior a 15 cmH₂O. Tu resumen usa 28 cmH₂O.",
+  f:"rnm_doc", sec:"Efectos adversos — gástricos" },
+
+{ id:"rnm-d12", tema:"rnm", nivel:1, tipo:"libre",
+  p:"Clasificación de los BNM no despolarizantes por duración de efecto, con dosis equipotentes.",
+  r:"Prolongado: > 50 minutos (pancuronio, d-tubocurarina)\nIntermedio: 20–50 minutos (rocuronio, vecuronio, atracurio, cisatracurio)\nCorto: < 20 minutos (mivacurio)",
+  f:"rnm_doc", sec:"Clasificación" },
+
+{ id:"rnm-d13", tema:"rnm", nivel:1, tipo:"libre",
+  p:"Metabolismo y eliminación de rocuronio, vecuronio, pancuronio, atracurio y cisatracurio.",
+  r:"Rocuronio: no se metaboliza. Eliminación hepática > 70 %, renal 10–20 %.\nVecuronio: metabolismo hepático 30–40 %. Eliminación hepática 50–60 %, renal 40–50 %.\nPancuronio: metabolismo hepático 10–20 %. Eliminación renal 85 %, hepática 15 %.\nAtracurio: Hofmann + hidrólisis de ésteres. Renal 10–40 %.\nCisatracurio: Hofmann. Renal 16 % del total.\n\n⚠ DISCREPANCIA ENTRE TUS FUENTES: para el porcentaje del aclaramiento por Hofmann, tu resumen dice 60–90 % en atracurio y ~70 % en cisatracurio (con interrogante en el propio texto). El capítulo 24 de Miller dice 50 % en atracurio y 77 % en cisatracurio. Verifica cuál vas a dar por válido.\n\nRegla: bencilisoquinolinas → Hofmann; aminoesteroides → hepático, excepto rocuronio que no se metaboliza, y pancuronio que se elimina por riñón.",
+  f:"rnm_doc", sec:"Metabolismo y eliminación" },
+
+{ id:"rnm-d14", tema:"rnm", nivel:1, tipo:"libre",
+  p:"Tiempo de latencia habitual de un BNM no despolarizante a dosis de intubación.",
+  r:"1–2 minutos tras la administración IV (60–90 segundos).\nLa dosis tradicional de intubación es DE95 (límite inferior) × 2.",
+  f:"rnm_doc", sec:"Dosificación" },
+
+/* ---------- RNM · NIVEL 2 · MECANISMO ---------- */
+{ id:"rnm-m01", tema:"rnm", nivel:2, tipo:"libre",
+  p:"Explica por qué la succinilcolina NO produce fade al tren de cuatro, mientras los no despolarizantes sí.",
+  r:"La succinilcolina no tiene afinidad por el receptor nicotínico presináptico α3β2, que es el que modula la liberación de acetilcolina. Al no bloquearlo, la ACh en la hendidura no disminuye con la estimulación repetida y cada contracción mantiene su amplitud: no hay atenuación progresiva.\n\nLos BNM no despolarizantes sí bloquean el receptor presináptico: con cada estímulo deja de movilizarse ACh entre el almacén de reserva y el fácilmente liberable, la ACh disponible cae y la fuerza de cada contracción disminuye progresivamente (fade).",
+  f:"rnm_doc", sec:"Placa neuromuscular — receptores presinápticos" },
+
+{ id:"rnm-m02", tema:"rnm", nivel:2, tipo:"libre",
+  p:"¿Por qué un BNM más potente tiene un inicio de acción más lento? Menciona los tres conceptos implicados.",
+  r:"El inicio es inversamente proporcional a la potencia.\n\n1. Número de moléculas: a mayor potencia se administran menos moléculas, por lo que tardan más en interactuar con los receptores.\n2. Margen de seguridad: hay que ocupar cerca del 90 % de los receptores para que cese la contracción; con menos moléculas se tarda más en saturarlos.\n3. Difusión amortiguada: el fármaco potente se une y desune del receptor permaneciendo en el sitio de acción, sin difundir ni estimular otros receptores, lo que retrasa aún más alcanzar el margen de seguridad.",
+  f:"rnm_doc", sec:"Factores determinantes del inicio de acción" },
+
+{ id:"rnm-m03", tema:"rnm", nivel:2, tipo:"libre",
+  p:"Mecanismo de acción de la succinilcolina, paso a paso.",
+  r:"Se une al receptor nicotínico como agonista competitivo → despolarización persistente, similar a la de la ACh pero más prolongada → desensibiliza el receptor e inhibe los canales de sodio voltaje-dependientes, con aumento de la permeabilidad al potasio → se bloquea el potencial de acción → bloqueo neuromuscular.",
+  f:"rnm_doc", sec:"BNM despolarizantes — mecanismo" },
+
+{ id:"rnm-m04", tema:"rnm", nivel:2, tipo:"libre",
+  p:"Por qué el metabolito 3-OH del pancuronio y del vecuronio importa en la enfermedad renal crónica.",
+  r:"Ambos metabolitos son activos y se acumulan al fallar la eliminación renal:\n— 3-OH pancuronio: dos tercios más potente que el pancuronio.\n— 3-OH vecuronio: 80 % de la potencia del vecuronio.\n\nEn ERC se acumulan y prolongan el bloqueo.",
+  f:"rnm_doc", sec:"Metabolismo y eliminación" },
+
+{ id:"rnm-m05", tema:"rnm", nivel:2, tipo:"libre",
+  p:"Ordena por sensibilidad al bloqueo neuromuscular: diafragma, aductor del pulgar y músculos de la vía aérea superior. ¿Por qué importa al extubar?",
+  r:"Aductor del pulgar: 1,5–2 veces más sensible que el diafragma, pero MENOS sensible que los músculos de la vía aérea superior.\n\nConsecuencia: el paciente puede haber recuperado la movilidad del pulgar y aún tener la vía aérea comprometida. Hay que asegurarse de que la fuerza permita respirar espontáneamente, responder a la hipoxia y proteger la vía aérea (reflejos y permeabilidad).\n\nLas diferencias se explican por cantidad de receptores y liberación de ACh, cantidad de acetilcolinesterasa en la placa, flujo sanguíneo muscular y tipo de fibra.",
+  f:"rnm_doc", sec:"Uso médico — sensibilidad por grupo muscular" },
+
+{ id:"rnm-m06", tema:"rnm", nivel:2, tipo:"libre",
+  p:"Diferencia entre receptor nicotínico postsináptico maduro e inmaduro, y en qué situación predomina el inmaduro.",
+  r:"Maduro o adulto (α2βγδε): tiempo de canal abierto más corto, conductancia monocanal mayor para Na⁺, K⁺ y Ca²⁺.\nInmaduro o fetal (α2βγδ): tiempo de canal abierto más largo, conductancia monocanal menor.\n\nEn la denervación funcional o quirúrgica predominan los receptores fetales. Esto subyace a la respuesta hiperkalémica exagerada a la succinilcolina.",
+  f:"rnm_doc", sec:"Placa neuromuscular — receptores postsinápticos" },
+
+{ id:"rnm-m07", tema:"rnm", nivel:2, tipo:"libre",
+  p:"¿Por qué la duración del efecto de un BNM no siempre se relaciona con su semivida de eliminación?",
+  r:"Lo que determina la duración no es la concentración plasmática sino la concentración en la placa neuromuscular.\n\nEn los de acción prolongada existe equilibrio sangre-placa durante la recuperación: si cae la concentración en sangre, el gradiente va de la placa a la sangre y la caída refleja eliminación.\n\nEn los de acción intermedia no hay buen equilibrio: la caída de la concentración plasmática se debe a redistribución, no a eliminación.",
+  f:"rnm_doc", sec:"Factores determinantes de la duración" },
+
+/* ---------- RNM · NIVEL 3 · ¿QUÉ PASA SI…? ---------- */
+{ id:"rnm-q01", tema:"rnm", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si uso sulfato de magnesio en una paciente a la que le voy a administrar un relajante no despolarizante? Mecanismo, efecto sobre inicio y recuperación, efecto sobre la reversión y conducta.",
+  r:"El magnesio potencia marcadamente a los BNM no despolarizantes.\n\nMecanismo: disminuye la liberación presináptica de ACh al bloquear los canales de calcio, y reduce la excitabilidad postsináptica.\n\nEfecto clínico: permite reducir la dosis necesaria, acelera el inicio y prolonga la recuperación.\n\nSobre la reversión: disminuye la eficacia de la neostigmina.\n\nConducta: usar dosis menores de BNM y monitorización cuantitativa obligatoria.",
+  f:"rnm_mil", sec:"Interacciones — magnesio" },
+
+{ id:"rnm-q02", tema:"rnm", nivel:3, tipo:"libre",
+  p:"¿Qué es el bloqueo de fase II, con qué dosis aparece y cómo se reconoce en el monitor?",
+  r:"Con dosis grandes o repetidas de succinilcolina, la naturaleza del bloqueo cambia de la de un despolarizante (bloqueo de fase 1) a la de un no despolarizante (bloqueo de fase 2).\n\nEn el monitor: aparece potenciación postetánica y atenuación (fade) en respuesta al tren de cuatro y a la estimulación tetánica.\n\nDosis: algunas características son evidentes desde una dosis inicial tan pequeña como 0,3 mg/kg. Contribuyen tanto la dosis como la duración de la administración, aunque la contribución relativa de cada factor está por determinar.\n\nMecanismo propuesto del fade: afinidad dependiente de la concentración de succinilcolina por el receptor neuronal presináptico α3β2, en concentraciones superiores al rango clínico habitual.",
+  f:"rnm_mil", sec:"Succinilcolina — bloqueo de fase 2" },
+
+{ id:"rnm-q03", tema:"rnm", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si administro succinilcolina después de haber revertido con neostigmina, por ejemplo por un laringoespasmo postextubación?",
+  r:"El efecto de la succinilcolina será pronunciado y significativamente prolongado, porque la neostigmina inhibe también la butirilcolinesterasa.\n\nDato concreto: el efecto de succinilcolina 1 mg/kg se prolongó de 11 a 35 minutos cuando se administró 5 minutos después de neostigmina 5 mg.\n\nA los 90 minutos de la neostigmina, la actividad de butirilcolinesterasa se recupera por debajo del 50 % de su valor inicial.",
+  f:"rnm_mil", sec:"Interacciones con las anticolinesterasas" },
+
+{ id:"rnm-q04", tema:"rnm", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si doy una dosis desfasciculante de BNM no despolarizante antes de la succinilcolina? ¿Y en el orden inverso?",
+  r:"No despolarizante antes de succinilcolina: las pequeñas dosis desfasciculantes antagonizan parcialmente el bloqueo de la succinilcolina, por lo que se recomienda aumentar la dosis de succinilcolina.\n\nSuccinilcolina antes del no despolarizante: aumenta la profundidad del bloqueo de la dosis posterior, pero el efecto sobre la duración es variable. No afecta la duración del pancuronio; sí aumenta la del atracurio y el rocuronio. Las razones no están claras.",
+  f:"rnm_mil", sec:"Interacciones — succinilcolina + BNM-ND" },
+
+{ id:"rnm-q05", tema:"rnm", nivel:3, tipo:"mc",
+  p:"Orden de potenciación del bloqueo no despolarizante por los anestésicos inhalados:",
+  ops:["halotano > isoflurano > sevoflurano > desflurano",
+       "desflurano > sevoflurano > isoflurano > halotano",
+       "sevoflurano > desflurano > halotano > isoflurano",
+       "No hay diferencia entre halogenados"],
+  ok:1,
+  r:"Desflurano > sevoflurano > isoflurano > halotano.\n\nReducen la dosis necesaria de BNM, aumentan la duración del bloqueo y prolongan la recuperación. Es una interacción principalmente farmacodinámica, e interfieren además con el antagonismo del bloqueo.",
+  f:"rnm_mil", sec:"Interacciones — anestésicos inhalatorios" },
+
+{ id:"rnm-q06", tema:"rnm", nivel:3, tipo:"libre",
+  p:"¿Qué antibióticos potencian el bloqueo neuromuscular, por qué mecanismo, y cuáles no? ¿Qué implica para la reversión?",
+  r:"Potencian: aminoglucósidos, polimixinas, lincomicina y clindamicina. Mecanismo: disminuyen la liberación presináptica de ACh y la respuesta postsináptica.\nTetraciclinas: efecto principalmente postsináptico.\nNo suelen potenciar: cefalosporinas y penicilinas.\n\nImplicación: con aminoglucósidos puede ser más difícil revertir el bloqueo con neostigmina. Hay que mantener la ventilación hasta la recuperación adecuada.",
+  f:"rnm_mil", sec:"Interacciones — antibióticos" },
+
+{ id:"rnm-q07", tema:"rnm", nivel:3, tipo:"libre",
+  p:"Efecto de la hipotermia sobre el bloqueo neuromuscular y sobre su monitorización. ¿Qué temperatura central mantener?",
+  r:"La hipotermia prolonga el bloqueo de los no despolarizantes. Disminuye la fuerza de contracción y la velocidad de recuperación, puede reducir el aclaramiento y modificar la farmacodinamia. Afecta especialmente a rocuronio, vecuronio y atracurio; en el atracurio enlentece la eliminación de Hofmann.\n\nMonitorización: la temperatura altera la medición, el músculo monitorizado debe mantenerse adecuadamente caliente.\n\nMantener temperatura central > 36 °C.",
+  f:"rnm_mil", sec:"Interacciones — temperatura" },
+
+{ id:"rnm-q08", tema:"rnm", nivel:3, tipo:"libre",
+  p:"¿Qué pasa con los BNM en un paciente con antiepilépticos crónicos? Incluye el riesgo adicional con succinilcolina.",
+  r:"Producen resistencia a los no despolarizantes: se necesitan dosis mayores y la recuperación puede ser más rápida. La carbamazepina puede aumentar marcadamente la eliminación del vecuronio.\n\nRiesgo adicional: la regulación al alza de receptores nicotínicos aumenta el riesgo de hiperpotasemia con succinilcolina.",
+  f:"rnm_mil", sec:"Interacciones — antiepilépticos crónicos" },
+
+{ id:"rnm-q09", tema:"rnm", nivel:3, tipo:"libre",
+  p:"Si subo el rocuronio de 0,6 a 1,2 mg/kg, ¿qué pasa con el inicio y con la recuperación? ¿Y si uso el régimen de dosis bajas?",
+  r:"Régimen de dosis altas (DE95 × 4 = 1,2 mg/kg): disminuye el tiempo de inicio a la mitad, pero duplica el tiempo de recuperación.\n\nRégimen de dosis bajas (de DE95 0,3 a DE95 × 2 = 0,6 mg/kg): disminuye el tiempo de recuperación y disminuye el uso de anticolinesterasas.\n\nLas técnicas de sincronización y de dosis de cebado ya no se usan clínicamente: aumentaban el disconfort y los recuerdos intraoperatorios, y el cebado añadía riesgo de broncoaspiración.",
+  f:"rnm_doc", sec:"Técnicas de dosificación en SRI" },
+
+{ id:"rnm-q10", tema:"rnm", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si administro el relajante en perfusión continua en vez de en bolos? Compara rocuronio y cisatracurio.",
+  r:"El modo de administración influye en la recuperación.\n\nCisatracurio: el tiempo para alcanzar un TOFR de 0,75 fue similar con bolos y con perfusión.\nRocuronio: la recuperación se retrasó cuando se administró en perfusión.\n\nPor eso se propone el cisatracurio como fármaco de elección en procedimientos prolongados: su recuperación no se ve afectada por la duración de la perfusión.",
+  f:"rnm_mil", sec:"Perfusión continua frente a bolo" },
+
+{ id:"rnm-q11", tema:"rnm", nivel:3, tipo:"libre",
+  p:"Fármacos y condiciones que prolongan el efecto de la succinilcolina por disminuir la concentración o actividad de la butirilcolinesterasa.",
+  r:"Condiciones: enfermedad hepática, desnutrición, edad avanzada, embarazo, quemaduras, neoplasias.\n\nFármacos: anticolinesterásicos, metoclopramida, anticonceptivos orales, iMAO, ecotiofato, citotóxicos, tetrahidroaminacrina, hexafluorenio.\n— Terbutalina, a través del profármaco bambuterol, inhibe la enzima y prolonga el bloqueo.\n— Esmolol también lo prolonga, aunque en menor medida.\n\nMatiz: la disminución de la actividad enzimática por sí sola no suele ser clínicamente relevante; no afecta significativamente el inicio ni la duración.",
+  f:"rnm_doc", sec:"Actividad butirilcolinesterasa" },
+
+{ id:"rnm-q12", tema:"rnm", nivel:3, tipo:"libre",
+  p:"Interacciones menos comentadas: litio, anestésicos locales, verapamilo, diuréticos, dantroleno, corticoides, azatioprina, tamoxifeno y calcio.",
+  r:"Litio: inhibe la transmisión pre y postsináptica, potencia y prolonga el bloqueo. Dosis reducidas y tituladas.\nAnestésicos locales: a dosis pequeñas potencian despolarizantes y no despolarizantes; a dosis altas pueden producir bloqueo por sí mismos. La procaína inhibe además la butirilcolinesterasa, prolongando succinilcolina y mivacurio.\nVerapamilo y otros calcioantagonistas: potencian, con relevancia clínica generalmente menor.\nFurosemida: puede potenciar, resultados variables. Manitol: no modifica significativamente.\nDantroleno: potencia el bloqueo funcional al disminuir la liberación de calcio del retículo sarcoplásmico.\nAzatioprina: antagonismo leve.\nCorticoides: pueden antagonizar, pero su uso prolongado junto con BNM se asocia a debilidad neuromuscular prolongada, sobre todo en UCI.\nTamoxifeno y antiestrogénicos: potencian.\nCalcio: la hipercalcemia puede disminuir la sensibilidad y acortar el bloqueo, pero no debe usarse de rutina para acelerar la recuperación.",
+  f:"rnm_mil", sec:"Interacciones farmacológicas" },
+
+{ id:"rnm-q13", tema:"rnm", nivel:3, tipo:"libre",
+  p:"Aparece rigidez del músculo masetero tras la succinilcolina. ¿Qué significa y qué no significa?",
+  r:"Se presenta tanto en niños como en adultos.\n\nPuede ser un indicador temprano de hipertermia maligna, pero NO es patognomónico de ella.",
+  f:"rnm_doc", sec:"Efectos adversos — musculares" },
+
+{ id:"rnm-q14", tema:"rnm", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si combino dos BNM no despolarizantes distintos? Incluye el papel del orden de administración.",
+  r:"El efecto puede ser aditivo o sinérgico.\n— Mismo grupo estructural: generalmente aditivo.\n— Grupos estructuralmente diferentes (por ejemplo rocuronio + mivacurio): pueden ser sinérgicos.\n\nEl orden importa: el primer BNM puede seguir ocupando la mayoría de los receptores y determinar inicialmente la duración del bloqueo. Se necesitan aproximadamente tres semividas para que el perfil clínico cambie al del segundo fármaco.",
+  f:"rnm_mil", sec:"Interacciones — BNM-ND + BNM-ND" },
+
+/* ---------- REVERSIÓN · NIVEL 1 ---------- */
+{ id:"rev-d01", tema:"rev", nivel:1, tipo:"libre",
+  p:"Define las profundidades del bloqueo neuromuscular con monitor cuantitativo: completa, profunda, moderada, superficial, mínima y recuperación aceptable.",
+  r:"Completa: recuento postetánico (RPT) = 0\nProfunda: RPT ≥ 1 y recuento TOF = 0\nModerada: recuento TOF = 1–3\nSuperficial: recuento TOF = 4 con relación TOF < 0,4\nMínima: recuento TOF = 4 con relación TOF 0,4–0,9\nRecuperación aceptable: relación TOF ≥ 0,9",
+  f:"rnm_mil", sec:"Tabla 24.6 — profundidad del bloqueo" },
+
+{ id:"rev-d02", tema:"rev", nivel:1, tipo:"libre",
+  p:"Dosis de neostigmina y de edrofonio para bloqueo mínimo (TOFR 0,4–0,9), y dosis techo de neostigmina.",
+  r:"Neostigmina 15–30 µg/kg\nEdrofonio 0,5 mg/kg\n\nDosis techo de neostigmina: 30–50 µg/kg, y solo antagoniza bloqueo superficial o mínimo.",
+  f:"rnm_mil", sec:"Tabla 24.18 / resumen propio" },
+
+{ id:"rev-d03", tema:"rev", nivel:1, tipo:"libre",
+  p:"Dosis de sugammadex según profundidad del bloqueo por rocuronio.",
+  r:"Bloqueo completo o intenso (RPT 0): esperar, o 16 mg/kg\nBloqueo profundo (TOF 0, RPT ≥ 1): 4 mg/kg\nBloqueo moderado (TOF 1–3): 2 mg/kg\nBloqueo superficial (TOFR < 0,4): 2 mg/kg\nBloqueo mínimo (TOFR 0,4–0,9): 2 mg/kg\nRecuperación aceptable (TOFR ≥ 0,9): no revertir\n\nEl sugammadex también antagoniza vecuronio y pipecuronio, pero no hay directrices definidas por el fabricante sobre la dosis para esos casos.",
+  f:"rnm_mil", sec:"Tabla 24.18 — antagonismo" },
+
+{ id:"rev-d04", tema:"rev", nivel:1, tipo:"mc",
+  p:"Con bloqueo moderado (TOF 1–3) y un relajante bencilisoquinolínico, ¿qué indica la tabla de antagonismo para neostigmina y edrofonio?",
+  ops:["Neostigmina 30 µg/kg","Edrofonio 1 mg/kg","Esperar","Sugammadex 2 mg/kg"],
+  ok:2,
+  r:"Esperar. Con neostigmina y edrofonio solo se antagoniza a partir del bloqueo mínimo (TOFR 0,4–0,9). El sugammadex no revierte bencilisoquinolinas: solo aminoesteroides.",
+  f:"rnm_mil", sec:"Tabla 24.18 — antagonismo" },
+
+/* ---------- REVERSIÓN · NIVEL 2-3 ---------- */
+{ id:"rev-m01", tema:"rev", nivel:2, tipo:"libre",
+  p:"Mecanismo de la neostigmina frente al del sugammadex, y qué implica cada uno para el bloqueo residual.",
+  r:"Neostigmina, piridostigmina y edrofonio: inhiben la degradación de la acetilcolina, aumentando su disponibilidad para competir en la placa. Tienen efecto techo y mayor riesgo de bloqueo neuromuscular residual.\n\nSugammadex: gamma-ciclodextrina modificada que encapsula el aminoesteroide. El bloqueo residual es más raro, pero sucede.",
+  f:"rnm_doc", sec:"Antagonistas" },
+
+{ id:"rev-q01", tema:"rev", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si reverso con neostigmina a un paciente anestesiado con sevoflurano, comparado con propofol?",
+  r:"Los anestésicos volátiles interfieren en el antagonismo del bloqueo. Con sevoflurano, los tiempos para alcanzar un TOFR de 0,70, 0,80 y 0,90 fueron significativamente mayores que con una técnica basada en propofol; lo mismo se observó con isoflurano.\n\nConsecuencia práctica: cuando la profundidad previa a la reversión es mayor que mínima, la probabilidad de alcanzar TOFR > 0,90 en los 10–15 minutos siguientes a la anticolinesterasa aumenta con anestesia total intravenosa frente a un volátil.",
+  f:"rnm_mil", sec:"Tipo de anestesia y reversión" },
+
+{ id:"rev-q02", tema:"rev", nivel:3, tipo:"mc",
+  p:"Riesgo de bloqueo residual postoperatorio en mayores de 70 años que reciben neostigmina, frente a una cohorte de 18 a 50 años con dosis similares:",
+  ops:["Igual en ambos grupos","58 % frente a 30 %","30 % frente a 58 %","12 % frente a 8 %"],
+  ok:1,
+  r:"58 % en mayores de 70 años frente a 30 % en los de 18 a 50 años. El riesgo es significativamente mayor en el adulto mayor.",
+  f:"rnm_mil", sec:"Factores que afectan el antagonismo" },
+
+/* ---------- REVERSIÓN · NIVEL 4 · CADENA CLÍNICA ---------- */
+{ id:"rev-c01", tema:"rev", nivel:4, tipo:"libre",
+  p:"RELAJACIÓN RESIDUAL. Responde la cadena completa: qué es, cómo se identifica, por qué no basta la evaluación clínica, cómo se corrige y cómo se previene.",
+  r:"QUÉ ES: bloqueo neuromuscular residual = relación TOF < 0,9 al final del procedimiento. La recuperación aceptable se define como TOFR ≥ 0,9.\n\nCÓMO SE IDENTIFICA: con monitorización cuantitativa. La evaluación subjetiva o cualitativa ya NO se considera suficiente para determinar la profundidad del bloqueo ni la adecuación de la reversión.\n\nPOR QUÉ NO BASTA LO SUBJETIVO: el umbral de TOFR de 0,4 no puede determinarse subjetivamente de forma fiable. Se ha informado ausencia de fade evaluado subjetivamente con TOFR < 0,3, y presencia de fade con TOFR > 0,7. Además el aductor del pulgar se recupera antes que los músculos de la vía aérea superior, de modo que un pulgar que se mueve no garantiza una vía aérea protegida.\n\nCÓMO SE CORRIGE: según el nivel de bloqueo en el momento de la reversión.\n— TOFR 0,4–0,9: neostigmina 15–30 µg/kg, o edrofonio 0,5 mg/kg, o sugammadex 2 mg/kg si es aminoesteroide.\n— TOF 1–3 o TOFR < 0,4: con anticolinesterasa, esperar; con rocuronio, sugammadex 2 mg/kg.\n— TOF 0 con RPT ≥ 1: sugammadex 4 mg/kg.\n— RPT 0: esperar, o sugammadex 16 mg/kg.\n— TOFR ≥ 0,9: no revertir.\n\nCÓMO SE PREVIENE: dar la dosis más baja que logre el efecto deseado, guiar la dosificación por monitorización cuantitativa, considerar régimen de dosis bajas, tener en cuenta la potenciación por volátiles y preferir TIVA cuando se anticipe reversión difícil, y extremar el cuidado en el adulto mayor.",
+  f:"rnm_mil", sec:"Tablas 24.6 y 24.18 + resumen propio" },
+
+{ id:"rev-c02", tema:"rev", nivel:4, tipo:"libre",
+  p:"HIPERKALEMIA POR SUCCINILCOLINA. Cadena completa: en qué pacientes, por qué, cómo se previene y cómo se trata con dosis concretas.",
+  r:"EN QUÉ PACIENTES el riesgo es alto:\n— Enfermedad renal: más susceptibles al incremento del K⁺.\n— Traumatismo grave: riesgo principalmente a partir de la primera semana postrauma, y puede extenderse hasta 60 días.\n— Enfermedades que proliferan receptores fuera de la placa: quemaduras, ACV con hemiplejía o paraplejía, inmovilización, enfermedades neuromusculares como distrofias musculares y Guillain-Barré.\n— Infecciones intraabdominales graves.\n— Acidosis metabólica grave e hipovolemia.\n\nPOR QUÉ: la despolarización hace entrar sodio y salir potasio; en estos pacientes hay regulación al alza de receptores nicotínicos extrajuncionales de tipo inmaduro, con respuesta exagerada.\n\nPREVENCIÓN en acidosis e hipovolemia: hiperventilación y bicarbonato sódico previos a la succinilcolina.\n\nTRATAMIENTO:\n— Hiperventilación\n— Gluconato de calcio 1 g\n— Solución polarizante: 10 UI de insulina regular + 50 cc de DAD al 50 % IV\n— En niños: 0,15 UI/kg de insulina regular + 1 mL/kg de DAD al 50 % IV",
+  f:"rnm_doc", sec:"Efectos adversos — electrolíticos" },
+
+{ id:"rev-c03", tema:"rev", nivel:4, tipo:"libre",
+  p:"BRADICARDIA TRAS SUCCINILCOLINA. Qué la produce, en quién, en qué momento y cómo se previene.",
+  r:"MECANISMO: estimulación de receptores muscarínicos en el nodo sinoauricular. La succinilcolina estimula receptores autónomos colinérgicos de ganglios simpáticos y parasimpáticos, y receptores muscarínicos cardíacos.\n— Dosis bajas: cronotropismo e inotropismo negativo.\n— Dosis altas: cronotropismo e inotropismo positivo, con taquicardia.\n\nEN QUIÉN Y CUÁNDO:\n— Niños, por tono vagal predominante, especialmente si no se premedicaron con atropina.\n— Adultos: ante la segunda dosis, unos 5 minutos después de la inicial, mediada por los metabolitos succinilmonocolina y colina.\n\nOTROS RITMOS: ritmos de la unión o nodales por predominio del automatismo del nodo AV, con riesgo aumentado en la segunda dosis. Arritmias ventriculares porque la succinilcolina disminuye el umbral de arritmias inducidas por catecolaminas, sumado a la liberación de potasio.\n\nPREVENCIÓN: atropina, bloqueadores ganglionares o un BNM no despolarizante.",
+  f:"rnm_doc", sec:"Efectos adversos — cardiovasculares" },
+
+/* ---------- VM · NIVEL 1 ---------- */
+{ id:"vm-d01", tema:"vm", nivel:1, tipo:"libre",
+  p:"Escribe la ecuación de movimiento del sistema respiratorio y di qué representa cada término.",
+  r:"Paw = (Q × R) + (Vc / C) + PEEP total\n\nQ × R = componente resistivo (presión para vencer la resistencia al flujo)\nVc / C = componente elástico (presión para distender el sistema)\nPEEP total = presión al final de la espiración\n\nEquivalente: PT = PR + PE = (Q × R) + (VT / C), y PT = Pvent + Pmus.",
+  f:"vm_doc", sec:"Resistencia de la vía aérea" },
+
+{ id:"vm-d02", tema:"vm", nivel:1, tipo:"libre",
+  p:"Fórmula de la resistencia en el paciente ventilado con flujo constante, su valor normal y sus unidades.",
+  r:"R = (PIP − Pplat) / Q\n\nValor normal en el paciente ventilado: 5–7 cmH₂O/L/s.\nUnidades: cmH₂O por litro por segundo (presión de la vía aérea sobre flujo).",
+  f:"vm_doc", sec:"Evaluación de la resistencia" },
+
+{ id:"vm-d03", tema:"vm", nivel:1, tipo:"cloze",
+  p:"El volumen corriente depende del flujo y del tiempo inspiratorio: Vc = ___ × ___. Si aumenta la velocidad del flujo, el tiempo inspiratorio ___.",
+  r:"Vc = Q × Ti. Si aumenta la velocidad del flujo, el Ti disminuye (son inversamente proporcionales), aunque ambos son directamente proporcionales al Vc.",
+  f:"vm_doc", sec:"Flujo inspiratorio" },
+
+{ id:"vm-d04", tema:"vm", nivel:1, tipo:"libre",
+  p:"Valores de presión intrapleural en reposo y de compliance pulmonar, torácica y total.",
+  r:"Presión intrapleural en reposo: −3 a −5 cmH₂O (subatmosférica).\nCompliance pulmonar: 0,2 L/cmH₂O\nCompliance de la pared torácica: 0,2 L/cmH₂O\nCompliance total al final de la espiración, cerca del VR de la CRF: 0,1 L/cmH₂O\n\nLa suma de los inversos da la elastancia.",
+  f:"mec_doc", sec:"Relaciones presión-volumen" },
+
+{ id:"vm-d05", tema:"vm", nivel:1, tipo:"libre",
+  p:"Distribución de la resistencia respiratoria: los tres componentes y el peso de cada uno. ¿Y dónde está la mayor parte de la resistencia de la vía aérea?",
+  r:"COMPONENTES:\n— Resistencia por inercia: insignificante\n— Fricción del tejido pulmonar y pared torácica: 20 %\n— Fricción de la vía aérea al flujo de aire: 80 %, el principal\n\nDISTRIBUCIÓN EN LA VÍA AÉREA:\n— 35–50 % de la resistencia total está en la vía aérea superior: nariz, cornetes, faringe y laringe. La resistencia es mayor respirando por nariz que por boca.\n— El resto está en las vías aéreas grandes, bronquios grandes y medianos.",
+  f:"mec_doc", sec:"Resistencia de las vías aéreas" },
+
+{ id:"vm-d06", tema:"vm", nivel:1, tipo:"libre",
+  p:"Relación I:E normal en respiración eupneica. Número de Reynolds a partir del cual el flujo se vuelve turbulento.",
+  r:"Relación I:E en eupnea: entre 1:2 y 1:4.\nFlujo turbulento cuando el número de Reynolds es mayor de 2.000.",
+  f:"mec_doc", sec:"Dinámica de la respiración / flujo" },
+
+{ id:"vm-d07", tema:"vm", nivel:1, tipo:"libre",
+  p:"Datos del diafragma: superficie, inervación, aporte al volumen corriente según la posición y descenso en eupnea y en respiración profunda.",
+  r:"Superficie ~250 cm². Forma de cúpula, con dos pilares posteriores y un tendón central fibroso sobre el que descansa el pericardio.\nInervación: nervio frénico, C3–C5.\nAporte al Vt: en supino es responsable de dos tercios del volumen que ingresa en eupnea; en bipedestación o sedestación, de un tercio a la mitad.\nDescenso: 1–2 cm en eupnea, hasta 10 cm en respiración profunda, momento en que alcanza el límite de distensibilidad de la pared abdominal y entonces eleva las seis costillas inferiores.",
+  f:"mec_doc", sec:"Músculos de la respiración" },
+
+{ id:"vm-d08", tema:"vm", nivel:1, tipo:"libre",
+  p:"Composición del surfactante pulmonar y qué célula lo produce.",
+  r:"Producido por los neumocitos tipo II.\nComposición: 90 % lípidos y 10 % proteínas. El 80 % de los lípidos es dipalmitoilfosfatidilcolina.\nCuatro proteínas tensoactivas: SpA, SpB, SpC y SpD; la más importante es la B.\nSe recicla por los neumocitos tipo II para secretar surfactante nuevo, o se degrada para formar otros fosfolípidos.",
+  f:"mec_doc", sec:"Surfactante pulmonar" },
+
+/* ---------- VM · NIVEL 2 ---------- */
+{ id:"vm-m01", tema:"vm", nivel:2, tipo:"libre",
+  p:"¿Por qué las vías aéreas pequeñas NO son el sitio de mayor resistencia, si individualmente tienen el radio menor?",
+  r:"Individualmente tienen menor radio, por lo que su resistencia individual es mayor. Pero forman un sistema de ramificación en paralelo, y en paralelo las resistencias se suman de forma recíproca (1/Rtot = 1/R1 + 1/R2 + …), lo que da un valor total menor.\n\nLas vías grandes, en cambio, se comportan más como resistencias en serie, que se suman de forma directa. Por eso la resistencia total es mayor en las vías aéreas grandes y en la vía aérea superior.",
+  f:"mec_doc", sec:"Distribución de la resistencia" },
+
+{ id:"vm-m02", tema:"vm", nivel:2, tipo:"libre",
+  p:"Explica la histéresis de la curva presión-volumen. ¿Qué dice sobre la presión de apertura y de cierre alveolar?",
+  r:"La histéresis es la separación entre la curva de inflación y la de deflación, y se debe al reclutamiento y desreclutamiento alveolar.\n\nEn la inspiración se requiere más presión para ir abriendo y reclutando alvéolos cerrados, por lo que al inicio hay menos volumen pulmonar a pesar de un aumento adecuado de la presión transpulmonar.\n\nEn la espiración los alvéolos ya reclutados permanecen abiertos mientras baja la presión, por lo que aún contienen gran volumen a pesar de caídas mayores de la presión transpulmonar.\n\nConclusión: la presión de cierre es mucho menor que la presión de apertura del alvéolo. Esto es justamente lo que fundamenta el PEEP.",
+  f:"mec_doc", sec:"Compliance — curva presión-volumen" },
+
+{ id:"vm-m03", tema:"vm", nivel:2, tipo:"libre",
+  p:"Según la ley de Laplace, el alvéolo pequeño debería colapsarse y vaciarse hacia el grande. ¿Por qué no ocurre?",
+  r:"Con tensión superficial constante, a menor radio mayor presión dentro del alvéolo, lo que desviaría el volumen hacia un alvéolo más grande (de menor presión) y colapsaría el pequeño, perdiendo unidad funcional.\n\nNo ocurre por dos razones:\n\n1. SURFACTANTE PULMONAR: disminuye el retroceso elástico debido a la tensión superficial, aumenta la compliance y reduce el trabajo inspiratorio.\n\n2. INTERDEPENDENCIA MECÁNICA ALVEOLAR: el alvéolo no es una esfera aislada sino un poliedro de paredes planas que comparte paredes con los vecinos. La fuerza de distensión de los alvéolos adyacentes impide el colapso de un alvéolo aislado, sumada a la tracción que ejerce la pared torácica sobre el pulmón.",
+  f:"mec_doc", sec:"Laplace, surfactante e interdependencia" },
+
+{ id:"vm-m04", tema:"vm", nivel:2, tipo:"libre",
+  p:"Diferencia entre trabajo elástico y trabajo resistivo, con la fórmula y un ejemplo clínico de cada uno.",
+  r:"Trabajo respiratorio = trabajo elástico + trabajo resistivo\n\nTrabajo elástico (ΔVt / C): presión necesaria para vencer la elastancia del tejido pulmonar, de la pared torácica y la tensión superficial alveolar. Ejemplo: fibrosis pulmonar.\n\nTrabajo resistivo (Q × R): presión necesaria para vencer la fricción del tejido pulmonar y la del paso del aire por las vías aéreas. Ejemplo: broncoespasmo.",
+  f:"mec_doc", sec:"Trabajo respiratorio" },
+
+{ id:"vm-m05", tema:"vm", nivel:2, tipo:"libre",
+  p:"¿Por qué el flujo turbulento exige más presión para mover el mismo volumen de aire? ¿Y qué variable del gas pesa más, la densidad o la viscosidad?",
+  r:"En flujo turbulento la diferencia de presiones es proporcional al flujo al cuadrado, por lo que se requiere una mayor diferencia de presiones para mover el mismo flujo de aire.\n\nEn turbulento, la resistencia recibe más influencia de la densidad que de la viscosidad: el flujo es inversamente proporcional a la densidad. Por eso tiende a generarse si el flujo de aire es alto, la densidad del gas es alta o el radio del tubo es grande.\n\nEn flujo laminar rige Poiseuille: la resistencia es directamente proporcional a la viscosidad y la longitud, e inversamente proporcional al radio. Si el radio se reduce a la mitad, la resistencia aumenta 16 veces.",
+  f:"mec_doc", sec:"Flujo laminar, turbulento y de transición" },
+
+{ id:"vm-m06", tema:"vm", nivel:2, tipo:"mc",
+  p:"Una curva de flujo-tiempo desacelerante corresponde típicamente a:",
+  ops:["Ventilación controlada por volumen","Ventilación controlada por presión","Ventilación espontánea","Cualquiera de las dos indistintamente"],
+  ok:1,
+  r:"Flujo desacelerante: generalmente ventilación controlada por presión. Alcanza un flujo máximo dependiente de la presión programada y luego cae paulatinamente hasta el tiempo de pausa.\n\nFlujo constante: generalmente controlada por volumen. Inicia y mantiene un flujo constante y al cesar cae a cero.",
+  f:"vm_doc", sec:"Flujo inspiratorio — curvas flujo-tiempo" },
+
+/* ---------- VM · NIVEL 3 ---------- */
+{ id:"vm-q01", tema:"vm", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si sube la presión pico y la presión plateau está normal? ¿Y si suben las dos?",
+  r:"La presión pico incluye el componente resistivo y el elástico; la plateau refleja solo el elástico, porque se mide en pausa sin flujo.\n\nPpeak alta con Pplat normal: el problema es RESISTIVO. La diferencia PIP − Pplat está aumentada, y por tanto R = (PIP − Pplat)/Q está elevada por encima de 5–7 cmH₂O/L/s. Causas: todo lo que obstruya el paso del aire por el circuito, el tubo o el árbol traqueobronquial.\n\nPpeak y Pplat altas, con diferencia conservada: el problema es ELÁSTICO, es decir, de distensibilidad. La compliance está baja (Vc/C aumentado). Causas: todo lo que haga el pulmón más duro u ocupe espacio pulmonar (pus, sangre, agua), fibrosis, y lo extrapulmonar como obesidad y distensión abdominal, cifoescoliosis o quemaduras torácicas.\n\nNOTA: la separación entre causas resistivas y elásticas se deduce de la ecuación de movimiento y de la lista de alteraciones de la compliance de tu temario; el listado de causas por diagnóstico concreto no está desarrollado en los documentos del Drive.",
+  f:"vm_mec", sec:"VENTILACIÓN MECÁNICA, ecuación de movimiento + MECÁNICA DE LA VENTILACIÓN, alteraciones de la compliance" },
+
+{ id:"vm-q02", tema:"vm", nivel:3, tipo:"libre",
+  p:"¿Qué pasa con la mecánica respiratoria al poner al paciente en supino?",
+  r:"El diafragma tira el contenido abdominal hacia arriba, lo que acorta el espacio de retroceso elástico hacia afuera de la pared torácica (el camino para volver a su estado basal es más corto).\n\nAl aumentar volúmenes pulmonares pequeños la curva se desvía a la derecha, se llega a la sobredistensión mucho más rápido y la pared torácica invierte su retroceso elástico hacia adentro mucho más temprano. Todo esto sin cambiar la elastancia pulmonar.",
+  f:"mec_doc", sec:"Curva presión-volumen estática" },
+
+{ id:"vm-q03", tema:"vm", nivel:3, tipo:"libre",
+  p:"¿Por qué el PEEP ayuda en el SDRA? Liga la respuesta al surfactante y a la histéresis.",
+  r:"En hipoxia o hipoxemia el surfactante disminuye su producción o se inactiva: aumenta la dificultad para abrir los alvéolos (cae la compliance) y aumenta la tendencia al colapso al final de la espiración (atelectasias).\n\nEl PEEP mantiene los alvéolos abiertos justo en el momento de mayor tendencia al colapso, al mantener la presión alveolar por encima de la atmosférica, permitiendo que continúe el flujo de aire.\n\nTiene sentido porque la presión de cierre del alvéolo es mucho menor que la de apertura (histéresis): mantener abierto cuesta menos presión que volver a reclutar.",
+  f:"mec_doc", sec:"Surfactante / PEEP" },
+
+{ id:"vm-q04", tema:"vm", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si la Pmus está baja o la Pel está alta? Explica la hipoventilación resultante y cómo se corrige.",
+  r:"PQ = Pmus − Pel, es la presión apta para generar flujo. El gradiente real es ΔP = Patm − PQ.\n\nSi la Pmus es baja (fatiga, enfermedad neuromuscular, sedación) o la Pel es alta (todo lo que ocupe espacio pulmonar y haga el pulmón más duro: pus, sangre, agua), la PQ cae → disminuye el gradiente → disminuye el flujo → disminuye el volumen circulante → menor intercambio de gases → HIPOVENTILACIÓN.\n\nCORRECCIÓN: la variable que se puede modificar es la presión en mascarilla o tubo (Patm del lado de la máquina). Se aumenta la presión positiva tanto como estén alteradas la Pmus o la Pel, para mantener el gradiente a pesar de la PQ baja.",
+  f:"vm_doc", sec:"Introducción — generación del flujo" },
+
+{ id:"vm-q05", tema:"vm", nivel:3, tipo:"libre",
+  p:"¿Por qué el paciente con EPOC o asma y atrapamiento de aire usa músculos accesorios?",
+  r:"El atrapamiento de aire aplana el diafragma. Así no puede aumentar más el eje longitudinal torácico ni generar la presión apta para el flujo, por lo que debe reclutar músculos accesorios para elevar las costillas y solventar el problema.\n\nLos accesorios (esternocleidomastoideo, trapecio, músculos de la columna) no intervienen en la respiración eupneica: se activan en ejercicio, tos, estornudo, situaciones que generan disnea, o ante fatiga de los músculos convencionales.",
+  f:"vm_mec", sec:"VENTILACIÓN MECÁNICA, nota 3 + MECÁNICA DE LA VENTILACIÓN, músculos accesorios" },
+
+/* ---------- VM · NIVEL 4 ---------- */
+{ id:"vm-c01", tema:"vm", nivel:4, tipo:"libre",
+  p:"SUBE LA PRESIÓN PICO EN EL INTRAOPERATORIO. Da la cadena completa: qué mides primero, cómo discriminas el mecanismo, qué calculas y cómo orientas la conducta.",
+  r:"1. QUÉ MIRAS PRIMERO: la presión plateau, con una pausa inspiratoria. Es la que separa los dos mecanismos posibles, porque se mide sin flujo y refleja solo el componente elástico.\n\n2. CÓMO DISCRIMINAS:\n— Pplat normal y PIP alta → la diferencia PIP − Pplat creció → problema RESISTIVO.\n— Pplat también alta → problema ELÁSTICO, de distensibilidad.\n\n3. QUÉ CALCULAS: R = (PIP − Pplat) / Q, con el flujo en L/s. Normal 5–7 cmH₂O/L/s. Y la compliance como ΔV/ΔP para el componente elástico.\n\n4. QUÉ MÁS MIRAS: el bucle flujo-volumen, útil para valorar la obstrucción al flujo aéreo y detectar auto-PEEP; y la curva presión-tiempo, donde el salto inicial de presión del punto A al B es el producto de resistencia por flujo, válido si no hay PEEP intrínseca.\n\n5. ORIENTACIÓN DE LA CONDUCTA:\n— Resistivo: revisar todo lo que pueda obstruir el paso del aire desde el circuito hasta el árbol traqueobronquial, y recordar que al reducir el radio a la mitad la resistencia sube 16 veces, por lo que una obstrucción pequeña del tubo pesa mucho.\n— Elástico: buscar lo que reduzca la distensibilidad, pulmonar o extrapulmonar (lo que ocupe espacio pulmonar, distensión abdominal, posición).\n\nVACÍO DEL TEMARIO: el algoritmo de diagnóstico diferencial por causa concreta y las conductas específicas no están desarrollados en los documentos del Drive; la cadena de razonamiento sí se deriva de la ecuación de movimiento y de las fórmulas de tu resumen.",
+  f:"vm_mec", sec:"VENTILACIÓN MECÁNICA, resistencia y su evaluación + MECÁNICA DE LA VENTILACIÓN, Poiseuille y compliance" }
+];
+
+/* ============================================================
+   CASOS DE SIMULACIÓN
+   Importante: las presentaciones y concentraciones se dan
+   dentro del enunciado, porque la tabla MEDICAMENTOS DE USO
+   COMÚN EN ANESTESIA del Drive está vacía. No se inventan.
+   ============================================================ */
+
+const CASOS = [
+{
+  id:"sim-roc-sri",
+  titulo:"Secuencia rápida con rocuronio",
+  tema:"rnm",
+  escena:"Hombre de 70 kg, apendicitis, estómago lleno. Decides secuencia rápida con rocuronio. Disponible: viales de rocuronio de 50 mg en 5 mL.",
+  pasos:[
+    { t:"num", q:"Régimen de dosis altas para secuencia rápida con rocuronio: ¿cuántos mg/kg?",
+      ok:1.2, tol:0.05, un:"mg/kg",
+      exp:"DE95 × 4 = 1,2 mg/kg. Es el régimen de dosis altas: reduce el tiempo de inicio a la mitad, pero duplica el tiempo de recuperación.",
+      f:"rnm_doc" },
+    { t:"num", q:"Dosis total para este paciente, en mg.",
+      ok:84, tol:2, un:"mg",
+      exp:"1,2 mg/kg × 70 kg = 84 mg.", f:"calc" },
+    { t:"num", q:"Con viales de 50 mg en 5 mL, ¿cuántos mL cargas?",
+      ok:8.4, tol:0.3, un:"mL",
+      exp:"La concentración del vial es 50 mg / 5 mL = 10 mg/mL. 84 mg ÷ 10 mg/mL = 8,4 mL. Necesitas dos viales.",
+      f:"calc" },
+    { t:"mc", q:"Comparado con la dosis de 0,6 mg/kg, con 1,2 mg/kg esperas:",
+      ops:["Inicio a la mitad y recuperación duplicada","Inicio a la mitad y recuperación igual","Inicio igual y recuperación más corta","Sin diferencias"],
+      ok:0,
+      exp:"Duplicar la dosis reduce el tiempo de inicio a la mitad y duplica el tiempo de recuperación.",
+      f:"rnm_doc" },
+    { t:"mc", q:"EVENTO: a los 3 minutos no logras intubar ni ventilar y necesitas revertir de inmediato. El recuento postetánico es 0. ¿Qué haces?",
+      ops:["Neostigmina 50 µg/kg","Sugammadex 2 mg/kg","Sugammadex 16 mg/kg","Esperar la recuperación espontánea del rocuronio"],
+      ok:2,
+      exp:"Bloqueo completo o intenso (RPT 0): esperar, o sugammadex 16 mg/kg. La neostigmina no sirve: su techo solo antagoniza bloqueo superficial o mínimo.",
+      f:"rnm_mil" },
+    { t:"num", q:"Dosis de sugammadex en mg para este paciente de 70 kg.",
+      ok:1120, tol:20, un:"mg",
+      exp:"16 mg/kg × 70 kg = 1.120 mg.", f:"calc" }
+  ]
+},
+{
+  id:"sim-mg-cesarea",
+  titulo:"Preeclampsia con sulfato de magnesio",
+  tema:"rnm",
+  escena:"Paciente de 65 kg con preeclampsia severa, en infusión de sulfato de magnesio, programada para cesárea. Decides anestesia general con relajante no despolarizante.",
+  pasos:[
+    { t:"mc", q:"¿Qué esperas del bloqueo neuromuscular en esta paciente?",
+      ops:["Resistencia: necesitarás más dosis","Potenciación marcada del bloqueo","Sin cambios relevantes","Bloqueo más corto"],
+      ok:1,
+      exp:"El magnesio potencia marcadamente los BNM no despolarizantes.",
+      f:"rnm_mil" },
+    { t:"mc", q:"Mecanismo de esa potenciación:",
+      ops:["Inhibe la butirilcolinesterasa",
+           "Disminuye la liberación presináptica de ACh al bloquear canales de calcio y reduce la excitabilidad postsináptica",
+           "Aumenta la degradación de acetilcolina",
+           "Regula al alza los receptores nicotínicos"],
+      ok:1,
+      exp:"Disminuye la liberación presináptica de acetilcolina bloqueando los canales de calcio, y disminuye la excitabilidad postsináptica.",
+      f:"rnm_mil" },
+    { t:"mc", q:"Sobre el inicio y la recuperación, el magnesio:",
+      ops:["Retrasa el inicio y acorta la recuperación","Acelera el inicio y prolonga la recuperación","No modifica ninguno","Acelera los dos"],
+      ok:1,
+      exp:"Puede reducir la dosis necesaria, acelerar el inicio y prolongar la recuperación.",
+      f:"rnm_mil" },
+    { t:"mc", q:"Al final de la cirugía necesitas revertir. ¿Qué consideración añade el magnesio?",
+      ops:["Aumenta la eficacia de la neostigmina","Disminuye la eficacia de la neostigmina","No afecta la reversión","Contraindica el sugammadex"],
+      ok:1,
+      exp:"El magnesio puede disminuir la eficacia de la neostigmina. La conducta es usar dosis menores de BNM y monitorización cuantitativa.",
+      f:"rnm_mil" }
+  ]
+},
+{
+  id:"sim-residual",
+  titulo:"Decidir la reversión según el TOF",
+  tema:"rev",
+  escena:"Paciente de 80 kg. Fin de cirugía abdominal con rocuronio en bolos. Tienes monitorización cuantitativa.",
+  pasos:[
+    { t:"mc", q:"El monitor muestra recuento TOF de 2. ¿Cómo clasificas la profundidad?",
+      ops:["Profundo","Moderado","Superficial","Mínimo"],
+      ok:1,
+      exp:"Recuento de tren de cuatro 1–3 = bloqueo moderado.",
+      f:"rnm_mil" },
+    { t:"mc", q:"Con bloqueo moderado por rocuronio, ¿cuál es la conducta?",
+      ops:["Neostigmina 30 µg/kg","Sugammadex 2 mg/kg","Sugammadex 4 mg/kg","Extubar, ya hay 2 respuestas"],
+      ok:1,
+      exp:"Bloqueo moderado con rocuronio: sugammadex 2 mg/kg. Con anticolinesterasa la indicación sería esperar.",
+      f:"rnm_mil" },
+    { t:"num", q:"Dosis de sugammadex en mg para 80 kg.",
+      ok:160, tol:5, un:"mg",
+      exp:"2 mg/kg × 80 kg = 160 mg.", f:"calc" },
+    { t:"mc", q:"EVENTO: en otro paciente el monitor marca TOF 0 con recuento postetánico de 1. ¿Qué dosis de sugammadex?",
+      ops:["2 mg/kg","4 mg/kg","16 mg/kg","No revertir"],
+      ok:1,
+      exp:"TOF 0 con RPT ≥ 1 = bloqueo profundo: sugammadex 4 mg/kg.",
+      f:"rnm_mil" },
+    { t:"num", q:"¿A partir de qué relación de TOF consideras recuperación aceptable y no revertirías?",
+      ok:0.9, tol:0.01, un:"relación TOF",
+      exp:"TOFR ≥ 0,9 es recuperación aceptable. Por debajo hay bloqueo residual.",
+      f:"rnm_mil" },
+    { t:"mc", q:"Un colega dice que no hace falta el monitor porque no palpa fade. ¿Qué respondes?",
+      ops:["Tiene razón si no hay fade palpable",
+           "La evaluación subjetiva ya no se considera suficiente: se ha descrito ausencia de fade subjetivo con TOFR menor de 0,3",
+           "Basta con que levante la cabeza 5 segundos",
+           "Basta con que mueva el pulgar"],
+      ok:1,
+      exp:"La evaluación cualitativa ya no se considera suficiente. El umbral de TOFR 0,4 no se determina subjetivamente de forma fiable: se ha informado ausencia de fade subjetivo con TOFR < 0,3 y presencia de fade con TOFR > 0,7. Además el pulgar se recupera antes que la vía aérea superior.",
+      f:"rnm_mil" }
+  ]
+},
+{
+  id:"sim-ppeak",
+  titulo:"Sube la presión pico",
+  tema:"vm",
+  escena:"Paciente ventilado en control por volumen. Venías con PIP 22 cmH₂O y de repente la alarma marca PIP 38 cmH₂O. El flujo inspiratorio programado es de 60 L/min, constante.",
+  pasos:[
+    { t:"mc", q:"¿Qué es lo primero que buscas en el ventilador?",
+      ops:["Subir la FiO₂","La presión plateau con una pausa inspiratoria","El volumen minuto","La capnografía"],
+      ok:1,
+      exp:"La presión plateau es la que separa los dos mecanismos: se mide en pausa sin flujo y refleja solo el componente elástico.",
+      f:"vm_doc" },
+    { t:"num", q:"La Pplat es de 20 cmH₂O. Pasa el flujo de 60 L/min a L/s para poder calcular.",
+      ok:1, tol:0.05, un:"L/s",
+      exp:"60 L/min ÷ 60 = 1 L/s.", f:"calc" },
+    { t:"num", q:"Calcula la resistencia en cmH₂O/L/s.",
+      ok:18, tol:1, un:"cmH₂O/L/s",
+      exp:"R = (PIP − Pplat)/Q = (38 − 20)/1 = 18 cmH₂O/L/s. El valor normal en el paciente ventilado es 5–7, así que está muy elevada.",
+      f:"vm_doc" },
+    { t:"mc", q:"Con Pplat normal y resistencia de 18, el problema es:",
+      ops:["Elástico, de distensibilidad","Resistivo","Mixto","Un error de medición"],
+      ok:1,
+      exp:"Pplat conservada con PIP alta significa que creció la diferencia PIP − Pplat, es decir el componente resistivo. El componente elástico (Vc/C) está igual.",
+      f:"vm_doc" },
+    { t:"mc", q:"¿Qué otra curva te ayuda, y para qué?",
+      ops:["Bucle flujo-volumen, para valorar obstrucción al flujo y detectar auto-PEEP",
+           "Curva de capnografía, para medir la resistencia",
+           "Curva presión-volumen estática, para medir la resistencia",
+           "Ninguna aporta"],
+      ok:0,
+      exp:"La utilidad principal del bucle flujo-volumen es valorar la obstrucción al flujo aéreo y detectar auto-PEEP. En la curva presión-tiempo, el salto inicial de presión del punto A al B equivale a resistencia por flujo, válido si no hay PEEP intrínseca.",
+      f:"vm_doc" },
+    { t:"mc", q:"VARIANTE: en otro paciente la PIP sube a 38 y la Pplat también sube, a 34. ¿Qué cambia?",
+      ops:["Sigue siendo resistivo","Ahora es elástico: cayó la distensibilidad","Es auto-PEEP","Es fuga del circuito"],
+      ok:1,
+      exp:"Aquí la diferencia PIP − Pplat cayó a 4 cmH₂O, o sea R = 4 cmH₂O/L/s, dentro de lo aceptable: el componente resistivo no es el problema. Lo que creció es el elástico (Vc/C), es decir, bajó la compliance. Entre las causas de compliance disminuida de tu temario están lo que ocupe espacio pulmonar, fibrosis, obesidad y distensión abdominal, cifoescoliosis y cicatrices por quemaduras torácicas.",
+      f:"mec_doc" }
+  ]
+},
+{
+  id:"sim-hiperk",
+  titulo:"Hiperkalemia por succinilcolina",
+  tema:"rev",
+  escena:"Paciente de 60 kg, quemadura extensa hace 10 días, requiere intubación urgente. Un compañero propone succinilcolina 1 mg/kg.",
+  pasos:[
+    { t:"mc", q:"¿Cuál es el riesgo principal en este paciente?",
+      ops:["Bradicardia","Respuesta hiperkalémica exagerada","Prolongación por déficit de butirilcolinesterasa","Aumento de la presión intraocular"],
+      ok:1,
+      exp:"Las quemaduras proliferan receptores de acetilcolina fuera de la placa, con respuesta hiperkalémica exagerada. La quemadura también puede disminuir la butirilcolinesterasa, pero el riesgo grave aquí es el potasio.",
+      f:"rnm_doc" },
+    { t:"mc", q:"Además de quemaduras, ¿en qué otras situaciones hay proliferación de receptores extrajuncionales?",
+      ops:["Hipertensión y diabetes",
+           "ACV con hemiplejía o paraplejía, inmovilización, distrofias musculares, Guillain-Barré",
+           "Asma y EPOC",
+           "Obesidad y embarazo"],
+      ok:1,
+      exp:"ACV con hemiplejía o paraplejía, inmovilización y enfermedades neuromusculares como distrofias y Guillain-Barré. En trauma grave el riesgo es sobre todo a partir de la primera semana y puede extenderse hasta 60 días.",
+      f:"rnm_doc" },
+    { t:"num", q:"En un paciente sano, ¿cuánto sube el potasio tras succinilcolina, en mEq/L?",
+      ok:0.5, tol:0.05, un:"mEq/L",
+      exp:"Alrededor de 0,5 mEq/L, tolerable en el individuo sano. Tu resumen lo escribe como mEq/dL: la cifra es correcta pero la unidad del potasio sérico es mEq/L.",
+      f:"rnm_doc" },
+    { t:"mc", q:"EVENTO: en otro paciente con acidosis metabólica grave e hipovolemia hay que usar succinilcolina. ¿Qué prevención indica tu temario?",
+      ops:["Atropina previa","Hiperventilación y bicarbonato sódico previos","Gluconato de calcio previo","Dosis doble de succinilcolina"],
+      ok:1,
+      exp:"En acidosis metabólica grave e hipovolemia: hiperventilación y bicarbonato sódico previos a la succinilcolina.",
+      f:"rnm_doc" },
+    { t:"num", q:"Se produce la hiperkalemia. Del esquema de tratamiento, ¿cuántos gramos de gluconato de calcio?",
+      ok:1, tol:0.01, un:"g",
+      exp:"Gluconato de calcio 1 g, junto con hiperventilación y solución polarizante: 10 UI de insulina regular + 50 cc de DAD al 50 % IV.",
+      f:"rnm_doc" },
+    { t:"num", q:"Si fuera un niño de 20 kg, ¿cuántas UI de insulina regular según el esquema pediátrico?",
+      ok:3, tol:0.2, un:"UI",
+      exp:"0,15 UI/kg × 20 kg = 3 UI, junto con 1 mL/kg de DAD al 50 % (20 mL).",
+      f:"calc" }
+  ]
+}
+];
+
+/* Vacíos detectados: lo que la app no pregunta porque no está en el Drive */
+const VACIOS = [
+  { tema:"Relajantes neuromusculares", txt:"Presentaciones comerciales y concentraciones de los viales. La tabla MEDICAMENTOS DE USO COMÚN EN ANESTESIA está vacía, así que en la simulación la presentación se da dentro del enunciado en lugar de preguntarse." },
+  { tema:"Relajantes neuromusculares", txt:"Número de dibucaína: tu resumen lo nombra pero no desarrolla los valores ni su correlación con la duración del bloqueo. Está la tabla 24.1 en el Miller del Drive, pendiente de incorporar." },
+  { tema:"Relajantes neuromusculares", txt:"Estructura química de la succinilcolina y de los no despolarizantes: sección marcada sin contenido en tu resumen." },
+  { tema:"Reversión", txt:"Tiempos esperados desde la neostigmina hasta TOFR 0,9 según profundidad (tablas 24.16 y 24.17 del Miller), aún no incorporados." },
+  { tema:"Ventilación mecánica", txt:"Modos ventilatorios completos, programación inicial, PEEP óptimo, auto-PEEP y driving pressure. El documento VENTILACIÓN MECÁNICA termina en las curvas flujo-tiempo." },
+  { tema:"Ventilación mecánica", txt:"Diagnóstico diferencial por causa concreta de Ppeak alta y las conductas específicas. La cadena de razonamiento sí se deriva de tus fórmulas, pero el algoritmo por diagnóstico no está en el Drive." },
+  { tema:"Anestésicos inhalados", txt:"El TALLER DE ANESTÉSICOS INHALADOS del Drive está completo (CAM, coeficientes de partición, efecto del segundo gas, cálculo de gasto de gases) pero todavía no se ha convertido en tarjetas: es el siguiente tema natural." },
+  { tema:"Ventilación mecánica", txt:"Secuencia rápida de intubación: el documento del Drive solo tiene el título." }
+];
+
+/* ============================================================
+   AMPLIACIÓN · carpeta "Ventilación mecánica" del Drive
+   ============================================================ */
+
+FUENTES.drager  = "curvas-y-bucles-en-la-ventilacion-mecanica (1) (1).pdf — Rittner y Döring, Dräger";
+FUENTES.fundvm  = "Fundamentos de ventilacion mecanica.pdf — Gutiérrez Muñoz, Acta Med Per 2011";
+FUENTES.corpulm = "Interacción corazon pulmon.pdf — Dueñas Castell y Jaramillo Nieto";
+FUENTES.corp_fund = "Interacción corazon pulmon.pdf + Fundamentos de ventilacion mecanica.pdf";
+FUENTES.drag_fund = "curvas-y-bucles-en-la-ventilacion-mecanica (1) (1).pdf + Fundamentos de ventilacion mecanica.pdf";
+
+TEMAS.push(
+  { id:"vmp", nombre:"VM: programación, modos y destete", color:"#3b6fa8" },
+  { id:"vmc", nombre:"VM: curvas, bucles y capnografía", color:"#8a6fb0" },
+  { id:"chp", nombre:"Interacción corazón-pulmón", color:"#b4762c" }
+);
+
+TARJETAS.push(
+
+/* ---------- PROGRAMACIÓN · NIVEL 1 ---------- */
+{ id:"vmp-d01", tema:"vmp", nivel:1, tipo:"libre",
+  p:"Programación básica inicial del ventilador: modo, FiO₂, volumen corriente, frecuencia y flujo pico.",
+  r:"Modo: se inicia en controlado o asistido/controlado. Convencionalmente controlado por volumen, porque permite evaluar la mecánica ventilatoria; se deja el controlado por presión para cuando haya compromiso de la compliance o de la resistencia.\nFiO₂: se inicia en 100 % y se baja según pulsioximetría, en intervalos de 10 a 20 minutos.\nVolumen corriente: 6 a 8 mL/kg de peso corporal IDEAL.\nFrecuencia respiratoria: 12 a 16 por minuto.\nFlujo pico: normal 30 a 50 L/min.\nRelación I:E normal 1:2.",
+  f:"fundvm", sec:"Programación básica del ventilador, tabla 6" },
+
+{ id:"vmp-d02", tema:"vmp", nivel:1, tipo:"libre",
+  p:"Metas de oxigenación al programar: ¿qué saturación mínima y qué FiO₂ como objetivo, y por qué bajarla?",
+  r:"Saturación: llevar al paciente como mínimo a 92 %.\nFiO₂: meta inicial bajarla a menos de 50 % en el menor tiempo posible.\n\nPor qué: para evitar efectos indeseables como la lesión de los neumocitos tipo II generadores de surfactante y el ingreso de radicales libres de oxígeno, que lesionan aún más el tejido pulmonar.\n\nEn los objetivos fisiológicos se plantea como aceptable SaO₂ > 90 %, equivalente a PaO₂ > 60 mmHg.",
+  f:"fundvm", sec:"Programación / objetivos fisiológicos" },
+
+{ id:"vmp-d03", tema:"vmp", nivel:1, tipo:"libre",
+  p:"Fórmulas del peso corporal ideal para hombre y mujer.",
+  r:"Hombre: 50 + 0,91 × [altura (cm) − 152,4]\nMujer: 45,5 + 0,91 × [altura (cm) − 152,4]\n\nSe usa el peso IDEAL porque los extremos de peso, obesidad o delgadez, no cambian el volumen pulmonar.",
+  f:"fundvm", sec:"Tabla 7 — cálculo del peso ideal" },
+
+{ id:"vmp-d04", tema:"vmp", nivel:1, tipo:"cloze",
+  p:"Con el volumen programado idealmente no se debe sobrepasar una presión inspiratoria pico de ___ cmH₂O. Si se sobrepasa, se baja el volumen corriente hasta niveles tan bajos como ___ mL/kg de peso ideal.",
+  r:"35 cmH₂O de PIP · hasta 4 mL/kg de peso ideal.\n\nEs el nivel de seguridad para evitar barotrauma o volutrauma. Si bajar el volumen no basta, se regula sedación, analgesia e incluso relajación, y se puede pasar a controlada por presión partiendo del último nivel de PIP.",
+  f:"fundvm", sec:"Volumen tidal" },
+
+{ id:"vmp-d05", tema:"vmp", nivel:1, tipo:"libre",
+  p:"Indicaciones de ventilación mecánica por mecánica respiratoria e intercambio gaseoso.",
+  r:"MECÁNICA RESPIRATORIA:\n— Frecuencia respiratoria > 35 por minuto\n— Capacidad vital < 10 mL/kg\n— Fuerza inspiratoria negativa < −25 cmH₂O\n— Ventilación minuto < 3 o > 20 L/min\n\nINTERCAMBIO GASEOSO:\n— PaO₂ < 60 mmHg con FiO₂ > 50 %\n— PaCO₂ > 50 mmHg agudo y pH < 7,25\n\nCLÍNICAS: falla de la ventilación alveolar o IRA tipo II, hipertensión endocraneana, hipoxemia severa o IRA tipo I, profilaxis frente a inestabilidad hemodinámica, aumento del trabajo respiratorio, tórax inestable, permitir sedación o relajación.",
+  f:"fundvm", sec:"Tabla 3 — indicaciones" },
+
+{ id:"vmp-d06", tema:"vmp", nivel:1, tipo:"libre",
+  p:"Parámetros mínimos para iniciar el destete.",
+  r:"Frecuencia respiratoria 12–30 por minuto\nVolumen corriente 4 mL/kg o mayor\nVolumen minuto 5–10 litros\nCapacidad vital mínimo 10–15 mL/kg\nPresión negativa inspiratoria mínimo −20 cmH₂O\nDistensibilidad dinámica mínima 25 mL/cmH₂O\nCociente FR/VT menor de 100 resp/min/litro\nResistencia del sistema < 5 cmH₂O/L/s\n\nAdemás: regresión parcial o total del cuadro que llevó a la ventilación, estabilidad hemodinámica, FiO₂ < 0,5 y PEEP < 5 cmH₂O.",
+  f:"fundvm", sec:"Tabla 10 + destete" },
+
+{ id:"vmp-d07", tema:"vmp", nivel:1, tipo:"mc",
+  p:"Clasificación del destete según el proceso:",
+  ops:["Simple, difícil y prolongado","Rápido, lento y fallido","Primario, secundario y terciario","Parcial y total"],
+  ok:0,
+  r:"Destete simple: éxito en el primer intento sin dificultad.\nDestete difícil: falla en el primer intento y requiere hasta 3 intentos separados o 7 días.\nDestete prolongado: al menos 3 intentos o más de 7 días.\n\nEl grupo que requiere manejo gradual es del 10 al 20 % de los pacientes.",
+  f:"fundvm", sec:"Tabla 11 — clasificación del destete" },
+
+{ id:"vmp-d08", tema:"vmp", nivel:1, tipo:"cloze",
+  p:"La presión de la mucosa traqueal es de ___ a ___ mmHg, por lo que el cuff del tubo endotraqueal debe mantenerse entre ___ y ___ mmHg.",
+  r:"Mucosa traqueal 25 a 35 mmHg · cuff entre 20 y 25 mmHg, para reducir el riesgo de lesiones traqueales.",
+  f:"fundvm", sec:"Complicaciones — vía aérea artificial" },
+
+{ id:"vmp-d09", tema:"vmp", nivel:1, tipo:"libre",
+  p:"Definición de neumonía asociada al ventilador y sus tres pilares diagnósticos.",
+  r:"Infección pulmonar que ocurre después de 48 horas de la intubación o del inicio de la ventilación mecánica.\n\nDiagnóstico basado en tres aspectos clínicos: signos de sepsis (taquicardia, fiebre, leucocitosis), secreciones purulentas, y radiografía de tórax con imagen pulmonar compatible y persistente en el tiempo.\n\nDato: más del 70 % de los pacientes en UCI tiene faringe y vía aérea superior colonizada por gramnegativos, grampositivos y hongos.",
+  f:"fundvm", sec:"Complicaciones — NAV" },
+
+{ id:"vmp-d10", tema:"vmp", nivel:1, tipo:"libre",
+  p:"Valores normales de etCO₂ en el capnograma.",
+  r:"Aproximadamente 5,0–5,3 % de volumen, 5,1–5,3 kPa, o 38–40 mmHg.\n\nEl etCO₂ es la porción final del aire que ha participado en el intercambio gaseoso alveolar y, bajo ciertas condiciones, representa la presión parcial de CO₂ en sangre arterial.",
+  f:"drager", sec:"Capnografía — capnograma fisiológico" },
+
+/* ---------- PROGRAMACIÓN · NIVEL 2 ---------- */
+{ id:"vmp-m01", tema:"vmp", nivel:2, tipo:"libre",
+  p:"Diferencia entre entrega por volumen y por presión. ¿Qué varía en cada una cuando cambian la compliance y la resistencia?",
+  r:"POR VOLUMEN: cada ciclo se entrega con el mismo flujo y tiempo, lo que da un volumen constante independiente del esfuerzo del paciente y de la presión que se genere. La onda de flujo suele ser cuadrada. Lo que varía cuando cambian la mecánica es la PRESIÓN.\n\nPOR PRESIÓN: cada ciclo se entrega a un nivel de presión preseleccionado durante un tiempo determinado. El volumen y el flujo varían según la impedancia del sistema respiratorio y la fuerza del impulso inspiratorio. La forma de entrega suele ser rampa descendente. Lo que varía es el VOLUMEN: baja cuando hay mayor resistencia y menor distensibilidad, y sube si mejoran.",
+  f:"fundvm", sec:"Modos — forma de entrega del gas" },
+
+{ id:"vmp-m02", tema:"vmp", nivel:2, tipo:"libre",
+  p:"Compara las tres formas de onda de flujo: cuadrada, descendente y sinusoidal.",
+  r:"Flujo constante u onda cuadrada: entrega el volumen en menor tiempo, pero genera mayor presión en la vía aérea que las otras.\n\nFlujo decreciente o rampa descendente: genera mayor presión de vía aérea al inicio y presiones alveolares casi iguales; distribuye mejor el volumen corriente; propicia mayor tiempo inspiratorio en desmedro del espiratorio.\n\nFlujo sinusoidal: distribuye el flujo similar al descendente pero incrementa aún más el tiempo inspiratorio; algunos autores lo consideran lo más parecido a lo fisiológico.",
+  f:"fundvm", sec:"Patrón de la onda de flujo" },
+
+{ id:"vmp-m03", tema:"vmp", nivel:2, tipo:"libre",
+  p:"Sensibilidad programada por presión frente a por flujo: cómo funciona cada una y cuál es el riesgo de programarla mal.",
+  r:"POR PRESIÓN, en cmH₂O de presión negativa: un menor valor absoluto da mayor sensibilidad, es decir, con menor esfuerzo el ventilador reconoce el esfuerzo y da el soporte. Pero es una maniobra isométrica: no genera volumen hasta que el esfuerzo alcanza el nivel programado. Con un valor absoluto mayor, el paciente requiere más esfuerzo y puede llegar al agotamiento.\n\nPOR FLUJO, en valores positivos de L/min: se genera un flujo en el sistema disponible en todo momento; el paciente solo hace un mínimo esfuerzo para alcanzarlo y el ventilador le brinda el soporte.\n\nEs considerado el control más difícil de regular: afina la sincronía, pero mal programado genera exactamente lo contrario.",
+  f:"fundvm", sec:"Sensibilidad" },
+
+{ id:"vmp-m04", tema:"vmp", nivel:2, tipo:"libre",
+  p:"Ventajas y desventajas del modo asistido/controlado.",
+  r:"VENTAJAS: volumen minuto mínimo asegurado y volumen garantizado en cada respiración. Mejor posibilidad de sincronización, porque el paciente puede mandar su frecuencia.\n\nDESVENTAJAS: si la frecuencia espontánea es alta puede producirse alcalosis respiratoria; puede generar presiones altas en vía aérea; exceso de trabajo si el flujo o la sensibilidad no se programan bien; pobre tolerancia en pacientes despiertos o sin sedación; puede causar o empeorar el auto-PEEP; posible atrofia muscular respiratoria si se prolonga.",
+  f:"fundvm", sec:"Modos — ventilación asistida controlada" },
+
+{ id:"vmp-m05", tema:"vmp", nivel:2, tipo:"libre",
+  p:"Presión de soporte: qué determina el paciente, qué determina el ventilador, dosis inicial y cuál es su riesgo.",
+  r:"Es la aplicación de una presión positiva programada a un esfuerzo inspiratorio espontáneo, con flujo desacelerante. Requiere estímulo respiratorio intacto.\n\nEl PACIENTE determina: frecuencia respiratoria, tiempo inspiratorio, flujo pico y volumen corriente.\nEL VENTILADOR aporta: el nivel de presión programado.\n\nSe programa inicialmente entre 5 y 10 de presión y se regula según el volumen corriente resultante.\n\nMetas: superar el trabajo de mover el flujo a través de la vía aérea artificial y el circuito, mejorar la sincronía y aumentar el volumen corriente espontáneo.\n\nRiesgo: el nivel de soporte permanece constante sin importar el esfuerzo del paciente, así que si cambian sus condiciones puede quedarse corto y generar fatiga. Exige vigilancia estrecha.",
+  f:"fundvm", sec:"Modos — PSV" },
+
+{ id:"vmp-m06", tema:"vmp", nivel:2, tipo:"libre",
+  p:"Diferencia entre barotrauma, volutrauma y atelectrauma.",
+  r:"BAROTRAUMA: presencia de aire fuera de las vías aéreas; engloba enfisema intersticial alveolar, enfisema subcutáneo, neumomediastino, neumoperitoneo y neumotórax. Mortalidad del 10 al 35 %, que aumenta si se retrasa el diagnóstico. No hay nivel de presión ni modo que asegure que no ocurra.\n\nVOLUTRAUMA: injuria inducida sobre todo por la distensión local, antes que por la presión en sí. La distensión alveolar comprime los vasos alveolares, aumenta la resistencia vascular pulmonar y sobrecarga el ventrículo derecho, con desplazamiento del septum interventricular y disminución del retorno venoso.\n\nATELECTRAUMA: ocasionado por la apertura y el cierre extremo de los alvéolos; mecanismo frecuente de injuria pulmonar.",
+  f:"fundvm", sec:"Complicaciones — lesiones inducidas por la VM" },
+
+/* ---------- PROGRAMACIÓN · NIVEL 3 ---------- */
+{ id:"vmp-q01", tema:"vmp", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si programo un flujo inspiratorio bajo o un tiempo inspiratorio largo?",
+  r:"El flujo controla cuán rápido se entrega el volumen corriente: a mayor velocidad de flujo, menor el tiempo que requiere el ventilador para cumplir el volumen programado.\n\nSi el flujo es bajo, se prolonga el tiempo inspiratorio, lo que acorta el tiempo espiratorio y puede generar auto-PEEP al no poder completar la salida del gas suministrado en la inspiración.\n\nEl tiempo inspiratorio tampoco debe ser muy corto, porque genera disconfort en el paciente.",
+  f:"fundvm", sec:"Flujo inspiratorio / tiempo inspiratorio" },
+
+{ id:"vmp-q02", tema:"vmp", nivel:3, tipo:"libre",
+  p:"Un paciente de 70 kg de peso ideal está en A/C con VT 500 y FR 14, y tiene PCO₂ 60 con HCO₃ 18 y pH 7,1. ¿Cómo calculas la frecuencia que necesitas?",
+  r:"1. PCO₂ deseado = (HCO₃ encontrado × 1,5) + 8 = (18 × 1,5) + 8 = 35 mmHg.\n2. Volumen minuto actual = FR × VT = 14 × 500 = 7.000.\n3. Regla de tres entre lo encontrado y lo deseado: (60 × 7.000) / 35 = 420.000 / 35 = 12.000.\n   ⚠ El artículo del Drive imprime aquí «42.000 / 35», que es una errata del original: 60 × 7.000 son 420.000, y 42.000 / 35 daría 1.200. El resultado final del artículo, 12.000, sí es el correcto.\n4. Ese es el nuevo volumen minuto: 12.000 = FR × VT. Como el VT estaba bien para el peso ideal y la PIP, se mantiene: 12.000 / 500 = 24 por minuto.\n\nSe sube la frecuencia de 14 a 24 para llevar el PCO₂ de 60 a 35 mmHg.",
+  f:"fundvm", sec:"Ejemplo de programación" },
+
+{ id:"vmp-q03", tema:"vmp", nivel:3, tipo:"libre",
+  p:"¿Por qué se prefiere iniciar en controlado por volumen y cuándo se pasa a controlado por presión?",
+  r:"Se inicia en controlado por volumen porque ese modo permite EVALUAR LA MECÁNICA VENTILATORIA del paciente: como el volumen es fijo, los cambios de presión informan sobre resistencia y compliance.\n\nSe pasa a controlado por presión cuando hay circunstancias que requieren mayor control del soporte por compromiso de la compliance o de la resistencia, por ejemplo cuando no se puede mantener la PIP por debajo del nivel de seguridad. Entonces se inicia según el último nivel de PIP y se observa el volumen corriente para que cumpla los 6 a 8 mL/kg de peso ideal.",
+  f:"fundvm", sec:"Modo ventilatorio / volumen tidal" },
+
+{ id:"vmp-q04", tema:"vmp", nivel:3, tipo:"libre",
+  p:"Ventajas y desventaja principal de la ventilación controlada por presión como estrategia de protección pulmonar.",
+  r:"VENTAJAS: limita el riesgo de barotrauma al limitar la presión pico; se llega a presiones inspiratorias bajas con flujo desacelerante; mejora la sincronía paciente-ventilador; puede mejorar la relación V/Q; ajustando el tiempo inspiratorio aumenta la presión media de la vía aérea y puede mejorar la oxigenación; en enfermedades alveolares se pueden reclutar alvéolos al aumentar el tiempo inspiratorio.\n\nDESVENTAJA PRINCIPAL: los volúmenes corrientes varían cuando cambia la compliance, por ejemplo en SDRA o edema pulmonar. Además, al aumentar el tiempo inspiratorio el paciente puede requerir sedación o parálisis.",
+  f:"fundvm", sec:"Modos — PCV" },
+
+/* ---------- PROGRAMACIÓN · NIVEL 4 ---------- */
+{ id:"vmp-c01", tema:"vmp", nivel:4, tipo:"libre",
+  p:"PROGRAMACIÓN COMPLETA. Llega un paciente con indicación de ventilación mecánica. Recorre toda la secuencia de programación inicial y di qué vigilas después de cada ajuste.",
+  r:"1. MODO: controlado o asistido/controlado, convencionalmente por volumen, para poder evaluar la mecánica ventilatoria.\n\n2. FiO₂: iniciar en 100 % para corregir rápido cualquier hipoxemia. Luego bajar guiado por pulsioximetría en intervalos de 10 a 20 minutos, meta mínima 92 % de saturación y FiO₂ por debajo de 50 % lo antes posible. Corroborar con gases arteriales.\n\n3. VOLUMEN CORRIENTE: 6 a 8 mL/kg de PESO IDEAL. Vigilar que la PIP no pase de 35 cmH₂O. Si pasa, bajar el volumen hasta 4 mL/kg; si aun así no se logra, ajustar sedación, analgesia o relajación, o pasar a controlado por presión.\n\n4. FRECUENCIA: 12 a 16 por minuto. Se ajusta según el volumen minuto necesario, porque VM = FR × VT y el volumen minuto determina la PaCO₂. Vigilar con capnógrafo y gases.\n\n5. SENSIBILIDAD: por presión o por flujo. Es el control más difícil; se afina mirando las curvas de presión-tiempo y flujo-tiempo hasta que el esfuerzo del paciente genere flujo.\n\n6. FLUJO PICO: 30 a 50 L/min. Determina el tiempo inspiratorio. Vigilar que el tiempo espiratorio alcance, para no generar auto-PEEP.\n\n7. PATRÓN DE FLUJO y RELACIÓN I:E: normal 1:2. Si se cambia la relación hay que cambiar también la velocidad de flujo.\n\n8. ALARMAS: es recomendable programarlas en un 10 o 20 % por encima y por debajo de los parámetros establecidos.",
+  f:"fundvm", sec:"Programación básica del ventilador + sección Alarmas" },
+
+/* ---------- CURVAS Y BUCLES · NIVEL 1-2 ---------- */
+{ id:"vmc-d01", tema:"vmc", nivel:1, tipo:"libre",
+  p:"En la curva presión-tiempo con volumen controlado y flujo constante, ¿qué representa cada tramo? Puntos A a F.",
+  r:"A→B: la presión se incrementa drásticamente por las resistencias del sistema. El nivel en el punto de inflexión B equivale al producto de la resistencia por el flujo: Δp = R × flujo. Válido si no hay PEEP intrínseca.\n\nB→C: la presión aumenta en línea recta hasta la presión pico en C. El gradiente depende del flujo inspiratorio y de la compliance: Δp/Δt = flujo / C.\n\nEn C el ventilador ya aplicó el volumen corriente y el flujo cae a cero, por lo que la presión cae rápidamente a la presión plateau. Esa caída equivale al ascenso causado por la resistencia al inicio: la línea A–D corre paralela a la B–C.\n\nD→E: ligero descenso, atribuible al reclutamiento de gas por el pulmón y a fugas del sistema.\n\nE→F: la espiración, proceso pasivo. Δp = R espiratoria × flujo espiratorio, hasta alcanzar de nuevo el nivel de PEEP.",
+  f:"drager", sec:"Diagrama presión-tiempo" },
+
+{ id:"vmc-d02", tema:"vmc", nivel:1, tipo:"cloze",
+  p:"La diferencia entre la presión plateau y la PEEP se obtiene dividiendo el volumen corriente entregado entre la ___. Invirtiendo la ecuación: C = ___.",
+  r:"Entre la COMPLIANCE. Invirtiendo: C = VT / Δp, donde Δp = Pplat − PEEP.\n\nEl nivel de la presión plateau está determinado por la compliance y el volumen corriente.",
+  f:"drager", sec:"Diagrama presión-tiempo" },
+
+{ id:"vmc-m01", tema:"vmc", nivel:2, tipo:"libre",
+  p:"¿Por qué el bucle presión-volumen gira en sentido antihorario en ventilación controlada y en sentido horario en respiración espontánea?",
+  r:"VENTILACIÓN CONTROLADA, antihorario: durante la inspiración el ventilador llena los pulmones y la presión sube; en la espiración, como la presión en el pulmón es mayor que la PEEP, el gas sale y el volumen cae lentamente. El recorrido queda en sentido contrario a las agujas del reloj.\n\nRESPIRACIÓN ESPONTÁNEA, horario: el esfuerzo inspiratorio del paciente genera una presión negativa en el pulmón, que es lo que mide el ventilador en el sistema respiratorio. El bucle se desplaza hacia presiones negativas durante la inspiración.\n\nEn CPAP, el área a la izquierda de la línea vertical de la presión CPAP fijada mide el esfuerzo del paciente para vencer la resistencia inspiratoria del ventilador.",
+  f:"drager", sec:"Interpretación del bucle PV" },
+
+{ id:"vmc-m02", tema:"vmc", nivel:2, tipo:"libre",
+  p:"¿Por qué NO se puede sacar información sobre la compliance del bucle PV en modos con flujo desacelerante?",
+  r:"El bucle PV dinámico no cumple la condición de flujo cero: el flujo de gas genera un gradiente de presión adicional por las resistencias del tubo y la vía aérea, y cuanto mayor es el flujo inspiratorio, mayor es ese gradiente y mayor la inexactitud.\n\nCon FLUJO CONSTANTE sí hay correlación con el bucle estático, porque la caída de presión por resistencia inspiratoria permanece uniforme: el bucle queda desplazado pero mantiene su forma, y la pendiente del ramo inspiratorio refleja la resistencia elástica del tórax y los pulmones.\n\nCon FLUJO DESACELERANTE (BIPAP, PCV) eso no se cumple, así que no se pueden obtener datos de la compliance del bucle. La excepción: si el flujo es cero al final de la inspiración y al final de la espiración, la pendiente entre el inicio (A) y el final de la inspiración (B) sí representa la compliance dinámica.",
+  f:"drager", sec:"Bucles PV dinámicos en ventilación" },
+
+{ id:"vmc-m03", tema:"vmc", nivel:2, tipo:"libre",
+  p:"Puntos de inflexión inferior y superior del bucle PV estático: qué significan y qué se hace con cada uno.",
+  r:"El bucle PV estático clásico se obtiene con el método de la superjeringa: los puntos de presión y volumen se registran cuando el flujo es cero.\n\nPUNTO DE INFLEXIÓN INFERIOR: marca la presión de apertura del pulmón. Por debajo, la presión sube rápido con poco volumen. Se alcanza utilizando la PEEP.\n\nPUNTO DE INFLEXIÓN SUPERIOR: el pulmón llega a su límite de compliance y la presión vuelve a subir mucho por unidad de volumen. El volumen de ventilación (en IPPV, CMV, SIMV) o la presión inspiratoria (en BIPAP, PCV) deben seleccionarse de modo que no se exceda.\n\nREGLA: ventilar lo más dentro posible de la zona de compliance entre ambos puntos, porque fuera se producen fuerzas de ruptura peligrosas y reapertura de áreas individuales del pulmón.",
+  f:"drager", sec:"El bucle PV estático" },
+
+/* ---------- CURVAS · NIVEL 3 ---------- */
+{ id:"vmc-q01", tema:"vmc", nivel:3, tipo:"libre",
+  p:"¿Qué significa que el flujo ESPIRATORIO no vuelva a cero antes de la siguiente inspiración? ¿Y que no vuelva a cero el flujo INSPIRATORIO?",
+  r:"FLUJO ESPIRATORIO que no llega a cero: el tiempo espiratorio no es suficiente para una espiración completa. Indica PEEP INTRÍNSECA. En ventilación controlada por volumen esto produce un aumento de la presión en el pulmón. La PEEP intrínseca puede tener efectos considerables sobre el intercambio de gases y la circulación sanguínea pulmonar.\n\nFLUJO INSPIRATORIO que no cae a cero: el tiempo inspiratorio es insuficiente para administrar el volumen que debería alcanzarse para la presión establecida.\n\nNota: en algunas aplicaciones se busca establecer PEEP intrínseca a propósito, como en la ventilación con relación inversa, porque afecta solo ciertas áreas deseadas del pulmón, mientras que la PEEP del ventilador afecta todo el pulmón.",
+  f:"drager", sec:"Curva de flujo — tiempos insuficientes" },
+
+{ id:"vmc-q02", tema:"vmc", nivel:3, tipo:"mc",
+  p:"Un bucle flujo-volumen con forma de sierra en la rama espiratoria sugiere:",
+  ops:["Sobredistensión alveolar","Aumento de la resistencia por secreciones o esputo","Fuga en el circuito","Auto-PEEP"],
+  ok:1,
+  r:"El aumento de la resistencia de la vía aérea por esputo se reconoce por un bucle en forma de sierra. La aparición posterior de un bucle más suave verifica que medidas como la aspiración mejoraron la resistencia.\n\nOjo con el matiz: en pacientes con enfermedad obstructiva, las ramas espiratorias del bucle solo cambian de forma cuando la PEEP seleccionada es mayor que la PEEP intrínseca, y que la forma no cambie no dice nada sobre la limitación del flujo.",
+  f:"drager", sec:"Bucle flujo-volumen" },
+
+{ id:"vmc-q03", tema:"vmc", nivel:3, tipo:"libre",
+  p:"Una curva de flujo espiratorio suave o aplanada, ¿qué indica y qué consecuencias tiene?",
+  r:"Indica un incremento de la resistencia espiratoria, que puede estar producida por filtros de humidificación o por taponamientos producidos por una nebulización.\n\nConsecuencias: aumento considerable del tiempo espiratorio y una desviación en el valor de la PEEP seleccionada.",
+  f:"drager", sec:"Curva de flujo — resistencia espiratoria" },
+
+{ id:"vmc-q04", tema:"vmc", nivel:3, tipo:"libre",
+  p:"En el bucle PV con flujo constante: ¿qué cambia si varía la compliance y qué cambia si varía la resistencia?",
+  r:"COMPLIANCE que disminuye: el pulmón se hace menos elástico y, con los mismos parámetros del ventilador, el bucle toma un curso plano. El cambio escalonado de la pendiente de la rama inspiratoria es proporcional al cambio de compliance pulmonar.\n\nRESISTENCIA que cambia: la pendiente de la rama derecha del bucle permanece igual, pero cambia su POSICIÓN.\n\nSOBREDISTENSIÓN: si la parte superior del bucle se aplana progresivamente durante la inspiración, puede indicar sobredistensión de ciertas áreas del pulmón.",
+  f:"drager", sec:"Bucles PV con cambios de compliance y resistencia" },
+
+{ id:"vmc-q05", tema:"vmc", nivel:3, tipo:"libre",
+  p:"¿Por qué un bucle PV estrecho no significa necesariamente menos trabajo para el paciente?",
+  r:"El bucle que muestra el ventilador solo enseña la mitad de la gráfica: existen caídas de presión posteriores al punto donde el ventilador mide, en la pieza en Y, a través del tubo y de las vías aéreas fisiológicas.\n\nUn bucle registrado inmediatamente después del tubo endotraqueal muestra un área mayor: cuanto menor sea el diámetro del tubo, mayor debe ser el esfuerzo del paciente y mayor el trabajo respiratorio.\n\nAdemás, el área del bucle del ventilador también es una medida de la calidad del propio ventilador, y algunos administran una pequeña presión de soporte adicional aunque no se haya seleccionado, lo que hace imposible la comparación.\n\nLa creencia de que un bucle PV estrecho es sinónimo de menor trabajo del paciente no es correcta.",
+  f:"drager", sec:"Bucles PV antes y después del tubo" },
+
+{ id:"vmc-q06", tema:"vmc", nivel:3, tipo:"libre",
+  p:"Interpreta: caída súbita del CO₂ espirado hasta valores próximos a cero. ¿Y una caída súbita que no llega a cero?",
+  r:"CAÍDA HASTA CERO: extubación accidental, estenosis completa de la vía aérea, desconexión, o intubación esofágica, en la que la caída se produce después de uno o dos volúmenes corrientes.\n\nCAÍDA SÚBITA SIN LLEGAR A CERO: fugas en el sistema de tubos, estenosis parcial de la vía aérea, o tubo situado en la laringofaringe.\n\nCAÍDA EXPONENCIAL: bypass cardiopulmonar, paro cardíaco, embolia pulmonar, grandes pérdidas de sangre, caída repentina de la presión arterial.",
+  f:"drager", sec:"Interpretación del capnograma" },
+
+{ id:"vmc-q07", tema:"vmc", nivel:3, tipo:"mc",
+  p:"Un plateau de CO₂ no horizontal, en pendiente ascendente, sugiere:",
+  ops:["Hiperventilación","Asma o problemas de distribución ventilatoria con vaciado asincrónico","Desconexión del circuito","Hipotermia"],
+  ok:1,
+  r:"Plateau de PCO₂ no horizontal: asma, o problemas en la distribución ventilatoria por vaciado asincrónico.\n\nPara contrastar: la caída persistente de pCO₂ sin plateau sugiere ventilación alveolar insuficiente, EPOC, obstrucción de vía aérea superior u oclusión parcial del tubo.",
+  f:"drager", sec:"Interpretación del capnograma" },
+
+/* ---------- CURVAS · NIVEL 4 ---------- */
+{ id:"vmc-c01", tema:"vmc", nivel:4, tipo:"libre",
+  p:"TENDENCIAS DE PICO Y PLATEAU. Llevas dos días vigilando a un paciente. Explica cómo usar la tendencia de ambas presiones para separar resistencia de compliance y qué causas considerar.",
+  r:"Los cambios en la presión pico y en la presión plateau permiten establecer la resistencia de la vía aérea y la compliance pulmonar, así que su tendencia en el tiempo es al mismo tiempo una tendencia de R y de C.\n\nSUBE LA PICO Y LA PLATEAU PERMANECE CONSTANTE, en volumen controlado sin limitación de presión: incremento de la RESISTENCIA de la vía aérea. Causas, entre otras: obstrucción de las vías aéreas por secreciones, o aspiración insuficiente.\n\nSUBEN AMBAS, pico y plateau: pérdida de COMPLIANCE.\n\nEn la curva presión-tiempo la regla equivalente es:\n— Si la compliance aumenta, las presiones plateau y pico disminuyen; si disminuye, ambas aumentan.\n— Si cambia la resistencia de la vía aérea inspiratoria, cambia la presión pico y la plateau permanece igual.\n\nLÍMITE IMPORTANTE: no es posible observar la resistencia ESPIRATORIA en la curva de presión, porque haría falta conocer la presión alveolar. Para eso hay que mirar la curva de flujo espiratorio.",
+  f:"drager", sec:"Parámetros basados en presión pico y plateau" },
+
+{ id:"vmc-c02", tema:"vmc", nivel:4, tipo:"libre",
+  p:"EL PACIENTE LUCHA CONTRA LA MÁQUINA. Cómo lo ves en la curva, qué dos soluciones plantea el material y qué modos lo permiten.",
+  r:"CÓMO SE VE: si durante una ventilación mandatoria el paciente intenta ventilar espontáneamente, el resultado es una lucha contra la máquina, visible como deformaciones en la curva de presión durante la fase inspiratoria.\n\nSOLUCIONES:\n1. Reducir el tiempo inspiratorio.\n2. Mejor aún, cambiar a un modo de ventilación donde al paciente se le permita respirar espontáneamente incluso durante la ventilación mandatoria. BIPAP y AutoFlow son ejemplos.\n\nQUÉ HACE EL AUTOFLOW: en modos controlados por volumen, adapta automáticamente el flujo para administrar el volumen corriente seleccionado con la menor presión de vía aérea posible. El flujo cuadrado típico pasa a ser desacelerado, mientras el volumen corriente permanece constante aunque cambie la compliance del paciente.\n\nY DESDE EL LADO DE LA PROGRAMACIÓN: ajustar la sensibilidad mirando las curvas de presión-tiempo y flujo-tiempo hasta que el esfuerzo del paciente genere flujo coordinado. En algunos casos se requiere monitorizar presión esofágica.",
+  f:"drag_fund", sec:"Dräger, respiración espontánea y adaptación del flujo + Fundamentos, sensibilidad" },
+
+/* ---------- CORAZÓN-PULMÓN · NIVEL 1-2 ---------- */
+{ id:"chp-d01", tema:"chp", nivel:1, tipo:"libre",
+  p:"Las cuatro determinantes de la función cardiovascular que la respiración modifica, y por qué vías lo hace.",
+  r:"Frecuencia cardíaca, precarga, postcarga y contractilidad.\n\nLa respiración las afecta por dos vías: cambios en la PRESIÓN INTRATORÁCICA y cambios en el VOLUMEN PULMONAR.\n\nLa diferencia esencial: la respiración espontánea y la ventilación mecánica aumentan ambas el volumen pulmonar, pero durante la respiración espontánea la presión intratorácica DISMINUYE, mientras que en la ventilación mecánica AUMENTA.",
+  f:"corpulm", sec:"Introducción" },
+
+{ id:"chp-d02", tema:"chp", nivel:1, tipo:"libre",
+  p:"¿Cuánto del consumo de oxígeno corresponde normalmente al trabajo respiratorio, y cuánto puede llegar a ser en enfermedad pulmonar?",
+  r:"Normalmente alrededor del 5 % del consumo de oxígeno.\nEn pacientes con enfermedades pulmonares puede aumentar a más del 50 % del consumo total.\n\nEn individuos sanos el aumento de demanda se compensa con un incremento de hasta 4 o 5 veces el gasto cardíaco. En pacientes críticos o con poca reserva cardiovascular esa compensación es imposible por isquemia, sepsis u otra falla orgánica.",
+  f:"corpulm", sec:"Función ventricular izquierda" },
+
+{ id:"chp-m01", tema:"chp", nivel:2, tipo:"libre",
+  p:"Vasos alveolares frente a extraalveolares: ¿qué le pasa a cada grupo cuando aumenta el volumen pulmonar, y cuál es el efecto neto sobre la resistencia vascular pulmonar?",
+  r:"VASOS ALVEOLARES (arteriolas, vénulas y capilares): durante la inspiración, espontánea o mecánica, son comprimidos por la presión transpulmonar, lo que aumenta su resistencia y reduce su capacitancia.\n\nVASOS EXTRAALVEOLARES: están rodeados por la presión intersticial, que es similar a la presión intratorácica. Al aumentar los volúmenes pulmonares, la presión intersticial disminuye por el retroceso elástico del intersticio, así que estos vasos se abren, reducen su resistencia y aumentan su capacitancia.\n\nEFECTO NETO de aumentar el volumen pulmonar: un incremento LEVE de la resistencia vascular pulmonar, que el ventrículo derecho maneja sin problemas en condiciones normales.",
+  f:"corpulm", sec:"Resistencia vascular pulmonar" },
+
+{ id:"chp-m02", tema:"chp", nivel:2, tipo:"libre",
+  p:"¿Por qué la resistencia vascular pulmonar también aumenta cuando el volumen pulmonar cae por debajo de la capacidad residual funcional?",
+  r:"Porque se reducen las fuerzas intersticiales que mantienen abiertos los vasos extraalveolares, con lo cual disminuye el área de corte seccional.\n\nY más importante: la disminución del retroceso elástico predispone al colapso de las vías aéreas terminales, con hipoventilación e hipoxia alveolar, lo que origina vasoconstricción hipóxica por inhibición local de la sintetasa del óxido nítrico.\n\nDe ahí que el objetivo en estos pacientes sea corregir la hipoxemia y mejorar los volúmenes pulmonares, EVITANDO la hiperinflación: la resistencia vascular pulmonar sube tanto por encima como por debajo del volumen óptimo.",
+  f:"corpulm", sec:"Resistencia vascular pulmonar" },
+
+{ id:"chp-m03", tema:"chp", nivel:2, tipo:"libre",
+  p:"Explica el pulso paradójico desde la interdependencia ventricular.",
+  r:"Ambos ventrículos comparten el septum.\n\nDurante la inspiración espontánea aumenta el volumen de fin de diástole del ventrículo derecho. Eso reduce la distensibilidad diastólica del ventrículo izquierdo, lo que causa una caída en el volumen latido izquierdo asociada con la inspiración y en la presión de pulso aórtico. Eso es el pulso paradójico.\n\nEl camino inverso también existe: si el volumen de fin de diástole derecho se reduce por caída del retorno venoso por la ventilación mecánica, puede aumentar la distensibilidad diastólica del izquierdo. Pero la interdependencia es menos obvia en esa dirección por el gran reservorio de la circulación sistémica.",
+  f:"corpulm", sec:"Interdependencia ventricular" },
+
+{ id:"chp-m04", tema:"chp", nivel:2, tipo:"libre",
+  p:"¿Por qué la presión de la vía aérea NO sirve para estimar los cambios de presión intratorácica durante la ventilación a presión positiva?",
+  r:"Porque los determinantes de la presión de la vía aérea y los de la presión intratorácica son diferentes.\n\nLa presión de vía aérea se usa mucho porque es fácil de medir y se relaciona con cambios de volúmenes pulmonares y presiones pleurales, pero tiene limitaciones:\n1. Es muy variable: depende de los patrones ventilatorios, la resistencia de la vía aérea y la distensibilidad pulmonar.\n2. No refleja cambios en la presión pericárdica, que es determinante primaria de la presión transmural del ventrículo izquierdo.\n\nEjemplo concreto: con un tapón de moco la presión de la vía aérea aumenta sin que aumenten los volúmenes pulmonares.\n\nPara estimar el cambio de presión pleural sí se puede usar la oclusión de la vía aérea en inspiración (maniobra de Mueller) o en espiración (Valsalva): el incremento de presión de la vía aérea durante esas maniobras refleja un aumento similar de la presión intratorácica.",
+  f:"corpulm", sec:"Presión de la vía aérea y presión pleural" },
+
+/* ---------- CORAZÓN-PULMÓN · NIVEL 3 ---------- */
+{ id:"chp-q01", tema:"chp", nivel:3, tipo:"libre",
+  p:"¿Qué pasa si pongo PEEP a un paciente con falla cardíaca izquierda, comparado con uno con función cardiovascular intacta?",
+  r:"FUNCIÓN CARDIOVASCULAR INTACTA: el gasto cardíaco depende primariamente de la PRECARGA y es relativamente insensible a la postcarga. Los cambios inducidos por el ventilador en el volumen de fin de diástole derecho pueden afectar la eficiencia cardíaca y obligan a ajustes que reduzcan las presiones de vía aérea, prevengan la sobredistensión y restauren o aumenten la presión media sistémica.\n\nFALLA CARDÍACA: el gasto es relativamente insensible al volumen de fin de diástole y está afectado primariamente por cambios en la POSTCARGA. Aquí la presión positiva puede MEJORAR la eficiencia cardíaca al reducir la postcarga, a pesar de la obligatoria reducción del gradiente para el retorno venoso.\n\nDATO CONCRETO: en pacientes con presiones de llenado izquierdas altas (> 15 mmHg) y función miocárdica reducida, aumentar la presión intratorácica con 10 cmH₂O de PEEP puede mejorar el gasto cardíaco. Si las presiones de llenado son menores, ese mismo PEEP lo reduce. Calvin demostró que aumentar la presión intratorácica con PEEP en disfunción izquierda severa no deprimía la función y en algunos pacientes la mejoraba.",
+  f:"corpulm", sec:"Efectos de la PIT en la función ventricular izquierda" },
+
+{ id:"chp-q02", tema:"chp", nivel:3, tipo:"libre",
+  p:"¿Qué pasa con el retorno venoso al ventilar a presión positiva a un paciente con ascitis, y qué pasa si tiene el abdomen abierto?",
+  r:"La presión positiva intratorácica desciende el diafragma y aumenta la presión intraabdominal.\n\nCON ASCITIS: ese aumento de presión abdominal hace que el retorno venoso NO se vea reducido por la presión intratorácica alta.\n\nCON ABDOMEN ABIERTO, donde la presión intraabdominal está disminuida respecto a la atmosférica: los efectos deletéreos de la presión intratorácica alta sobre el retorno venoso serán MÁXIMOS.\n\nRegla general: el gasto cardíaco se reduce progresivamente con el aumento de PEEP de 0 a 15 cmH₂O, aunque en algunos casos puede aumentar por transferencia de sangre desde los reservorios esplácnicos a la circulación.",
+  f:"corpulm", sec:"Presión intraabdominal / retorno venoso" },
+
+{ id:"chp-q03", tema:"chp", nivel:3, tipo:"libre",
+  p:"¿Por qué la hiperinflación puede producir un cuadro parecido a un taponamiento cardíaco?",
+  r:"Normalmente los pulmones comprimen el corazón en la fosa cardíaca sin repercusión clínica. Con grandes volúmenes respiratorios, hiperinflación por EPOC, o PEEP, puede producirse un efecto similar al taponamiento.\n\nSecuencia: aumentan las presiones pericárdicas y yuxtacardíacas → se reduce la precarga ventricular derecha e izquierda → al aumentar los volúmenes pulmonares sube la presión auricular derecha, cae el retorno venoso y aumenta la presión de distensión de los dos ventrículos.\n\nSi la presión que rodea al corazón persiste, los vasos coronarios pueden comprimirse mecánicamente, llevando a isquemia miocárdica y deterioro funcional.\n\nAdemás, los efectos combinados de la presión pericárdica y la compresión mecánica de ambos ventrículos pueden hacer que la medición de las presiones de llenado izquierdo sea INEXACTA.",
+  f:"corpulm", sec:"Compresión mecánica de la fosa cardíaca" },
+
+{ id:"chp-q04", tema:"chp", nivel:3, tipo:"libre",
+  p:"¿Por qué puede fracasar un destete por causa cardiovascular? Explica el mecanismo.",
+  r:"Al pasar de presión positiva a respiración espontánea, la presión intratorácica vuelve a ser negativa.\n\nEn respiración espontánea el ventrículo izquierdo y la aorta intratorácica están rodeados por una presión intratorácica menor que la aorta extratorácica, de modo que la contracción sistólica es impedida por las fuerzas opuestas de la presión intratorácica: la caída de la presión intratorácica durante la inspiración espontánea AUMENTA la postcarga ventricular izquierda.\n\nNormalmente ese pequeño incremento no interfiere. Pero con presión intratorácica extremadamente baja, como en obstrucción de la vía aérea, el aumento de precarga y postcarga puede precipitar un EDEMA PULMONAR. Esto puede verse en el proceso de retiro de la ventilación mecánica y puede ser la causa del fracaso de dicho proceso.\n\nSe suma el costo metabólico: el trabajo respiratorio pasa del 5 % a más del 50 % del consumo de oxígeno en el enfermo pulmonar.\n\nRecuerda también que la caída de la presión intratorácica durante la respiración espontánea es mayor si la resistencia de la vía aérea es alta (asma, EPOC), si la distensibilidad está reducida (edema pulmonar, fibrosis), o si los esfuerzos inspiratorios son exagerados.",
+  f:"corpulm", sec:"Efectos de la PIT en la función ventricular izquierda" },
+
+{ id:"chp-q05", tema:"chp", nivel:3, tipo:"libre",
+  p:"¿Qué pasa con la frecuencia cardíaca al aumentar el volumen pulmonar? Incluye la arritmia sinusal respiratoria y la hiperinflación.",
+  r:"Al aumentar el volumen pulmonar, la respiración espontánea aumenta la frecuencia cardíaca por supresión del tono parasimpático. El aumento de frecuencia en inspiración y su reducción en espiración produce la ARRITMIA SINUSAL RESPIRATORIA.\n\nLa reducción o pérdida de esta arritmia implica disautonomía; su reaparición precede al retorno del control autonómico periférico, como ocurre en la neuropatía diabética.\n\nCon inflación pulmonar o hiperinflación (volumen corriente > 15 mL/kg) la frecuencia cardíaca SE REDUCE.\n\nTambién puede ocurrir vasodilatación arterial refleja por hiperinflación, mediada por fibras vagales aferentes, importante en hiperinflación o ventilación de alta frecuencia, causando hipotensión en niños ventilados.",
+  f:"corpulm", sec:"Tono autonómico" },
+
+/* ---------- CORAZÓN-PULMÓN · NIVEL 4 ---------- */
+{ id:"chp-c01", tema:"chp", nivel:4, tipo:"libre",
+  p:"CAE LA PRESIÓN AL CONECTAR AL VENTILADOR. Da la cadena completa: por qué ocurre, en quién es peor, qué compruebas y cómo lo corriges.",
+  r:"POR QUÉ: el efecto fisiológico cardiovascular más importante de la ventilación mecánica es la caída del gasto cardíaco, primariamente por la disminución del retorno venoso que produce la ventilación con presión positiva.\n\nEN QUIÉN ES PEOR: en pacientes HIPOVOLÉMICOS, en los de distensibilidad pulmonar NORMAL, y con el uso de PEEP. El detalle de la distensibilidad es contraintuitivo pero clave: un pulmón poco distensible, como en SDRA, transmite menos las variaciones de presión a las estructuras cardiovasculares, así que tolera mejor la presión positiva. En cambio, si la presión de vía aérea subió por causa abdominal y no por enfermedad pulmonar, la distensibilidad pulmonar real está conservada, aumentar la presión positiva no mejora la ventilación y las consecuencias hemodinámicas son mucho mayores.\n\nQUÉ COMPRUEBAS: estado de volemia; si el aumento de presión de vía aérea es por causa pulmonar o abdominal; presencia de hiperinflación o auto-PEEP, que puede dar fisiología de taponamiento.\n\nCÓMO SE CORRIGE: esta respuesta puede revertirse en la mayoría de los pacientes, al menos parcialmente, con apoyo de volumen (retos de fluidos) o drogas inotrópicas. Del lado del ventilador: ajustes que reduzcan las presiones de vía aérea y prevengan la sobredistensión pulmonar.\n\nY LA EXCEPCIÓN: en el paciente con falla cardíaca y presiones de llenado altas, la presión positiva puede MEJORAR el gasto al reducir la postcarga izquierda. No todo descenso de presión se maneja quitando PEEP.",
+  f:"corp_fund", sec:"Interacción corazón-pulmón, efectos de la PIT + Fundamentos, efectos fisiológicos cardiovasculares" }
+);
+
+/* ---------- CASOS NUEVOS ---------- */
+CASOS.push(
+{
+  id:"sim-programar",
+  titulo:"Programar el ventilador desde cero",
+  tema:"vmp",
+  escena:"Hombre de 175 cm, con criterios de ventilación mecánica por insuficiencia respiratoria. Vas a programar el ventilador desde el inicio.",
+  pasos:[
+    { t:"num", q:"Calcula el peso corporal ideal en kg. Fórmula del hombre: 50 + 0,91 × [altura (cm) − 152,4].",
+      ok:70.6, tol:1.5, un:"kg",
+      exp:"50 + 0,91 × (175 − 152,4) = 50 + 0,91 × 22,6 = 50 + 20,6 = 70,6 kg. Se usa el peso ideal porque los extremos de peso no cambian el volumen pulmonar.",
+      f:"fundvm" },
+    { t:"num", q:"Volumen corriente en mL, usando el límite inferior del rango recomendado (6 mL/kg).",
+      ok:424, tol:15, un:"mL",
+      exp:"6 mL/kg × 70,6 kg ≈ 424 mL. El rango recomendado es 6 a 8 mL/kg de peso ideal, es decir unos 424 a 565 mL en este paciente.",
+      f:"calc" },
+    { t:"mc", q:"¿Con qué FiO₂ inicias y cuál es la meta?",
+      ops:["40 %, subir si satura mal","100 %, bajar guiado por pulsioximetría hasta menos de 50 %","60 % fijo durante 24 horas","La mínima que mantenga SatO₂ de 88 %"],
+      ok:1,
+      exp:"Se inicia en FiO₂ 100 % para optimizar a la brevedad cualquier hipoxemia, y se regula monitorizando con pulsioximetría en intervalos de 10 a 20 minutos. Meta: saturación mínima de 92 % y FiO₂ por debajo de 50 % en el menor tiempo posible, para evitar la lesión de neumocitos tipo II y los radicales libres.",
+      f:"fundvm" },
+    { t:"num", q:"Programas FR de 14. La PIP resulta de 42 cmH₂O. ¿Cuál es el límite de PIP que no deberías sobrepasar?",
+      ok:35, tol:1, un:"cmH₂O",
+      exp:"35 cmH₂O es el nivel de seguridad para evitar barotrauma o volutrauma.",
+      f:"fundvm" },
+    { t:"mc", q:"¿Cuál es el primer ajuste ante esa PIP de 42?",
+      ops:["Subir la FiO₂","Bajar el volumen corriente, hasta 4 mL/kg de peso ideal si hace falta","Subir la frecuencia","Añadir PEEP de 15"],
+      ok:1,
+      exp:"Se disminuye el volumen corriente programado hasta niveles tan bajos como 4 mL/kg de peso ideal. Si eso aleja la PaCO₂ y el pH de niveles aceptables, se regula sedación, analgesia e incluso relajación, y se puede pasar a controlada por presión partiendo del último nivel de PIP.",
+      f:"fundvm" },
+    { t:"num", q:"EVENTO: gases con pH 7,1, PCO₂ 60 y HCO₃ 18. Calcula el PCO₂ deseado con la fórmula (HCO₃ × 1,5) + 8.",
+      ok:35, tol:1, un:"mmHg",
+      exp:"(18 × 1,5) + 8 = 27 + 8 = 35 mmHg.",
+      f:"fundvm" },
+    { t:"num", q:"Con VT de 500 mL y FR de 14, ¿qué frecuencia necesitas para llevar el PCO₂ de 60 a 35?",
+      ok:24, tol:1, un:"rpm",
+      exp:"Volumen minuto actual = 14 × 500 = 7.000. Regla de tres: (60 × 7.000) / 35 = 12.000. Como el VT es adecuado para el peso ideal y la PIP, se mantiene: 12.000 / 500 = 24 por minuto.",
+      f:"fundvm" }
+  ]
+},
+{
+  id:"sim-autopeep",
+  titulo:"El flujo espiratorio no vuelve a cero",
+  tema:"vmc",
+  escena:"Paciente obstructivo en volumen controlado. En la curva de flujo-tiempo, el flujo espiratorio no alcanza el cero antes de que empiece la siguiente inspiración. La presión en el pulmón va subiendo.",
+  pasos:[
+    { t:"mc", q:"¿Qué indica ese hallazgo?",
+      ops:["Tiempo inspiratorio insuficiente","PEEP intrínseca por tiempo espiratorio insuficiente","Fuga en el circuito","Sobredistensión alveolar"],
+      ok:1,
+      exp:"Si el flujo no disminuye a cero durante la espiración, el tiempo espiratorio no es suficiente para una espiración completa: indica PEEP intrínseca. En ventilación controlada por volumen esto produce aumento de la presión en el pulmón.",
+      f:"drager" },
+    { t:"mc", q:"Y si fuera el flujo INSPIRATORIO el que no cae a cero, ¿qué significaría?",
+      ops:["Tiempo inspiratorio insuficiente para administrar el volumen que debería alcanzarse para la presión establecida",
+           "PEEP intrínseca","Aumento de resistencia espiratoria","Compliance elevada"],
+      ok:0,
+      exp:"Si el flujo no cae a cero durante la inspiración, el tiempo inspiratorio es insuficiente para administrar el volumen que debería alcanzarse para la presión establecida.",
+      f:"drager" },
+    { t:"mc", q:"De los parámetros programados, ¿cuál favorece el auto-PEEP si lo pones bajo?",
+      ops:["La FiO₂","El flujo inspiratorio","La sensibilidad por flujo","La alarma de presión"],
+      ok:1,
+      exp:"Un flujo inspiratorio bajo prolonga el tiempo inspiratorio, lo que acorta el espiratorio y puede generar auto-PEEP al no poder completar la salida del gas suministrado en la inspiración.",
+      f:"fundvm" },
+    { t:"mc", q:"El paciente se hipotensa. ¿Cuál es el mecanismo que conecta la hiperinflación con la caída de presión?",
+      ops:["Vasodilatación por hipercapnia únicamente",
+           "Efecto similar a taponamiento: sube la presión pericárdica y yuxtacardíaca, cae la precarga biventricular",
+           "Depresión miocárdica directa por el PEEP",
+           "Bradicardia por estímulo simpático"],
+      ok:1,
+      exp:"Con grandes volúmenes o hiperinflación puede producirse un efecto similar a un taponamiento cardíaco: aumentan las presiones pericárdicas y yuxtacardíacas, se reduce la precarga ventricular derecha e izquierda, sube la presión auricular derecha y cae el retorno venoso. Si persiste, los vasos coronarios pueden comprimirse y llevar a isquemia.",
+      f:"corpulm" },
+    { t:"mc", q:"En este obstructivo decides subir la PEEP externa. ¿Qué dice el material sobre el bucle flujo-volumen?",
+      ops:["La rama espiratoria cambiará siempre que subas la PEEP",
+           "Las ramas espiratorias solo cambian de forma cuando la PEEP seleccionada es mayor que la PEEP intrínseca",
+           "El bucle no sirve en obstructivos",
+           "Cambiará solo si bajas el volumen corriente"],
+      ok:1,
+      exp:"En pacientes con enfermedad obstructiva, las ramas espiratorias del bucle solo cambian de forma cuando la PEEP seleccionada es mayor que la PEEP intrínseca. Y que la forma no cambie no tiene nada que ver con la limitación del flujo.",
+      f:"drager" }
+  ]
+},
+{
+  id:"sim-destete",
+  titulo:"¿Está listo para el destete?",
+  tema:"vmp",
+  escena:"Paciente de 60 kg de peso ideal, cuarto día de ventilación, resuelta la causa que motivó el soporte. Te preguntan si inicias el destete.",
+  pasos:[
+    { t:"num", q:"Volumen corriente espontáneo mínimo exigido para destete, en mL/kg.",
+      ok:4, tol:0.2, un:"mL/kg",
+      exp:"4 mL/kg o mayor.", f:"fundvm" },
+    { t:"num", q:"El paciente respira a 32 por minuto con un VT de 300 mL. Calcula el cociente FR/VT en resp/min/litro.",
+      ok:106.7, tol:4, un:"resp/min/L",
+      exp:"300 mL = 0,3 L. 32 / 0,3 = 106,7 resp/min/L. El criterio exige menor de 100, así que este paciente NO lo cumple.",
+      f:"calc" },
+    { t:"num", q:"¿Cuál es la presión negativa inspiratoria mínima exigida, en cmH₂O?",
+      ok:-20, tol:1, un:"cmH₂O",
+      exp:"Mínimo −20 cmH₂O. Ojo: no confundir con el criterio de INDICACIÓN de ventilación mecánica, que es fuerza inspiratoria negativa menor de −25 cmH₂O.",
+      f:"fundvm" },
+    { t:"mc", q:"Además de los parámetros respiratorios, ¿qué se requiere para iniciar el destete?",
+      ops:["FiO₂ menor a 0,5 y PEEP menor a 5 cmH₂O, con estabilidad hemodinámica y regresión del cuadro",
+           "FiO₂ menor a 0,8 y PEEP menor a 10","Solo que el paciente esté despierto","Tres días sin sedación"],
+      ok:0,
+      exp:"Se requiere regresión parcial o total del cuadro que llevó a instaurar la ventilación, estabilidad hemodinámica, y FiO₂ menor a 0,5 con PEEP menor a 5 cmH₂O.",
+      f:"fundvm" },
+    { t:"mc", q:"El intento falla con edema pulmonar. ¿Cuál es el mecanismo cardiovascular?",
+      ops:["Sobrecarga de volumen por los fluidos del día",
+           "Al volver la presión intratorácica negativa aumentan precarga y postcarga izquierda, y con presión intratorácica muy baja puede precipitarse edema pulmonar",
+           "Reacción al tubo en T",
+           "Hipoxemia aislada"],
+      ok:1,
+      exp:"La caída de la presión intratorácica durante la inspiración espontánea aumenta la postcarga ventricular izquierda. Con presión intratorácica extremadamente baja, como en obstrucción de la vía aérea, el aumento de precarga y postcarga puede precipitar edema pulmonar, y esto puede verse en el retiro de la ventilación y ser la causa del fracaso.",
+      f:"corpulm" },
+    { t:"mc", q:"Tras tres intentos fallidos y nueve días, ¿cómo se clasifica este destete?",
+      ops:["Simple","Difícil","Prolongado","Fallido definitivo"],
+      ok:2,
+      exp:"Destete prolongado: al menos tres intentos de destete, o requiere más de 7 días para el proceso. El difícil es falla en el primer intento con hasta 3 intentos separados o 7 días.",
+      f:"fundvm" }
+  ]
+});
+
+/* ---------- VACÍOS: actualización ---------- */
+(function(){
+  // El documento propio de VM ya no es el único: los PDF nuevos cubren modos y curvas.
+  for(let i=VACIOS.length-1;i>=0;i--){
+    if(VACIOS[i].txt.indexOf("Modos ventilatorios completos") === 0) VACIOS.splice(i,1);
+    if(VACIOS[i].txt.indexOf("Diagnóstico diferencial por causa concreta") === 0) VACIOS.splice(i,1);
+  }
+  VACIOS.push(
+    { tema:"Ventilación mecánica", txt:"Pendientes de incorporar de la carpeta nueva: ENTENDIENDO LA VM 2010, Fundamentos-ventilacion-mecanica (el libro de 16 MB), la taxonomía de Chatburn para interpretar curvas, los dos artículos de modos poco usuales (BIPAP y Automode; ventilación minuto mandatoria y adaptativa) y Pasado, presente y futuro." },
+    { tema:"Ventilación mecánica", txt:"Medición directa de auto-PEEP y volumen atrapado: el material la menciona como función del ventilador, pero no desarrolla la maniobra ni los valores de corte." },
+    { tema:"Ventilación mecánica", txt:"Driving pressure como parámetro de protección pulmonar: no aparece en los documentos del Drive." }
+  );
+})();
+
+</script>
+<script>
+/* ============================================================
+   Motor de repetición espaciada (FSRS) + interfaz
+   ============================================================ */
+const KEY = "anest_srs_v1";
+const DAY = 86400000;
+const RET = 0.9;                 // retención deseada
+const DECAY = -0.5, FACTOR = 19 / 81;
+const W = [0.4072,1.1829,3.1262,15.4722,7.2102,0.5316,1.0651,0.0234,1.616,
+           0.1544,1.0824,1.9813,0.0953,0.2975,2.2042,0.2407,2.9466,0.5034,0.6567];
+
+const clamp = (x,a,b) => Math.min(b, Math.max(a, x));
+const todayKey = () => new Date().toISOString().slice(0,10);
+
+function s0(g){ return Math.max(0.1, W[g-1]); }
+function d0(g){ return clamp(W[4] - (g-3)*W[5], 1, 10); }
+function retr(days, S){ return Math.pow(1 + FACTOR*days/S, DECAY); }
+function interval(S){
+  const d = S/FACTOR * (Math.pow(RET, 1/DECAY) - 1);
+  return clamp(Math.round(d), 1, 1825);
+}
+function nextD(D, g){
+  const dd = D + W[6]*(3-g);
+  const mr = W[7]*d0(4) + (1-W[7])*dd;       // reversión a la media
+  return clamp(mr, 1, 10);
+}
+function sRecall(D,S,R,g){
+  const hard = g===2 ? W[15] : 1, easy = g===4 ? W[16] : 1;
+  return S * (1 + Math.exp(W[8]) * (11-D) * Math.pow(S,-W[9]) *
+         (Math.exp(W[10]*(1-R))-1) * hard * easy);
+}
+function sForget(D,S,R){
+  return Math.min(S, W[11]*Math.pow(D,-W[12]) *
+         (Math.pow(S+1,W[13])-1) * Math.exp(W[14]*(1-R)));
+}
+
+/* ---------- estado ---------- */
+let ST = { cards:{}, sim:{}, days:{}, streak:0, last:null, v:1 };
+function load(){
+  try{ const r = localStorage.getItem(KEY); if(r) ST = Object.assign(ST, JSON.parse(r)); }
+  catch(e){ /* sin almacenamiento: la sesión funciona en memoria */ }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){}
+}
+function cs(id){
+  if(!ST.cards[id]) ST.cards[id] = { due:0, S:0, D:0, reps:0, lapses:0, hist:[], flag:false, seen:0 };
+  return ST.cards[id];
+}
+function markDay(){
+  const t = todayKey();
+  ST.days[t] = (ST.days[t]||0)+1;
+  if(ST.last !== t){
+    const y = new Date(Date.now()-DAY).toISOString().slice(0,10);
+    ST.streak = (ST.last === y) ? (ST.streak||0)+1 : 1;
+    ST.last = t;
+  }
+}
+
+/* ---------- programación ---------- */
+function rate(card, g){
+  const c = cs(card.id), now = Date.now();
+  c.seen++;
+  if(c.reps === 0){
+    c.S = s0(g); c.D = d0(g);
+  } else {
+    const days = Math.max(0, (now - (c.lastAt||now))/DAY);
+    const R = retr(days, Math.max(0.1, c.S));
+    if(g === 1){ c.lapses++; c.S = sForget(c.D, c.S, R); }
+    else { c.S = sRecall(c.D, c.S, R, g); }
+    c.D = nextD(c.D, g);
+  }
+  c.reps++; c.lastAt = now; c.lastG = g;
+  c.hist.push({ t:now, g:g });
+  if(c.hist.length > 40) c.hist = c.hist.slice(-40);
+
+  if(g === 1)                 c.due = now + 60000;        // 1 min, vuelve en la sesión
+  else if(c.reps === 1 && g===2) c.due = now + 6*60000;   // 6 min
+  else                        c.due = now + interval(c.S)*DAY;
+
+  markDay(); save();
+  return c;
+}
+function dueDays(c){
+  if(!c.due) return 0;
+  const d = (c.due - Date.now())/DAY;
+  return d < 1 ? 0 : Math.round(d);
+}
+function dueLabel(c, g){
+  const prev = { S:c.S, D:c.D, reps:c.reps, lastAt:c.lastAt };
+  let S, lbl;
+  if(prev.reps === 0) S = s0(g);
+  else {
+    const days = Math.max(0,(Date.now()-(prev.lastAt||Date.now()))/DAY);
+    const R = retr(days, Math.max(0.1, prev.S));
+    S = g===1 ? sForget(prev.D, prev.S, R) : sRecall(prev.D, prev.S, R, g);
+  }
+  if(g===1) return "1 min";
+  if(prev.reps===0 && g===2) return "6 min";
+  const d = interval(S);
+  if(d < 30) lbl = d + " d";
+  else if(d < 365) lbl = Math.round(d/30) + " mes";
+  else lbl = (d/365).toFixed(1) + " a";
+  return lbl;
+}
+
+/* ---------- selección de tarjetas ---------- */
+let filtTema = "todos", filtNivel = 0, queue = [], current = null, shown = false, draft = "";
+
+function pool(){
+  return TARJETAS.filter(c =>
+    (filtTema === "todos" || c.tema === filtTema) &&
+    (filtNivel === 0 || c.nivel === filtNivel));
+}
+function buildQueue(){
+  const now = Date.now(), p = pool();
+  const due = p.filter(c => { const s = cs(c.id); return s.reps > 0 && s.due <= now; });
+  const nuevas = p.filter(c => cs(c.id).reps === 0);
+  due.sort((a,b)=> cs(a.id).due - cs(b.id).due);
+  nuevas.sort((a,b)=> a.nivel - b.nivel);
+  queue = due.concat(nuevas.slice(0, 20));
+}
+function counts(){
+  const now = Date.now(), p = pool();
+  let d=0, n=0;
+  p.forEach(c => { const s = cs(c.id); if(s.reps===0) n++; else if(s.due<=now) d++; });
+  return { due:d, nuevas:n, total:p.length };
+}
+
+/* ---------- utilidades de interfaz ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const lvlTag = n => `<span class="tag lvl" style="color:var(--accent)">N${n} · ${NIVELES[n].nombre}</span>`;
+const temaNom = id => (TEMAS.find(t=>t.id===id)||{}).nombre || id;
+function fuenteTxt(c){
+  const f = FUENTES[c.f] || (c.f === "calc" ? "Cálculo derivado de los datos del enunciado" : c.f);
+  return c.sec ? f + " · " + c.sec : f;
+}
+
+/* ============================================================
+   VISTA: ESTUDIAR
+   ============================================================ */
+function renderEstudiar(){
+  const c = counts();
+  $("#hdrDue").textContent = c.due + c.nuevas > 0 ? (c.due + c.nuevas) + " pendientes" : "al día";
+
+  let h = `<div class="chips">
+    <button class="chip ${filtTema==='todos'?'on':''}" data-tema="todos">Todos los temas</button>`;
+  TEMAS.forEach(t=>{
+    const n = TARJETAS.filter(x=>x.tema===t.id).length;
+    h += `<button class="chip ${filtTema===t.id?'on':''}" data-tema="${t.id}">${esc(t.nombre)}<span class="n">${n}</span></button>`;
+  });
+  h += `</div><div class="chips">
+    <button class="chip ${filtNivel===0?'on':''}" data-nivel="0">Todos los niveles</button>`;
+  [1,2,3,4].forEach(n=>{
+    h += `<button class="chip ${filtNivel===n?'on':''}" data-nivel="${n}">N${n} · ${NIVELES[n].nombre}</button>`;
+  });
+  h += `</div>`;
+
+  if(!current){
+    buildQueue();
+    if(queue.length){ current = queue.shift(); shown = false; }
+  }
+  if(!current){
+    h += `<div class="empty"><div class="big">✓</div>
+      <b>Nada pendiente aquí</b><div class="tiny" style="margin-top:6px">
+      ${c.total} tarjetas en este filtro, todas programadas para más adelante.<br>
+      Cambia de tema o nivel, o pasa a Simulación.</div></div>`;
+    $("#v-estudiar").innerHTML = h;
+    bindChips();
+    return;
+  }
+
+  const card = current, s = cs(card.id);
+  h += `<div class="card">
+    <div class="meta">
+      ${lvlTag(card.nivel)}
+      <span class="tag">${esc(temaNom(card.tema))}</span>
+      ${s.reps ? `<span class="tag">repaso ${s.reps}</span>` : `<span class="tag" style="color:var(--easy)">nueva</span>`}
+      ${s.lapses>2 ? `<span class="tag" style="color:var(--again)">falla seguido</span>`:``}
+    </div>
+    <div class="q">${esc(card.p)}</div>`;
+
+  if(card.tipo === "mc" && !shown){
+    h += `<div class="ops" id="ops">`;
+    card.ops.forEach((o,i)=> h += `<button class="op" data-i="${i}">${esc(o)}</button>`);
+    h += `</div>`;
+  } else if(!shown){
+    h += `<textarea id="free" placeholder="${card.tipo==='cloze'?'Completa los espacios…':'Escribe tu respuesta antes de ver la solución…'}">${esc(draft)}</textarea>
+          <button class="btn" id="reveal">Mostrar respuesta</button>`;
+  }
+
+  if(shown){
+    if(card.tipo !== "mc" && draft.trim()){
+      h += `<div class="src" style="border-left-color:var(--easy);white-space:pre-wrap;margin-top:10px">` +
+           `Tu respuesta: ` + esc(draft.trim()) + `</div>`;
+    }
+    if(card.tipo === "mc"){
+      h += `<div class="ops">`;
+      card.ops.forEach((o,i)=>{
+        const cls = i===card.ok ? "ok" : (i===shown.pick ? "bad" : "");
+        h += `<button class="op ${cls}" disabled>${esc(o)}</button>`;
+      });
+      h += `</div>`;
+    }
+    h += `<div class="a">${esc(card.r)}</div>
+          <div class="src">Fuente: ${esc(fuenteTxt(card))}</div>
+          <div class="grades">`;
+    [[1,"Otra vez"],[2,"Difícil"],[3,"Bien"],[4,"Fácil"]].forEach(([g,lab])=>{
+      h += `<button class="g${g}" data-g="${g}">${lab}<span>${dueLabel(s,g)}</span></button>`;
+    });
+    h += `</div>
+      <button class="flag ${s.flag?'on':''}" id="flag">${s.flag?'◆ marcada como dudosa':'◇ marcar como dudosa'}</button>`;
+  }
+  h += `</div>
+    <div class="tiny muted" style="margin-top:10px;text-align:center">
+      ${c.due} de repaso · ${c.nuevas} nuevas en este filtro</div>`;
+
+  $("#v-estudiar").innerHTML = h;
+  bindChips();
+
+  const ops = $("#ops");
+  if(ops) ops.onclick = e => {
+    const b = e.target.closest(".op"); if(!b) return;
+    shown = { pick:+b.dataset.i };
+    renderEstudiar();
+  };
+  const rv = $("#reveal");
+  if(rv) rv.onclick = () => { const fa=$("#free"); draft = fa ? fa.value : ""; shown = { pick:null }; renderEstudiar(); };
+
+  const gr = document.querySelector(".grades");
+  if(gr) gr.onclick = e => {
+    const b = e.target.closest("button"); if(!b) return;
+    let g = +b.dataset.g;
+    rate(current, g);
+    if(g === 1) queue.push(current);
+    current = null; shown = false; draft = "";
+    renderEstudiar();
+  };
+  const fl = $("#flag");
+  if(fl) fl.onclick = () => { const s2 = cs(current.id); s2.flag = !s2.flag; save(); renderEstudiar(); };
+}
+function bindChips(){
+  document.querySelectorAll("#v-estudiar .chip").forEach(ch => ch.onclick = () => {
+    if(ch.dataset.tema !== undefined) filtTema = ch.dataset.tema;
+    if(ch.dataset.nivel !== undefined) filtNivel = +ch.dataset.nivel;
+    current = null; shown = false; draft = "";
+    renderEstudiar();
+  });
+}
+
+/* ============================================================
+   VISTA: SIMULACIÓN
+   ============================================================ */
+let simCase = null, simStep = 0, simAns = null, simScore = 0;
+
+function renderSim(){
+  const el = $("#v-simulacion");
+  if(!simCase){
+    let h = `<div class="card tiny muted" style="margin-bottom:14px">
+      Casos por procedimiento. Te pregunto dosis, cálculo del volumen a cargar, lectura del TOF
+      y conducta ante eventos intraoperatorios. Lo que falles alimenta el repaso espaciado.
+    </div>`;
+    CASOS.forEach(c=>{
+      const r = ST.sim[c.id];
+      h += `<button class="caseitem" data-id="${c.id}"><b>${esc(c.titulo)}</b>
+        <span>${esc(temaNom(c.tema))} · ${c.pasos.length} pasos${
+          r ? ` · último resultado ${r.score}/${r.total}` : ``}</span></button>`;
+    });
+    el.innerHTML = h;
+    el.querySelectorAll(".caseitem").forEach(b => b.onclick = () => {
+      simCase = CASOS.find(c=>c.id===b.dataset.id);
+      simStep = 0; simAns = null; simScore = 0;
+      renderSim();
+    });
+    return;
+  }
+
+  const paso = simCase.pasos[simStep];
+  let h = `<button class="flag" id="salir">← salir del caso</button>
+    <div class="prog">`;
+  simCase.pasos.forEach((_,i)=> h += `<i class="${i<simStep?'done':''}"></i>`);
+  h += `</div><div class="card">
+    <div class="meta"><span class="tag lvl" style="color:var(--accent)">${esc(simCase.titulo)}</span>
+    <span class="tag">paso ${simStep+1} de ${simCase.pasos.length}</span></div>
+    <div class="scene">${esc(simCase.escena)}</div>`;
+
+  if(!paso){
+    const pct = Math.round(simScore/simCase.pasos.length*100);
+    h = `<div class="card"><h2>Caso terminado</h2>
+      <div class="stat" style="margin:10px 0"><div class="v">${simScore}/${simCase.pasos.length}</div>
+      <div class="k">respuestas correctas · ${pct}%</div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>
+      <div class="tiny muted">Lo que falló quedó marcado para repaso en el tema
+      ${esc(temaNom(simCase.tema))}.</div>
+      <button class="btn" id="otra">Volver a los casos</button>
+      <button class="btn sec" id="repetir">Repetir este caso</button></div>`;
+    ST.sim[simCase.id] = { score:simScore, total:simCase.pasos.length, t:Date.now() };
+    markDay(); save();
+    el.innerHTML = h;
+    $("#otra").onclick = () => { simCase = null; renderSim(); };
+    $("#repetir").onclick = () => { simStep = 0; simAns = null; simScore = 0; renderSim(); };
+    return;
+  }
+
+  h += `<div class="q">${esc(paso.q)}</div>`;
+
+  if(paso.t === "mc"){
+    h += `<div class="ops" id="sops">`;
+    paso.ops.forEach((o,i)=>{
+      let cls = "";
+      if(simAns !== null) cls = i===paso.ok ? "ok" : (i===simAns ? "bad" : "");
+      h += `<button class="op ${cls}" data-i="${i}" ${simAns!==null?'disabled':''}>${esc(o)}</button>`;
+    });
+    h += `</div>`;
+  } else {
+    h += `<div class="row"><input type="number" step="any" id="snum"
+      ${simAns!==null?'disabled':''} value="${simAns!==null?simAns:''}" placeholder="0">
+      <span class="unit">${esc(paso.un||'')}</span></div>`;
+    if(simAns === null) h += `<button class="btn" id="scheck">Comprobar</button>`;
+  }
+
+  if(simAns !== null){
+    const bien = paso.t==="mc" ? simAns===paso.ok : Math.abs(simAns-paso.ok) <= paso.tol;
+    h += `<div class="verdict ${bien?'ok':'bad'}">` +
+      `<b>${bien ? 'Correcto' : 'Incorrecto · lo esperado era ' + paso.ok + ' ' + (paso.un||'')}</b>` +
+      esc(paso.exp) + `</div>` +
+      `<div class="src">Fuente: ${esc(FUENTES[paso.f] || (paso.f==='calc' ? 'Cálculo con los datos del enunciado' : paso.f))}</div>` +
+      `<button class="btn" id="snext">${simStep+1 < simCase.pasos.length ? 'Siguiente paso' : 'Ver resultado'}</button>`;
+  }
+  h += `</div>`;
+  el.innerHTML = h;
+
+  const sal = $("#salir"); if(sal) sal.onclick = () => { simCase = null; renderSim(); };
+  const so = $("#sops");
+  if(so) so.onclick = e => {
+    const b = e.target.closest(".op"); if(!b || simAns!==null) return;
+    simAns = +b.dataset.i;
+    if(simAns === paso.ok) simScore++; else penaliza();
+    renderSim();
+  };
+  const sc = $("#scheck");
+  if(sc) sc.onclick = () => {
+    const v = parseFloat($("#snum").value);
+    if(isNaN(v)) return;
+    simAns = v;
+    if(Math.abs(v-paso.ok) <= paso.tol) simScore++; else penaliza();
+    renderSim();
+  };
+  const sn = $("#snext");
+  if(sn) sn.onclick = () => { simStep++; simAns = null; renderSim(); };
+}
+/* Un fallo en simulación adelanta el repaso de las tarjetas del tema */
+function penaliza(){
+  const cand = TARJETAS.filter(c => c.tema === simCase.tema && c.nivel >= 3);
+  cand.slice(0,3).forEach(c => { const s = cs(c.id); s.due = Math.min(s.due||0, Date.now()); });
+  save();
+}
+
+/* ============================================================
+   VISTA: PROGRESO
+   ============================================================ */
+function renderProgreso(){
+  const now = Date.now();
+  let vistas=0, maduras=0, aciertos=0, intentos=0;
+  TARJETAS.forEach(c=>{
+    const s = cs(c.id);
+    if(s.reps){ vistas++; if(s.S >= 21) maduras++; }
+    s.hist.forEach(h=>{ intentos++; if(h.g>=3) aciertos++; });
+  });
+  const c = counts();
+  const prec = intentos ? Math.round(aciertos/intentos*100) : 0;
+
+  let h = `<div class="stats">
+    <div class="stat"><div class="v">${c.due}</div><div class="k">para repasar hoy</div></div>
+    <div class="stat"><div class="v">${vistas}/${TARJETAS.length}</div><div class="k">tarjetas vistas</div></div>
+    <div class="stat"><div class="v">${prec}%</div><div class="k">recuerdo acertado</div></div>
+    <div class="stat"><div class="v">${ST.streak||0}</div><div class="k">días de racha</div></div>
+  </div>`;
+
+  h += `<h3>Por tema</h3><div class="card"><ul class="list">`;
+  TEMAS.forEach(t=>{
+    const cards = TARJETAS.filter(x=>x.tema===t.id);
+    let ok=0, tot=0, v=0;
+    cards.forEach(x=>{ const s=cs(x.id); if(s.reps) v++; s.hist.forEach(hh=>{tot++; if(hh.g>=3) ok++;}); });
+    const p = tot ? Math.round(ok/tot*100) : 0;
+    h += `<li><b>${esc(t.nombre)}</b><span class="right">${v}/${cards.length} vistas</span>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      <span class="tiny muted">${tot ? p+'% de acierto en '+tot+' intentos' : 'sin intentos aún'}</span></li>`;
+  });
+  h += `</ul></div>`;
+
+  h += `<h3>Por nivel de razonamiento</h3><div class="card"><ul class="list">`;
+  [1,2,3,4].forEach(n=>{
+    const cards = TARJETAS.filter(x=>x.nivel===n);
+    let ok=0, tot=0;
+    cards.forEach(x=> cs(x.id).hist.forEach(hh=>{tot++; if(hh.g>=3) ok++;}));
+    const p = tot ? Math.round(ok/tot*100) : 0;
+    h += `<li><b>N${n} · ${NIVELES[n].nombre}</b><span class="right">${cards.length} tarjetas</span>
+      <div class="bar"><i style="width:${p}%"></i></div>
+      <span class="tiny muted">${NIVELES[n].desc}${tot?' · '+p+'% de acierto':''}</span></li>`;
+  });
+  h += `</ul></div>`;
+
+  const falladas = TARJETAS.map(x=>({c:x,s:cs(x.id)}))
+    .filter(o=>o.s.lapses>0).sort((a,b)=>b.s.lapses-a.s.lapses).slice(0,8);
+  if(falladas.length){
+    h += `<h3>Las que más fallas</h3><div class="card"><ul class="list">`;
+    falladas.forEach(o=>{
+      h += `<li>${esc(o.c.p.slice(0,110))}${o.c.p.length>110?'…':''}
+        <span class="right">${o.s.lapses}×</span>
+        <div class="tiny muted">${esc(temaNom(o.c.tema))} · N${o.c.nivel}</div></li>`;
+    });
+    h += `</ul></div>`;
+  }
+
+  const dudosas = TARJETAS.filter(x=>cs(x.id).flag);
+  if(dudosas.length){
+    h += `<h3>Marcadas como dudosas</h3><div class="card"><ul class="list">`;
+    dudosas.forEach(x=> h += `<li>${esc(x.p.slice(0,120))}
+      <div class="tiny muted">${esc(fuenteTxt(x))}</div></li>`);
+    h += `</ul><div class="tiny muted" style="margin-top:10px">
+      Dime cuáles son y las corrijo en la siguiente actualización.</div></div>`;
+  }
+
+  h += `<h3>Previsión de repasos</h3><div class="card"><ul class="list">`;
+  const fc = [0,0,0,0,0,0,0];
+  TARJETAS.forEach(x=>{ const s=cs(x.id); if(!s.reps) return;
+    const d = Math.floor((s.due-now)/DAY); if(d>=0 && d<7) fc[d]++; else if(d<0) fc[0]++; });
+  ["Hoy","Mañana","En 2 días","En 3 días","En 4 días","En 5 días","En 6 días"].forEach((lab,i)=>{
+    h += `<li>${lab}<span class="right">${fc[i]}</span></li>`;
+  });
+  h += `</ul></div>`;
+
+  h += `<h3>Copia de seguridad</h3><div class="card">
+    <div class="tiny muted">El progreso se guarda en este navegador. Exporta para respaldarlo
+    o para pasarlo a otro dispositivo.</div>
+    <button class="btn sec" id="exp">Exportar progreso</button>
+    <button class="btn sec" id="imp">Importar progreso</button>
+    <input type="file" id="file" accept=".json" style="display:none">
+    <button class="btn sec" id="reset" style="color:var(--again)">Borrar todo el progreso</button>
+  </div>`;
+
+  $("#v-progreso").innerHTML = h;
+
+  $("#exp").onclick = async () => {
+    const txt = JSON.stringify(ST,null,1);
+    const name = "progreso-anestesia-" + todayKey() + ".json";
+    try{
+      const dl = window.claude && claude.use ? await claude.use("downloads") : null;
+      if(dl){ await dl.save({ filename:name, data:txt }); return; }
+    }catch(e){ /* el visor pudo rechazar la descarga */ }
+    try{
+      const blob = new Blob([txt], {type:"application/json"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name; a.click();
+      URL.revokeObjectURL(a.href);
+    }catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.style.cssText = "width:100%;min-height:160px;margin-top:10px";
+      $("#exp").after(ta); ta.select();
+      alert("No pude guardar el archivo aquí. Copia el texto que quedó abajo y pégalo en un archivo .json.");
+    }
+  };
+  $("#imp").onclick = () => $("#file").click();
+  $("#file").onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try{ ST = Object.assign(ST, JSON.parse(r.result)); save(); current=null; renderAll(); }
+      catch(err){ alert("No pude leer ese archivo."); }
+    };
+    r.readAsText(f);
+  };
+  $("#reset").onclick = () => {
+    if(confirm("¿Borrar todo el historial y las calificaciones?")){
+      ST = { cards:{}, sim:{}, days:{}, streak:0, last:null, v:1 };
+      save(); current=null; renderAll();
+    }
+  };
+}
+
+/* ============================================================
+   VISTA: TEMARIO
+   ============================================================ */
+function renderTemario(){
+  let h = `<div class="card tiny muted">
+    Todo el contenido sale de los archivos de tu Drive. Cada respuesta cita el archivo
+    y la sección. Donde el temario no alcanza, la tarjeta lo dice en lugar de rellenarlo.</div>`;
+
+  h += `<h3>Temas incluidos</h3><div class="card"><ul class="list">`;
+  TEMAS.forEach(t=>{
+    const cards = TARJETAS.filter(x=>x.tema===t.id);
+    const porN = [1,2,3,4].map(n=>cards.filter(x=>x.nivel===n).length);
+    h += `<li><b>${esc(t.nombre)}</b><span class="right">${cards.length}</span>
+      <div class="tiny muted">N1 ${porN[0]} · N2 ${porN[1]} · N3 ${porN[2]} · N4 ${porN[3]}</div></li>`;
+  });
+  h += `</ul></div>`;
+
+  h += `<h3>Fuentes usadas</h3><div class="card"><ul class="list">`;
+  Object.keys(FUENTES).forEach(k=>{
+    const n = TARJETAS.filter(x=>x.f===k).length +
+              CASOS.reduce((a,c)=>a+c.pasos.filter(p=>p.f===k).length,0);
+    if(n) h += `<li>${esc(FUENTES[k])}<span class="right">${n}</span></li>`;
+  });
+  h += `</ul></div>`;
+
+  h += `<h3>Vacíos del temario</h3>
+    <div class="warn">Lo siguiente no está en los archivos del Drive, así que no se pregunta.
+    Sirve también como lista de lo que falta estudiar o completar.</div>
+    <div class="card" style="margin-top:10px"><ul class="list">`;
+  VACIOS.forEach(v=> h += `<li><b>${esc(v.tema)}</b><div class="tiny muted">${esc(v.txt)}</div></li>`);
+  h += `</ul></div>`;
+
+  h += `<h3>Niveles de pregunta</h3><div class="card"><ul class="list">`;
+  [1,2,3,4].forEach(n=> h += `<li><b>N${n} · ${NIVELES[n].nombre}</b>
+    <div class="tiny muted">${NIVELES[n].desc}</div></li>`);
+  h += `</ul></div>`;
+
+  $("#v-temario").innerHTML = h;
+}
+
+/* ============================================================
+   ARRANQUE
+   ============================================================ */
+function renderAll(){
+  renderEstudiar(); renderSim(); renderProgreso(); renderTemario();
+}
+$("#nav").onclick = e => {
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on", x===b));
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  $("#v-" + b.dataset.v).classList.add("on");
+  if(b.dataset.v === "progreso") renderProgreso();
+  if(b.dataset.v === "estudiar") renderEstudiar();
+  window.scrollTo(0,0);
+};
+load();
+renderAll();
+
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+</body>
+</html>

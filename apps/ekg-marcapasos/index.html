@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EKG en marcapasos y DAI: con y sin imán</title>
+<style>
+:root{--bg:#faf9f5;--card:#fff;--tx:#1f1e1d;--tx2:#5f5e5a;--bd:rgba(31,30,29,.14);--acc:#534AB7;--accbg:#EEEDFE;--warn:#854F0B;--warnbg:#FAEEDA;--sp:#7F77DD;--sh:#D85A30;--grid:226,75,74;--trace:#1f1e1d}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1e1d;--card:#2a2928;--tx:#ece9e1;--tx2:#b4b2a9;--bd:rgba(236,233,225,.16);--acc:#AFA9EC;--accbg:#3C3489;--warn:#FAC775;--warnbg:#633806;--trace:#ece9e1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+h2{font-size:17px;font-weight:500;margin:0 0 10px}
+.sub{color:var(--tx2);font-size:14px;margin:0 0 18px}
+.card{background:var(--card);border:.5px solid var(--bd);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+button,select{font:inherit;font-size:15px;color:var(--tx);background:transparent;border:.5px solid var(--bd);border-radius:8px;padding:9px 0;cursor:pointer}
+select{padding:8px 10px;width:100%;background:var(--card)}
+button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc);font-weight:500}
+.ctr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+label{font-size:13px;color:var(--tx2);display:block;margin:0 0 4px}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.pill{font-size:12px;font-weight:500;padding:3px 10px;border-radius:8px}
+.p0{border:.5px solid var(--bd);color:var(--tx2)}
+.p1{background:var(--warnbg);color:var(--warn)}
+.code{display:flex;gap:4px}
+.code span{font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:2px 8px;border-radius:6px;border:.5px solid var(--bd)}
+.rate{margin-left:auto;font-size:13px;color:var(--tx2)}
+.rate b{color:var(--tx);font-weight:500}
+.strip{width:100%;overflow-x:auto}
+svg{display:block;width:100%;min-width:520px}
+.cap{font-size:14px;color:var(--tx2);margin:8px 0 0}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--tx2)}
+.lg i{display:inline-block;width:16px;height:0;vertical-align:middle;margin-right:6px}
+.nbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nbg div{border:.5px solid var(--bd);border-radius:8px;padding:8px;text-align:center}
+.nbg b{display:block;font-size:22px;font-weight:500;color:var(--acc)}
+.nbg span{font-size:12px;color:var(--tx2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:.5px solid var(--bd)}
+th{font-weight:500;color:var(--tx2);font-size:13px}
+ul{margin:0;padding-left:20px;font-size:14px}
+li{margin:0 0 6px}
+.note{font-size:12px;color:var(--tx2);margin:10px 0 0}
+@media (max-width:520px){.nbg b{font-size:18px}}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 16px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.score{margin-left:auto;font-size:14px;color:var(--tx2)}
+.score b{color:var(--tx);font-weight:500}
+.prompt{font-size:15px;margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts button{padding:10px 8px;font-size:14px;line-height:1.3}
+.opts button.ok{background:#EAF3DE;color:#27500A;border-color:#3B6D11}
+.opts button.bad{background:#FCEBEB;color:#791F1F;border-color:#A32D2D}
+@media (prefers-color-scheme:dark){.opts button.ok{background:#27500A;color:#C0DD97;border-color:#97C459}.opts button.bad{background:#791F1F;color:#F7C1C1;border-color:#F09595}}
+.fb{margin:12px 0 0;font-size:14px;display:none}
+.fb.show{display:block}
+.fb h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.cal{font-size:13px;color:var(--tx2);margin:8px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cal b{color:var(--tx);font-weight:500}
+.cal button{padding:4px 12px;font-size:13px}
+.primary{background:var(--accbg);color:var(--acc);border-color:var(--acc);padding:8px 16px;font-weight:500}
+#sx{cursor:crosshair}
+</style>
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Barra de Anestesia Kevs -->
+<style>
+#kevs-bar{display:flex;align-items:center;gap:10px;margin:0;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));
+ background:linear-gradient(180deg,#245782,#12304d);border-bottom:2px solid #c99a3c;box-sizing:border-box;width:100%}
+#kevs-bar a{width:auto!important;max-width:100%;display:inline-flex;align-items:center;gap:8px;color:#f3e7cc;text-decoration:none;font:600 13px/1.2 Cinzel,Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
+#kevs-bar a:hover,#kevs-bar a:focus-visible{color:#ffffff;text-decoration:underline;text-underline-offset:3px}
+#kevs-bar a:focus-visible{outline:2px solid #e3c98e;outline-offset:3px}
+#kevs-bar svg{width:14px!important;height:14px!important;min-width:0!important;max-width:14px!important;flex:none!important;margin:0!important;display:block!important}
+#kevs-bar,#kevs-bar *{box-sizing:border-box}
+</style>
+<nav id="kevs-bar" aria-label="Sitio"><a href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H4m0 0 4-4M4 8l4 4"/></svg>Anestesia Kevs</a></nav>
+
+<main>
+<h1>EKG en marcapasos y DAI: con y sin imán</h1>
+<p class="sub">Simulador didáctico de lectura y ejercicios de disfunción de dispositivos de estimulación cardiaca.</p>
+<nav class="tabs" id="tabs">
+  <button data-v="lectura" class="on">Lectura</button>
+  <button data-v="ejercicios">Ejercicios</button>
+</nav>
+
+<section id="v-lectura">
+<p class="sub">Elige el modo, el fabricante y el estado de la batería para ver cómo cambia el trazo al colocar el imán.</p>
+
+<div class="card">
+  <div class="seg" id="modes">
+    <button data-m="AAI">AAI</button><button data-m="VVI" class="on">VVI</button><button data-m="DDD">DDD</button><button data-m="DAI">DAI</button>
+  </div>
+  <div class="ctr">
+    <div><label for="mf">Fabricante</label>
+      <select id="mf">
+        <option value="mdt">Medtronic</option>
+        <option value="bsc">Boston Scientific</option>
+        <option value="abt">Abbott (St. Jude)</option>
+        <option value="bio">Biotronik</option>
+      </select></div>
+    <div><label for="bat">Batería</label>
+      <select id="bat">
+        <option value="bol">Inicio de vida (BOL)</option>
+        <option value="eri">Recambio electivo (ERI)</option>
+      </select></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="nbg" id="nbg"></div>
+  <p class="note" id="nbgnote"></p>
+</div>
+
+<div class="card">
+  <div class="lg">
+    <span><i style="border-top:2px solid var(--sp)"></i>Espiga con captura</span>
+    <span><i style="border-top:2px dashed var(--sp)"></i>Espiga sin captura (refractario)</span>
+    <span><i style="border-top:3px solid var(--sh)"></i>Choque</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="pill p0">Sin imán</span><div class="code" id="c1"></div><span class="rate" id="r1"></span></div>
+  <div class="strip"><svg id="s1" role="img" aria-label="Tira de EKG sin imán"></svg></div>
+  <p class="cap" id="t1"></p>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="pill p1">Con imán</span><div class="code" id="c2"></div><span class="rate" id="r2"></span></div>
+  <div class="strip"><svg id="s2" role="img" aria-label="Tira de EKG con imán"></svg></div>
+  <p class="cap" id="t2"></p>
+</div>
+
+<div class="card">
+  <h2>Cómo leerlo, paso a paso</h2>
+  <ul>
+    <li>Busca las espigas: ¿hay espiga antes de la P (auricular), antes del QRS (ventricular) o ambas?</li>
+    <li>Revisa la captura: a cada espiga fuera del periodo refractario debe seguirle una P o un QRS ancho.</li>
+    <li>Revisa el sensado (sin imán): una espiga que aparece pese a un latido propio cercano sugiere infrasensado; una pausa sin espiga más larga que el intervalo de escape sugiere sobresensado.</li>
+    <li>Con imán: mide la frecuencia de las espigas y compárala con la del fabricante. Si es menor, puede indicar batería en ERI.</li>
+    <li>Las espigas que caen dentro del periodo refractario y no capturan son esperables en modo asíncrono: no indican una falla de captura.</li>
+    <li>En un DAI, el imán no cambia la estimulación: solo suspende la detección y las terapias de taquiarritmia.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Frecuencia magnética por fabricante (aprox.)</h2>
+  <table>
+    <thead><tr><th>Fabricante</th><th>Inicio de vida</th><th>ERI</th></tr></thead>
+    <tbody>
+      <tr><td>Medtronic</td><td>85 lpm</td><td>65 lpm</td></tr>
+      <tr><td>Boston Scientific</td><td>100 lpm</td><td>85 lpm</td></tr>
+      <tr><td>Abbott (St. Jude)</td><td>98,6 lpm</td><td>86,3 lpm</td></tr>
+      <tr><td>Biotronik</td><td>90 lpm</td><td>80 lpm</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Los valores son aproximados y varían según el modelo y la programación (algunos equipos permiten desactivar la respuesta al imán). Confírmalos con la tarjeta del dispositivo o con el fabricante. Simulador con fines educativos; no reemplaza la interrogación del dispositivo.</p>
+</div>
+</section>
+
+<section id="v-ejercicios" hidden>
+<div class="card">
+  <div class="top">
+    <h2 style="margin:0" id="xn">Caso 1</h2>
+    <span class="score">Aciertos: <b id="xs">0 / 0</b></span>
+    <button id="xreset" style="padding:4px 12px;font-size:13px">Reiniciar</button>
+  </div>
+</div>
+<div class="card">
+  <p class="prompt" id="xp"></p>
+</div>
+<div class="card">
+  <div class="strip"><svg id="sx" role="img" aria-label="Tira de EKG del caso"></svg></div>
+  <div class="cal"><span>Calibrador: toca dos puntos de la tira.</span><span id="xcal"></span><button id="xcalr">Borrar</button></div>
+  <p class="note">Papel a 25 mm/s: cuadro grande = 0,2 s, cuadro pequeño = 0,04 s.</p>
+</div>
+<div class="card">
+  <h2>¿Cuál es el hallazgo?</h2>
+  <div class="opts" id="xo"></div>
+  <div class="fb" id="xf">
+    <h3 id="xft"></h3>
+    <p style="margin:0 0 12px" id="xfe"></p>
+    <button class="primary" id="xnext">Siguiente caso</button>
+  </div>
+</div>
+</section>
+</main>
+
+<script>
+const PX=100,DUR=6,W=PX*DUR,B=72,K=32,H=126;
+const RATES={mdt:{bol:85,eri:65},bsc:{bol:100,eri:85},abt:{bol:98.6,eri:86.3},bio:{bol:90,eri:80}};
+const NBG={
+  AAI:[['A','Estimula','aurícula'],['A','Sensa','aurícula'],['I','Respuesta','se inhibe']],
+  VVI:[['V','Estimula','ventrículo'],['V','Sensa','ventrículo'],['I','Respuesta','se inhibe']],
+  DDD:[['D','Estimula','aurícula y ventrículo'],['D','Sensa','aurícula y ventrículo'],['D','Respuesta','inhibe y dispara']],
+  DAI:[['VT/FV','Detecta','taquiarritmias'],['ATP/choque','Terapia','según zona'],['VVI/DDD','Antibradicardia','sin cambio con imán']]
+};
+const NBGN={
+  AAI:'Con imán pasa a AOO: estimula la aurícula sin sensar.',
+  VVI:'Con imán pasa a VOO: estimula el ventrículo sin sensar.',
+  DDD:'Con imán pasa a DOO: estimula ambas cámaras sin sensar.',
+  DAI:'Con imán se suspenden detección y terapias. La estimulación sigue en su modo programado.'
+};
+const seq=(a,b,s)=>{const r=[];for(let t=a;t<=b+1e-9;t+=s)r.push(+t.toFixed(3));return r;};
+function scen(m,rate){
+  const iv=60/rate;
+  if(m==='AAI')return{c1:['A','A','I'],c2:['A','O','O'],
+    n:{sinus:[0.2,1.0],a:seq(2.0,5.9,1.0),cond:true,notes:[[1.5,'pausa sinusal'],[3.5,'AAI 60 lpm: espiga → P → QRS estrecho']]},
+    m:{sinus:[0.2],a:seq(0.6,5.9,iv),cond:true,notes:[[3.2,'AOO: espigas auriculares fijas, sin sensado']]},
+    t1:'Sensa la aurícula: si hay P propia, se inhibe. Tras la pausa sinusal dispara una espiga auricular, seguida de P y QRS estrecho (conduce por su propio nodo AV).',
+    t2:'AOO asíncrono a la frecuencia magnética: espigas auriculares fijas que no sensan. Cada espiga va seguida de P y QRS estrecho.'};
+  if(m==='VVI')return{c1:['V','V','I'],c2:['V','O','O'],
+    n:{sinus:[0.2,1.0],v:seq(2.36,5.9,1.0),cond:true,notes:[[1.76,'escape 1,0 s'],[4.0,'QRS ancho con T discordante']]},
+    m:{sinus:seq(0.2,5.9,0.8),v:seq(0.6,5.9,iv),cond:true,notes:[]},
+    t1:'Sensa el ventrículo: el QRS propio lo inhibe. Si no aparece QRS dentro del intervalo de escape (1,0 s = 60 lpm), dispara una espiga V, seguida de QRS ancho tipo BRIHH con T discordante.',
+    t2:'VOO: espigas V fijas que ignoran el ritmo propio (competencia). Las que caen en periodo refractario no capturan (punteadas): es esperable, no es una falla de captura. Las marcadas «sobre T» ilustran el riesgo teórico de R sobre T.'};
+  if(m==='DDD')return{c1:['D','D','D'],c2:['D','O','O'],
+    n:{sinus:seq(0.2,5.9,0.8),v:seq(0.35,5.95,0.8),cond:false,notes:[[3.0,'P sensada → V estimulado (As–Vp)']]},
+    m:{sinus:[],a:seq(0.2,5.85,iv),v:seq(0.2,5.85,iv).map(t=>+(t+0.12).toFixed(3)),cond:false,notes:[[3.0,'DOO: doble espiga A–V con retardo AV fijo']]},
+    t1:'Bloqueo AV completo: sensa la P propia y, tras el retardo AV, dispara en el ventrículo (As–Vp). La frecuencia ventricular sigue a la sinusal.',
+    t2:'DOO: doble espiga (A y V) con retardo AV fijo, a menudo acortado, a la frecuencia magnética y sin sensado. La P sinusal queda suprimida por sobreestimulación.'};
+  return{c1:['Taqui','ON'],c2:['Taqui','OFF'],
+    n:{sinus:[0.2,0.95,3.3,4.1,4.9,5.7],cond:true,vt:seq(1.35,2.55,0.3),shock:2.85,notes:[[1.95,'TV detectada'],[4.5,'ritmo sinusal tras el choque']]},
+    m:{sinus:[0.2,0.95],cond:true,vt:seq(1.35,5.85,0.3),notes:[[3.6,'TV sin terapia: requiere desfibrilación externa']]},
+    t1:'Desfibrilador activo: detecta la TV y entrega terapia (ATP o choque). La función antibradicardia sigue funcionando.',
+    t2:'El imán suspende la detección y las terapias de taquiarritmia, pero la estimulación NO pasa a modo asíncrono. La TV persiste: si es real, hay que desfibrilar externamente o retirar el imán.'};
+}
+const g=(t,c,w,a)=>a*Math.exp(-((t-c)**2)/(2*w*w));
+function sim(sc){
+  const cp=[...(sc.extra||[])],sp=[],qrs=[];
+  const loc=new Set((sc.loc||[]).map(t=>t.toFixed(3)));
+  const nar=q=>{qrs.push(q);cp.push([q-0.025,0.008,-0.12],[q,0.01,1],[q+0.025,0.009,-0.3],[q+0.27,0.045,0.3]);};
+  const wide=s=>{qrs.push(s);cp.push([s+0.06,0.035,0.9],[s+0.13,0.03,-0.25],[s+0.36,0.06,-0.35]);};
+  const ae=[...(sc.sinus||[]).map(t=>({t,k:'s'})),...(sc.a||[]).map(t=>({t,k:'a'}))].sort((x,y)=>x.t-y.t);
+  let la=-9;const ad=[];
+  for(const e of ae){
+    if(e.k==='s'){if(e.t-la>0.25){cp.push([e.t,0.022,0.15]);ad.push(e.t);la=e.t;}}
+    else{const c=e.t-la>0.25&&!loc.has(e.t.toFixed(3));sp.push({t:e.t,ch:'A',c});if(c){cp.push([e.t+0.05,0.025,0.13]);ad.push(e.t);la=e.t;}}
+  }
+  const ve=[...(sc.cond?ad.map(t=>({t:t+0.16,k:'c'})):[]),...(sc.v||[]).map(t=>({t,k:'v'}))].sort((x,y)=>x.t-y.t);
+  let lv=-9;
+  for(const e of ve){
+    const dt=e.t-lv,ok=dt>0.35;
+    if(e.k==='c'){if(ok){nar(e.t);lv=e.t;}}
+    else{const fail=ok&&loc.has(e.t.toFixed(3));sp.push({t:e.t,ch:'V',c:ok&&!fail,onT:!ok&&dt>0.17});if(ok&&!fail){wide(e.t);lv=e.t;}}
+  }
+  (sc.pvc||[]).forEach(s=>{qrs.push(s);cp.push([s+0.05,0.04,-0.9],[s+0.12,0.035,0.4],[s+0.36,0.06,0.4]);});
+  (sc.vt||[]).forEach(c=>cp.push([c,0.05,1],[c+0.14,0.05,-0.8]));
+  return{cp,sp,qrs};
+}
+function draw(id,sc,o){
+  o=o||{hint:true};
+  const sv=document.getElementById(id);
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const{cp,sp,qrs}=sim(sc);
+  let h='';
+  if(o.hl)o.hl.forEach(r=>{h+=`<rect x="${r[0]*PX}" y="2" width="${(r[1]-r[0])*PX}" height="106" rx="4" fill="rgba(239,159,39,.22)" stroke="#BA7517" stroke-width=".8"/>`;});
+  for(let x=0;x<=W;x+=10)h+=`<line x1="${x}" y1="4" x2="${x}" y2="104" stroke="rgba(var(--grid),${x%20?0.1:0.25})" stroke-width="0.5"/>`;
+  for(let y=4;y<=104;y+=10)h+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="rgba(var(--grid),${(y-4)%20?0.1:0.25})" stroke-width="0.5"/>`;
+  let d='';
+  const nz=sc.noise,seed=sc.seed||1;
+  for(let x=0;x<=W;x++){const t=x/PX;let v=0;for(const c of cp)v+=g(t,c[0],c[1],c[2]);
+    if(nz&&t>nz[0]&&t<nz[1])v+=0.09*Math.sin(x*1.7+seed)*Math.sin(x*0.37+seed*3);
+    d+=(x?'L':'M')+x+' '+(B-v*K).toFixed(1);}
+  h+=`<path d="${d}" fill="none" stroke="var(--trace)" stroke-width="1.5" stroke-linejoin="round"/>`;
+  for(const s of sp){const x=(s.t*PX).toFixed(1);
+    h+=`<line x1="${x}" y1="${B+6}" x2="${x}" y2="${B-54}" stroke="var(--sp)" stroke-width="1.7" ${s.c||!o.hint?'':'stroke-dasharray="3 3"'}/>`;
+    h+=`<text x="${x}" y="13" text-anchor="middle" font-size="11" font-weight="500" fill="var(--sp)">${o.hint?s.ch:''}</text>`;
+    if(s.onT&&o.hint)h+=`<text x="${x}" y="114" text-anchor="middle" font-size="11" fill="var(--sh)">sobre T</text>`;
+  }
+  if(o.marks)o.marks.forEach(m=>{h+=`<text x="${Math.min(Math.max(m[0]*PX,40),W-40)}" y="114" text-anchor="middle" font-size="11" font-weight="500" fill="#BA7517">${m[1]}</text>`;});
+  if(o.cal)h+='<g id="calg"></g>';
+  if(sc.shock){const x=sc.shock*PX;
+    h+=`<path d="M${x} ${B} L${x} 10 L${x+5} 102 L${x+5} ${B}" fill="none" stroke="var(--sh)" stroke-width="2.6"/>`;
+    h+=`<text x="${x+10}" y="16" font-size="11" font-weight="500" fill="var(--sh)">Choque</text>`;}
+  (sc.notes||[]).forEach(n=>{h+=`<text x="${n[0]*PX}" y="122" text-anchor="middle" font-size="11" fill="var(--tx2)">${n[1]}</text>`;});
+  sv.innerHTML=h;
+  sp.qrs=qrs;
+  return sp;
+}
+function rateOf(sp,ch){const t=sp.filter(s=>s.ch===ch).map(s=>s.t);if(t.length<2)return null;return 60/((t[t.length-1]-t[0])/(t.length-1));}
+let mode='VVI';
+function render(){
+  const r=RATES[document.getElementById('mf').value][document.getElementById('bat').value];
+  const s=scen(mode,r);
+  const sp1=draw('s1',s.n),sp2=draw('s2',s.m);
+  document.getElementById('c1').innerHTML=s.c1.map(x=>`<span>${x}</span>`).join('');
+  document.getElementById('c2').innerHTML=s.c2.map(x=>`<span>${x}</span>`).join('');
+  document.getElementById('t1').textContent=s.t1;
+  document.getElementById('t2').textContent=s.t2;
+  const fmt=v=>v.toLocaleString('es',{maximumFractionDigits:1});
+  if(mode==='DAI'){
+    document.getElementById('r1').innerHTML='';
+    document.getElementById('r2').innerHTML='Estimulación: <b>sin cambio</b>';
+  }else{
+    const ch=mode==='AAI'?'A':(mode==='VVI'?'V':'A');
+    const r1=rateOf(sp1,mode==='DDD'?'V':ch);
+    document.getElementById('r1').innerHTML=r1?`Espigas: <b>${Math.round(r1)} lpm</b>`:'';
+    document.getElementById('r2').innerHTML=`Frecuencia magnética: <b>${fmt(r)} lpm</b>`;
+  }
+  document.getElementById('nbg').innerHTML=NBG[mode].map(x=>`<div><b>${x[0]}</b><span>${x[1]}: ${x[2]}</span></div>`).join('');
+  document.getElementById('nbgnote').textContent=NBGN[mode];
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  try{localStorage.setItem('ekgmode',mode);}catch(e){}
+}
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();});
+document.getElementById('mf').onchange=render;
+document.getElementById('bat').onchange=render;
+try{const m=localStorage.getItem('ekgmode');if(m&&NBG[m])mode=m;}catch(e){}
+render();
+
+const R=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(R(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const f2=x=>x.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f1=x=>x.toLocaleString('es',{maximumFractionDigits:1});
+const MAKER={mdt:'Medtronic',bsc:'Boston Scientific',abt:'Abbott',bio:'Biotronik'};
+const OPTS=[['normal','Funcionamiento normal'],['loc','Falla de captura'],['over','Sobresensado (inhibición inapropiada)'],['under','Infrasensado'],['pmt','Taquicardia mediada por marcapasos'],['eri','Batería en recambio electivo (ERI)']];
+const age=()=>ri(55,89);
+const G={
+loc(){
+  const m=pick(['VVI','AAI']),LR=pick([60,65,70]),iv=60/LR,v=seq(R(0.2,0.5),5.9,iv),n=v.length;
+  const i=ri(2,n-3),fails=[v[i]];
+  if(Math.random()<0.5)fails.push(v[Math.random()<0.5?i+1:Math.min(i+2,n-1)]);
+  const sc=m==='VVI'?{sinus:[],v,cond:false,loc:fails}:{sinus:[],a:v,cond:true,loc:fails};
+  const what=m==='AAI'?'onda P':'QRS';
+  return{ans:'loc',sc,
+    prompt:`Paciente de ${age()} años con marcapasos ${m} programado a ${LR} lpm. Consulta por mareo y fatiga. Trazo sin imán.`,
+    hl:fails.map(t=>[t-0.08,t+0.55]),marks:fails.map(t=>[t+0.25,'sin captura']),
+    exp:`Hay espigas ${m==='AAI'?'auriculares':'ventriculares'} fuera del periodo refractario que no van seguidas de ${what}: la espiga llega pero no despolariza el miocardio. Causas: aumento del umbral (fibrosis, isquemia, hiperpotasemia, antiarrítmicos clase IC), desplazamiento o fractura del electrodo, salida programada baja o batería agotada. Manejo: interrogar el equipo y subir la salida, revisar el potasio, radiografía del electrodo y, si hay inestabilidad, estimulación transcutánea.`};
+},
+over(){
+  const LR=pick([60,70]),iv=60/LR,s0=R(0.2,0.5),n1=ri(1,2),pre=seq(s0,s0+n1*iv+0.001,iv);
+  const last=pre[pre.length-1],pause=R(2.3,3.0),res=last+pause,post=seq(res,5.9,iv);
+  const noisy=Math.random()<0.6;
+  return{ans:'over',sc:{sinus:seq(R(0.05,0.5),5.9,R(0.72,0.9)),v:[...pre,...post],cond:false,noise:noisy?[last+0.45,res-0.1]:null,seed:R(0,9)},
+    prompt:`Paciente de ${age()} años con bloqueo AV completo y marcapasos VVI programado a ${LR} lpm. Consulta por síncope. Trazo sin imán.`,
+    hl:[[last+iv-0.1,res-0.05]],marks:[[(last+iv+res)/2,'pausa sin espiga']],
+    exp:`Pausa de ${f1(pause)} s sin espiga, mayor que el intervalo de escape (${f2(iv)} s = ${LR} lpm); durante la pausa solo hay ondas P bloqueadas. El equipo sensó señales que no son QRS y se inhibió. Causas: miopotenciales (pectoral, diafragma), interferencia electromagnética, sobresensado de la onda T, ruido por fractura del cable o falla del aislamiento.${noisy?' Observa el ruido de baja amplitud en la línea de base durante la pausa.':''} Prueba clave: con imán reaparecen las espigas (VOO). Manejo: hacer la sensibilidad menos sensible, revisar los electrogramas y el electrodo.`};
+},
+under(){
+  const LR=pick([50,55,60]),iv=60/LR;
+  const sc={sinus:seq(R(0.1,0.4),5.9,60/R(70,85)),v:seq(R(0.4,1.0),5.9,iv),cond:true};
+  const r=sim(sc),bad=[];
+  for(const s of r.sp){const q=r.qrs.filter(t=>t<s.t-0.02&&t>s.t-iv+0.05&&!r.sp.some(p=>Math.abs(p.t-t)<0.001));if(q.length&&bad.length<2)bad.push([q[q.length-1],s.t]);}
+  if(!bad.length)return G.under();
+  return{ans:'under',sc,
+    prompt:`Paciente de ${age()} años con marcapasos VVI programado a ${LR} lpm, asintomático. Trazo sin imán.`,
+    hl:bad.map(b=>[b[0]-0.08,b[1]+0.4]),marks:bad.map(b=>[b[1],'espiga inapropiada']),
+    exp:`Hay espigas que aparecen poco después de QRS propios, dentro del intervalo de escape (${f2(iv)} s): el equipo no detectó esos latidos y se comporta como VOO. Las espigas que caen en periodo refractario no capturan, y eso no es falla de captura. Causas: QRS propio de baja amplitud (infarto, fibrosis, bloqueo de rama nuevo, extrasístoles), sensibilidad poco sensible o desplazamiento del electrodo. Riesgo: espiga sobre la T. Manejo: aumentar la sensibilidad (bajar el valor en mV) y revisar el electrodo.`};
+},
+normal(){
+  const k=pick(['vvi','ddd','aai']),a=age();
+  if(k==='ddd'){
+    const avd=pick([0.15,0.16,0.18]),sn=seq(R(0.1,0.4),5.8,60/R(70,90));
+    return{ans:'normal',sc:{sinus:sn,v:sn.map(t=>+(t+avd).toFixed(3)),cond:false},
+      prompt:`Paciente de ${a} años con bloqueo AV y marcapasos DDD (retardo AV ${Math.round(avd*1000)} ms). Control de rutina. Trazo sin imán.`,
+      hl:[],marks:[[3,'P sensada → V estimulado']],
+      exp:'Cada P sinusal es sensada y seguida de una espiga ventricular tras el retardo AV, con captura: seguimiento auricular normal (As–Vp). No hay pausas, espigas inapropiadas ni espigas sin captura.'};
+  }
+  const LR=pick([60,70]),iv=60/LR,per=60/R(72,85),sn=seq(R(0.1,0.3),R(0.9,1.8),per),lp=sn[sn.length-1];
+  if(k==='aai'){
+    return{ans:'normal',sc:{sinus:sn,a:seq(lp+iv,5.9,iv),cond:true},
+      prompt:`Paciente de ${a} años con disfunción sinusal y marcapasos AAI programado a ${LR} lpm. Control de rutina. Trazo sin imán.`,
+      hl:[[lp-0.05,lp+iv+0.1]],marks:[[lp+iv/2,'escape correcto']],
+      exp:`Las P sinusales inhiben el equipo. Cuando pasa el intervalo de escape (${f2(iv)} s = ${LR} lpm) desde la última P, aparece la espiga auricular con captura (P seguida de QRS estrecho). Sensado y captura adecuados.`};
+  }
+  const lq=lp+0.16;
+  return{ans:'normal',sc:{sinus:sn,v:seq(lq+iv,5.9,iv),cond:true},
+    prompt:`Paciente de ${a} años con marcapasos VVI programado a ${LR} lpm. Control de rutina. Trazo sin imán.`,
+    hl:[[lq-0.05,lq+iv+0.1]],marks:[[lq+iv/2,'escape correcto']],
+    exp:`Los QRS propios inhiben la estimulación. Cuando pasa el intervalo de escape (${f2(iv)} s = ${LR} lpm) desde el último QRS, aparece la espiga con captura (QRS ancho con T discordante). Sensado y captura adecuados.`};
+},
+pmt(){
+  const UR=pick([110,120,130]),ivU=60/UR,avd=0.15,va=R(0.2,0.26),pvc=R(0.85,0.95);
+  const v=[0.35],ex=[];let lv=pvc;
+  for(;;){const rp=lv+va,nv=Math.max(rp+avd,lv+ivU);if(nv>5.9)break;ex.push([rp,0.025,-0.14]);v.push(+nv.toFixed(3));lv=nv;}
+  return{ans:'pmt',sc:{sinus:[0.2],v,cond:false,pvc:[pvc],extra:ex},
+    prompt:`Paciente de ${age()} años con marcapasos DDD (frecuencia máxima de seguimiento ${UR} lpm). Palpitaciones de inicio súbito. Trazo sin imán.`,
+    hl:[[pvc-0.05,pvc+1.15]],marks:[[pvc+0.55,'EV → P retrógrada']],
+    exp:`Taquicardia regular con estimulación ventricular a la frecuencia máxima de seguimiento (${UR} lpm), iniciada por una extrasístole ventricular. La EV conduce de forma retrógrada a la aurícula; el equipo sensa esa P retrógrada (negativa, tras cada QRS) y vuelve a estimular el ventrículo, cerrando un circuito en el que el marcapasos es la vía anterógrada. Manejo agudo: imán (DOO deja de sensar la aurícula y corta el circuito). Prevención: prolongar el PVARP o activar el algoritmo anti-TMM.`};
+},
+mag(){
+  const k=pick(Object.keys(MAKER)),eri=Math.random()<0.5,r=RATES[k][eri?'eri':'bol'],bol=RATES[k].bol,iv=60/r;
+  return{ans:eri?'eri':'normal',sc:{sinus:seq(R(0.05,0.5),5.9,R(0.72,0.9)),v:seq(R(0.2,0.5),5.9,iv),cond:false},
+    prompt:`Paciente de ${age()} años, dependiente de un marcapasos VVI ${MAKER[k]}. Se coloca un imán sobre el generador. Mide la frecuencia de las espigas (puedes consultar la tabla de la pestaña Lectura).`,
+    hl:[],marks:[[3,`intervalo ${f2(iv)} s = ${f1(r)} lpm`]],
+    exp:eri?`La frecuencia magnética (${f1(r)} lpm, intervalo ${f2(iv)} s) es menor que la de inicio de vida de ${MAKER[k]} (${f1(bol)} lpm) y coincide con la de recambio electivo. Indica batería en ERI: programar el cambio de generador.`
+      :`Con el imán el equipo pasa a VOO a ${f1(r)} lpm (intervalo ${f2(iv)} s), la frecuencia de inicio de vida de ${MAKER[k]}. Todas las espigas capturan: respuesta normal al imán con batería adecuada.`};
+}
+};
+let cur=null,last='',answered=false,cal=[],num=0,score={ok:0,n:0};
+try{const s=JSON.parse(localStorage.getItem('ekgscore'));if(s&&typeof s.ok==='number')score=s;}catch(e){}
+const $=id=>document.getElementById(id);
+function showScore(){$('xs').textContent=`${score.ok} / ${score.n}`;try{localStorage.setItem('ekgscore',JSON.stringify(score));}catch(e){}}
+function drawCal(){
+  const gg=document.getElementById('calg');if(!gg)return;
+  gg.innerHTML=cal.map(t=>`<line x1="${t*PX}" y1="2" x2="${t*PX}" y2="108" stroke="var(--acc)" stroke-width="1.2"/>`).join('')+
+    (cal.length===2?`<line x1="${cal[0]*PX}" y1="96" x2="${cal[1]*PX}" y2="96" stroke="var(--acc)" stroke-width="1.2"/>`:'');
+  if(cal.length===2){const dt=Math.abs(cal[1]-cal[0]);$('xcal').innerHTML=dt>0.05?`Δ <b>${f2(dt)} s</b> → <b>${Math.round(60/dt)} lpm</b>`:'';}
+  else $('xcal').textContent=cal.length?'Toca el segundo punto':'';
+}
+function drawCase(reveal){
+  draw('sx',cur.sc,reveal?{hint:true,hl:cur.hl,marks:cur.marks,cal:true}:{hint:false,cal:true});
+  cal=[];drawCal();
+}
+function newCase(){
+  let t;do{t=pick(Object.keys(G));}while(t===last);last=t;
+  cur=G[t]();answered=false;num++;
+  $('xn').textContent='Caso '+num;$('xp').textContent=cur.prompt;
+  $('xo').innerHTML=OPTS.map(o=>`<button data-a="${o[0]}">${o[1]}</button>`).join('');
+  $('xo').querySelectorAll('button').forEach(b=>b.onclick=()=>answer(b));
+  $('xf').classList.remove('show');
+  drawCase(false);
+}
+function answer(b){
+  if(answered)return;answered=true;
+  const ok=b.dataset.a===cur.ans;score.n++;if(ok)score.ok++;showScore();
+  $('xo').querySelectorAll('button').forEach(x=>{if(x.dataset.a===cur.ans)x.classList.add('ok');else if(x===b)x.classList.add('bad');});
+  const lab=OPTS.find(o=>o[0]===cur.ans)[1];
+  $('xft').textContent=ok?`Correcto: ${lab.toLowerCase()}`:`Incorrecto. La respuesta es: ${lab.toLowerCase()}`;
+  $('xfe').textContent=cur.exp;$('xf').classList.add('show');
+  drawCase(true);
+}
+$('sx').addEventListener('click',e=>{
+  const r=$('sx').getBoundingClientRect(),t=(e.clientX-r.left)/r.width*W/PX;
+  if(cal.length>=2)cal=[];cal.push(t);drawCal();
+});
+$('xcalr').onclick=()=>{cal=[];drawCal();};
+$('xnext').onclick=newCase;
+$('xreset').onclick=()=>{score={ok:0,n:0};num=0;showScore();newCase();};
+showScore();
+function setView(v){
+  if(v!=='lectura'&&v!=='ejercicios')v='lectura';
+  $('v-lectura').hidden=v!=='lectura';$('v-ejercicios').hidden=v!=='ejercicios';
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='ejercicios'&&!cur)newCase();
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;setView(b.dataset.v);});
+window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
+setView(location.hash.slice(1));
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+</body>
+</html>

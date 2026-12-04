@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador NORA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, clinical and calm, urgency only when the patient worsens
+   IDEA the anesthesia monitor and the decision you make beside it, as in a real NORA room
+   PICTURE a live dark patient monitor: ECG, pleth and capnogram sweeping, numbers that react to each choice
+   COLOUR white ground, scrub teal field, monitor black with standard trace colours, coral for alarms
+   TYPE Barlow Condensed for titles and monitor numbers, Barlow for text
+   LAYOUT laptop: monitor left, case panel right; phone: slim sticky monitor, then the panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1514);--ink:light-dark(#12201d,#e7efec);--mut:light-dark(#4d615c,#9fb2ad);--teal:light-dark(#0e6e6a,#3fb9ad);--tealink:light-dark(#ffffff,#06201d);--soft:light-dark(#eaf4f2,#17221f);--line:light-dark(#cfe0dc,#2a3a36);--bad:light-dark(#c8333a,#ff6b70);--ok:light-dark(#1d7a46,#5fd08f);--warn:light-dark(#9a5b00,#f0b44c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.band{padding:18px max(4vw,16px)}
+.head{background:var(--teal);color:var(--tealink)}
+.headin{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.head h1{font-size:clamp(32px,5vw,44px)}
+.head p{margin:4px 0 0;opacity:.9;max-width:60ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:transparent;border:2px solid currentColor;border-radius:999px;padding:8px 18px;min-height:44px;font-weight:600}
+.tab[aria-selected=true]{background:var(--tealink);color:var(--teal);border-color:var(--tealink)}
+main{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 40px}
+.cases{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.cc{scroll-snap-align:start;flex:0 0 210px;text-align:left;background:var(--soft);border:2px solid transparent;border-radius:12px;padding:10px 12px;min-height:44px}
+.cc[aria-current=true]{border-color:var(--teal)}
+.cc b{display:block;font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-size:19px;line-height:1.1;margin:4px 0}
+.cc small{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--bg);border:1px solid var(--line)}
+.tag.adv{background:var(--teal);color:var(--tealink);border-color:var(--teal)}
+.run{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:14px;align-items:start}
+.mon{background:#0a0e0d;border-radius:14px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;box-shadow:inset 0 0 0 1px #24302d;position:sticky;top:10px}
+.waves{position:relative;height:330px}
+.waves canvas{position:absolute;inset:0;width:100%;height:100%}
+.wl{position:absolute;left:6px;font:600 13px Barlow;letter-spacing:.02em}
+.nums{display:grid;gap:6px;align-content:start}
+.n{border-top:1px solid #1f2a27;padding-top:4px;font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1}
+.n span{display:block;font:600 13px Barlow;opacity:.85}
+.n strong{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n.bp strong{font-size:30px}
+.n.alarm{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:#ff3b3b33}}
+.monfoot{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;color:#9fb2ad;font-size:13px;border-top:1px solid #1f2a27;padding-top:6px;flex-wrap:wrap}
+.panel{display:grid;gap:14px}
+.pt{background:var(--soft);border-radius:12px;padding:12px 14px}
+.pt h2{font-size:clamp(26px,3.2vw,34px)}
+.pt p{margin:6px 0 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mut);font-size:14px}
+.prompt{font-size:17px;font-weight:600}
+.timer{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--warn);width:100%;transition:width 1s linear}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;line-height:1.4}
+.opt:hover:not([disabled]){border-color:var(--teal)}
+.opt[disabled]{cursor:default;opacity:.75}
+.opt.s2{border-color:var(--ok);opacity:1}
+.opt.s1{border-color:var(--warn);opacity:1}
+.opt.s0{border-color:var(--bad);opacity:1}
+.fb{border-left:4px solid var(--teal);background:var(--soft);padding:10px 12px;border-radius:0 10px 10px 0}
+.fb b.s2{color:var(--ok)}.fb b.s1{color:var(--warn)}.fb b.s0{color:var(--bad)}
+.src{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.go{background:var(--teal);color:var(--tealink);border:0;border-radius:10px;padding:10px 20px;min-height:44px;font-weight:700;justify-self:start}
+.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.score{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-size:clamp(48px,8vw,72px);line-height:1;color:var(--teal)}
+.deb{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.deb li{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.deb .you{font-size:14px;color:var(--mut)}
+.note{color:var(--mut);font-size:13px;margin:6px 0 0}
+.quiz{max-width:760px;margin:20px auto 0;display:grid;gap:14px}
+.qcard{background:var(--soft);border-radius:16px;padding:clamp(16px,3vw,28px);display:grid;gap:14px}
+.qcard h2{font-size:clamp(24px,3.4vw,32px)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:860px){.run{grid-template-columns:minmax(0,1fr)}.mon{top:0;z-index:5;border-radius:0 0 14px 14px}.waves{height:200px}}
+@media(max-width:600px){.mon{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.n strong{font-size:28px}.n.bp strong{font-size:22px}.waves{height:150px}.wl{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.n.alarm{animation:none;background:#ff3b3b33}.timer i{transition:none}}
+</style>
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Barra de Anestesia Kevs -->
+<style>
+#kevs-bar{display:flex;align-items:center;gap:10px;margin:0;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));
+ background:linear-gradient(180deg,#245782,#12304d);border-bottom:2px solid #c99a3c;box-sizing:border-box;width:100%}
+#kevs-bar a{width:auto!important;max-width:100%;display:inline-flex;align-items:center;gap:8px;color:#f3e7cc;text-decoration:none;font:600 13px/1.2 Cinzel,Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
+#kevs-bar a:hover,#kevs-bar a:focus-visible{color:#ffffff;text-decoration:underline;text-underline-offset:3px}
+#kevs-bar a:focus-visible{outline:2px solid #e3c98e;outline-offset:3px}
+#kevs-bar svg{width:14px!important;height:14px!important;min-width:0!important;max-width:14px!important;flex:none!important;margin:0!important;display:block!important}
+#kevs-bar,#kevs-bar *{box-sizing:border-box}
+</style>
+<nav id="kevs-bar" aria-label="Sitio"><a href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H4m0 0 4-4M4 8l4 4"/></svg>Anestesia Kevs</a></nav>
+
+<header class="band head">
+ <div class="headin">
+  <div><h1>Simulador NORA</h1><p>Casos de anestesia fuera del quirófano: resonancia, neurointervencionismo, hemodinámica y endoscopias.</p></div>
+  <div class="tabs" role="tablist">
+   <button class="tab" id="tabCases" role="tab" aria-selected="true">Casos</button>
+   <button class="tab" id="tabQuiz" role="tab" aria-selected="false">Repaso rápido</button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="vCases">
+  <div class="cases" id="caseList"></div>
+  <p class="note">Casos ficticios construidos solo con el contenido de los 4 documentos. Los casos avanzados tienen 30 s por decisión: si se acaba el tiempo, el paciente empeora.</p>
+  <div class="run">
+   <div class="mon" aria-label="Monitor del paciente">
+    <div class="waves" id="waves"><canvas id="cv"></canvas>
+     <span class="wl" style="top:4px;color:#3ddc84">II</span>
+     <span class="wl" style="top:36%;color:#3fd0ff">Pleth</span>
+     <span class="wl" style="top:69%;color:#ffd23f">CO₂</span>
+    </div>
+    <div class="nums">
+     <div class="n" id="nHR" style="color:#3ddc84"><span>FC lpm</span><strong>--</strong></div>
+     <div class="n" id="nSp" style="color:#3fd0ff"><span>SpO₂ %</span><strong>--</strong></div>
+     <div class="n bp" id="nBP" style="color:#ff6b6b"><span>PA mm Hg</span><strong>--</strong></div>
+     <div class="n" id="nCO" style="color:#ffd23f"><span>EtCO₂ · FR</span><strong>--</strong></div>
+     <div class="n" id="nT" style="color:#e6e6e6"><span>Temp °C</span><strong>--</strong></div>
+    </div>
+    <div class="monfoot"><span id="rhy">Ritmo sinusal</span><span id="clock">00:00</span></div>
+   </div>
+   <div class="panel" id="panel"></div>
+  </div>
+ </section>
+ <section id="vQuiz" hidden><div class="quiz" id="quiz"></div></section>
+</main>
+<script>
+{
+const CASES=[
+{id:'rm1',proc:'Resonancia',lvl:'Básico',title:'Niño que deja de ventilar en el túnel',
+pt:'Niño de 4 años, 17 kg, retraso del desarrollo. RM cerebral con gadolinio, unos 40 min. Ayuno correcto. Plan: TIVA con propofol y cánula nasal con capnografía.',
+v:{hr:104,sys:96,dia:56,spo2:99,etco2:38,rr:22,temp:36.6,rhythm:'sinus',capno:'normal'},
+steps:[
+{p:'Vas a pasar al niño de la zona II a la sala del imán. ¿Qué haces antes de cruzar a la zona IV?',src:'B cap. 16; A cap. 19',opts:[
+{t:'Tamizaje en persona del niño, los acompañantes y todo el equipo. Solo entra material MR Safe o MR Conditional; la bomba común se queda en zona III con extensiones largas.',s:2,fb:'A zonas III y IV solo entran personas y equipo tamizados. Las bombas comunes no son seguras: se dejan en zona III con extensiones por la guía de onda o se cambian por bombas compatibles.'},
+{t:'Entrar con la bomba de propofol habitual bien sujeta al atril, para no interrumpir la infusión.',s:0,fb:'Atril y bomba común son ferromagnéticos: pueden volverse proyectil y fallar. Bomba en zona III con extensiones o bomba compatible.'},
+{t:'Preguntar a la madre si el niño tiene implantes metálicos y entrar.',s:1,fb:'Insuficiente. El tamizaje es en persona y metódico, con detectores si hay, e incluye al personal y al equipo.'}]},
+{p:'A los 12 min de secuencia la curva de CO₂ se aplana y la SpO₂ empieza a bajar. Desde la sala de control no se oye el oxímetro.',ev:{etco2:3,capno:'flat',spo2:91,hr:122},worse:{spo2:82,hr:136},src:'B cap. 16; D Deen y cols.',opts:[
+{t:'Avisar al técnico que debes entrar ya, detener la secuencia, reposicionar la cabeza y hacer tracción mandibular; cánula oral o nasal si persiste.',s:2,after:{spo2:99,etco2:39,capno:'normal',hr:106},fb:'La obstrucción leve es el problema más común con TIVA y cánula. Ante una necesidad urgente se avisa al técnico y se entra. La capnografía la detecta antes que la hipoxia.'},
+{t:'Esperar la siguiente pausa entre secuencias para no perder la imagen.',s:0,after:{spo2:84,hr:134},fb:'Esperar la pausa vale para problemas no urgentes. Una obstrucción con desaturación es urgente.'},
+{t:'Subir el flujo de oxígeno de la cánula desde la sala de control y seguir observando.',s:0,after:{spo2:88,hr:128},fb:'No resuelve la obstrucción. Con oxígeno la desaturación llega tarde y enmascara la hipoventilación.'}]},
+{p:'Termina el estudio. El niño está estable, pero tiene 35,4 °C.',ev:{temp:35.4},src:'B cap. 16; D Deen y cols.',opts:[
+{t:'Apagar el ventilador del escáner y calentar con mantas o de forma activa.',s:2,after:{temp:36.2},fb:'La sala está a 20–21 °C. Los más pequeños y los sedados con propofol tienen más riesgo de hipotermia. Un protocolo con calentamiento activo eliminó los casos.'},
+{t:'Es esperable en RM; no requiere medidas.',s:0,fb:'La hipotermia es un riesgo conocido de la RM y se previene y trata.'},
+{t:'Colocar una sonda de temperatura convencional dentro de la zona IV.',s:0,fb:'Solo entra equipo compatible. Existen sondas de fibra óptica compatibles con RM.'}]}]},
+
+{id:'rm2',proc:'Resonancia',lvl:'Avanzado',title:'Paro después de la inducción en la sala del imán',
+pt:'Hombre de 62 años, caída, inquieto y por momentos agresivo. RM de cerebro y columna. Ayuno dudoso: anestesia general con secuencia rápida. La cama está fija al escáner.',
+v:{hr:92,sys:148,dia:84,spo2:97,etco2:36,rr:14,temp:36.8,rhythm:'sinus',capno:'normal'},
+steps:[
+{p:'Antes de inducir, ¿cómo organizas el espacio?',src:'A cap. 19; B cap. 16',opts:[
+{t:'Inducir en una camilla compatible que se queda en zona IV para evacuar; área de reanimación en zona II/III con oxígeno, succión y tomas; enfermera presente.',s:2,fb:'Con cama fija se induce en camilla compatible y la camilla se queda para sacar al paciente. Sin área de reanimación adecuada, la sala no es apta para anestesia. Tras un paro mortal, un centro exige enfermera en toda anestesia.'},
+{t:'Inducir sobre la cama del escáner para ahorrar tiempo; si hay problema se reanima ahí mismo.',s:0,fb:'No se reanima en zona IV: carros, monitores y desfibriladores no son seguros.'},
+{t:'Inducir en la sala de control con el monitor convencional y entrar después en la cama del hospital.',s:0,fb:'La cama del hospital es ferromagnética. Hay casos de camas atraídas por el imán.'}]},
+{p:'Tras dos intentos fallidos intubas a través de un Fastrach. La primera secuencia sale con pérdida de señal en cerebro y columna.',src:'A cap. 19',opts:[
+{t:'Detener el estudio y cambiar con intercambiador a un tubo sin espiral metálica.',s:2,fb:'El TET del Fastrach tiene una espiral reforzada (90° de desviación). En el caso descrito, el cambio por un tubo sin espiral resolvió el artefacto.'},
+{t:'Continuar: el artefacto no tiene importancia clínica.',s:0,fb:'El tubo reforzado es atraído por el imán y arruina la imagen.'},
+{t:'Retirar el tubo y seguir con cánula nasal.',s:0,fb:'El paciente necesitó vía aérea definitiva y la intubación fue difícil: se cambia el tubo con intercambiador, no se retira.'}]},
+{p:'Durante la secuencia de columna el monitor muestra fibrilación ventricular.',ev:{rhythm:'vf',sys:0,dia:0,spo2:70,etco2:8},worse:{spo2:55,etco2:4},src:'A cap. 19; B cap. 16',opts:[
+{t:'Detener el estudio, iniciar compresiones y sacar al paciente de inmediato a zona II/III para desfibrilar allí.',s:2,after:{rhythm:'sinus',hr:112,sys:92,dia:54,spo2:94,etco2:30},fb:'No existe desfibrilador externo seguro para RM y no se reanima en zona IV. Se saca al paciente y se desfibrila fuera.'},
+{t:'Entrar el desfibrilador a la zona IV y descargar sobre la mesa.',s:0,fb:'El desfibrilador no es seguro en el campo magnético: proyectil y mal funcionamiento.'},
+{t:'Pedir un «quench» para poder reanimar dentro de la sala.',s:0,fb:'El quench libera helio, que se expande 750:1, y puede causar hipoxia y asfixia. Solo se usa en emergencias para sacar a un paciente o un objeto atrapado.'}]},
+{p:'Mientras sacas al paciente, un camillero corre hacia la sala del imán con un cilindro de oxígeno de acero.',src:'B cap. 16',opts:[
+{t:'Detenerlo antes de la zona IV: el imán sigue encendido.',s:2,fb:'El imán siempre está encendido, aun entre estudios. En 2001 murió un niño de 6 años golpeado por un cilindro de oxígeno.'},
+{t:'Dejarlo pasar: con el estudio detenido el campo se apaga.',s:0,fb:'El campo estático permanece aunque no haya secuencia.'},
+{t:'Dejarlo pasar si el cilindro va bien sujeto a la camilla.',s:0,fb:'Cilindro y camilla son ferromagnéticos: ambos pueden volverse proyectiles.'}]}]},
+
+{id:'nv1',proc:'Neurointervención',lvl:'Básico',title:'Ictus agudo: llegar a tiempo',
+pt:'Mujer de 74 años, oclusión de M1 izquierda, afasia y hemiparesia de 2 h. El tPA IV no mejoró el déficit. Historia incompleta; la familia no ha llegado.',
+v:{hr:88,sys:172,dia:94,spo2:95,etco2:36,rr:18,temp:37.4,rhythm:'sinus',capno:'normal'},
+steps:[
+{p:'La paciente llega a la sala. ¿Cuál es tu prioridad?',src:'A cap. 17; B cap. 17',opts:[
+{t:'Valoración breve (vía aérea, examen, estado mental, riesgo de aspiración, si puede quedarse quieta) en paralelo con el equipo de neurointervención, sin retrasar.',s:2,fb:'«El tiempo es cerebro». La valoración se hace con lo disponible y no debe retrasar el procedimiento. Los equipos trabajan en paralelo.'},
+{t:'Esperar la historia completa y el laboratorio antes de empezar.',s:0,fb:'Retrasa la reperfusión. Se valora con lo disponible.'},
+{t:'Poner línea arterial y catéter central antes de que el radiólogo empiece.',s:1,fb:'La línea arterial es útil por la labilidad de la presión, pero no a costa de retrasar el procedimiento.'}]},
+{p:'Se mueve, no sigue órdenes y acaba de vomitar.',ev:{spo2:92,hr:102},src:'A cap. 17',opts:[
+{t:'Anestesia general con intubación endotraqueal.',s:2,fb:'Las dos variables clave son si puede quedarse quieta y en apnea, y si protege su vía aérea. Ante cualquier duda, anestesia general con TET.'},
+{t:'Sedación profunda con propofol sin vía aérea para no retrasar.',s:0,fb:'No protege la vía aérea en una paciente que vomitó y no coopera.'},
+{t:'Seguir sin sedación y sujetar la cabeza.',s:0,fb:'La angiografía con road-mapping exige inmovilidad.'}]},
+{p:'Tras la inducción, la presión baja a 92/50 (la previa era 172/94).',ev:{sys:92,dia:50,hr:78},worse:{sys:80,dia:44},src:'A cap. 17',opts:[
+{t:'Vasopresor para evitar la hipotensión, usando la presión previa como guía y acordando la meta con el neurointervencionista.',s:2,after:{sys:150,dia:82},fb:'La autorregulación cerebral está alterada en el ictus: se evita la hipotensión. La presión previa guía la meta, que se discute durante todo el procedimiento.'},
+{t:'Aceptarla: la anestesia protege el cerebro.',s:0,fb:'Ningún neuroprotector ha mostrado beneficio. La hipotensión empeora la isquemia.'},
+{t:'Subir la sistólica por encima de 200 para maximizar la perfusión.',s:0,after:{sys:205,dia:110},fb:'Más de 185/110 empeora el resultado y contraindica la trombólisis.'}]},
+{p:'Se logra la reperfusión. Presión 196/112, glucosa 260 mg/dl, temperatura 38,4 °C.',ev:{sys:196,dia:112,temp:38.4},src:'B cap. 17; A cap. 17',opts:[
+{t:'Labetalol 10–20 mg IV (o nicardipino) hasta menos de 185/110; insulina para glucosa menor de 140; antipirético o enfriamiento.',s:2,after:{sys:168,dia:92,temp:37.6},fb:'Metas en ictus: menos de 185/110 antes, durante y después de reperfundir; glucosa menor de 140 mg/dl; tratar temperatura mayor de 38 °C; SpO₂ mayor de 94 %.'},
+{t:'Solo bajar la presión; la glucosa y la temperatura se ven en la UCI.',s:1,after:{sys:170,dia:94},fb:'Incompleto: la hiperglucemia empeora el resultado y la hipertermia debe tratarse.'},
+{t:'Hemodilución con volumen para mejorar el flujo.',s:0,fb:'La hemodilución por expansión de volumen no se recomienda en el ictus isquémico.'}]}]},
+
+{id:'nv2',proc:'Neurointervención',lvl:'Avanzado',title:'Ruptura del aneurisma durante el coiling',
+pt:'Mujer de 52 años, aneurisma no roto. Coiling electivo con anestesia local y sedación. Heparinizada. Presión por el introductor femoral y oxímetro en la pierna del introductor.',
+v:{hr:72,sys:128,dia:74,spo2:98,etco2:37,rr:14,temp:36.7,rhythm:'sinus',capno:'normal'},
+steps:[
+{p:'El radiólogo ve extravasación de contraste. La presión sube a 192/104 y la FC baja a 46.',ev:{sys:192,dia:104,hr:46},worse:{sys:205,hr:40,spo2:93},src:'A cap. 17',opts:[
+{t:'Ruptura: pasar a anestesia general sin causar hipertensión y revertir la heparina con protamina de inmediato.',s:2,after:{sys:150,dia:84,hr:62,etco2:33},fb:'La hipertensión y la bradicardia son por aumento de la PIC. Bajo sedación se convierte a anestesia general sin hipertensión y se revierte la heparina enseguida.'},
+{t:'Atropina para la bradicardia y seguir con sedación.',s:0,fb:'La bradicardia es un signo de PIC elevada por la ruptura. Tratarla aislada no maneja el problema.'},
+{t:'Profundizar la sedación y dejar que continúen.',s:0,fb:'Hace falta vía aérea segura y control hemodinámico.'}]},
+{p:'Paciente intubada. La extravasación es importante. ¿Cómo sigues?',src:'A cap. 17',opts:[
+{t:'Controlar la presión manteniendo la perfusión cerebral, manitol e hiperventilación leve, y acordar el plan con el intervencionista (más coils, clipaje, craniectomía o drenaje ventricular).',s:2,after:{sys:132,dia:76,etco2:31},fb:'Control de presión sin perder la perfusión, medidas para bajar la PIC en rupturas grandes, y comunicación sobre la extensión y el plan.'},
+{t:'Hipotensión profunda (sistólica 70) para frenar el sangrado.',s:0,after:{sys:72,dia:40},fb:'Debe mantenerse una presión de perfusión cerebral adecuada.'},
+{t:'Inducir hipotermia de forma rutinaria.',s:0,fb:'La hipotermia inducida no se recomienda de rutina en la reparación del aneurisma ni en el ictus.'}]},
+{p:'Ya estable, la onda del oxímetro de la pierna del introductor se aplana. El de la mano está normal.',src:'B cap. 17',opts:[
+{t:'Avisar de inmediato al intervencionista: puede ser un trombo o una disección en la arteria del introductor.',s:2,fb:'El segundo oxímetro en la extremidad del introductor sirve para detectar defectos de perfusión por trombo o disección.'},
+{t:'Cambiar el sensor de dedo y no darle importancia.',s:0,fb:'Ese oxímetro está ahí precisamente para detectar este problema.'},
+{t:'Subir la FiO₂.',s:0,fb:'No es un problema de oxigenación sino de perfusión del miembro.'}]},
+{p:'La paciente tomaba warfarina hasta hace 2 días; el INR actual es 4,5 y persiste el sangrado.',src:'B cap. 17',opts:[
+{t:'Concentrado de complejo protrombínico 35 UI/kg más vitamina K 10 mg IV en 30 min.',s:2,fb:'Con INR 4,0–6,0 la dosis es 35 UI/kg. Siempre con vitamina K; no hace falta plasma. Corrige más rápido que el plasma.'},
+{t:'Plasma fresco congelado como primera opción.',s:1,fb:'Funciona, pero necesita 15–20 ml/kg y 15–45 min para descongelar, y conlleva riesgo de TRALI. El complejo protrombínico corrige más rápido.'},
+{t:'Factor VIIa recombinante.',s:0,fb:'No se recomienda para revertir antagonistas de vitamina K en hemorragia intracraneal.'}]}]},
+
+{id:'hd1',proc:'Hemodinámica',lvl:'Básico',title:'TAVI transfemoral con sedación',
+pt:'Mujer de 81 años, estenosis aórtica severa, riesgo intermedio. Puede estar acostada. TAVI transfemoral con sedación (MAC).',
+v:{hr:74,sys:138,dia:70,spo2:96,etco2:36,rr:16,temp:36.5,rhythm:'sinus',capno:'normal'},
+steps:[
+{p:'Antes de empezar, ¿qué tiene que estar listo?',src:'A cap. 10; C Fiorilli y cols.',opts:[
+{t:'Parches de desfibrilación conectados, línea radial, vía gruesa con calentador, vasopresores conectados, sangre cruzada, perfusionista con bomba y cirujano disponibles.',s:2,fb:'Es el montaje que describen ambas fuentes: presión invasiva, parches conectados, acceso para volumen y fármacos, y respaldo para bomba urgente.'},
+{t:'Presión no invasiva cada 3 min; los parches solo si hay arritmia.',s:0,fb:'La presión latido a latido es el parámetro más importante, y los parches se colocan y conectan antes de empezar.'},
+{t:'Todo listo excepto la bomba: con sedación no hará falta.',s:0,fb:'La TAVI es de alto riesgo y el equipo debe estar preparado para bomba inmediata.'}]},
+{p:'¿Qué esquema de sedación usas?',src:'C Fiorilli y cols.',opts:[
+{t:'Remifentanilo y dexmedetomidina a dosis bajas, con bolos pequeños de etomidato al colocar los introductores.',s:2,fb:'Es el esquema descrito: mantiene la estabilidad sin depresión ventilatoria y permite valorar el estado mental.'},
+{t:'Propofol en bolos generosos hasta que no responda.',s:0,fb:'La sedación profunda sin vía aérea quita las ventajas de la MAC y causa vasodilatación.'},
+{t:'Sin sedación, solo anestesia local.',s:1,fb:'La local es la base, pero la paciente debe tolerar un procedimiento largo y estímulos dolorosos.'}]},
+{p:'Valvuloplastia con estimulación ventricular rápida. Al detener el marcapasos la presión no se recupera: 58/32.',ev:{sys:58,dia:32,hr:92},worse:{sys:46,dia:26,rhythm:'st'},src:'C Fiorilli y cols.; A cap. 10',opts:[
+{t:'Bolo de fenilefrina para restaurar la perfusión coronaria y estabilizar antes de seguir.',s:2,after:{sys:118,dia:62,hr:80,rhythm:'sinus'},fb:'Durante la estimulación rápida las coronarias no se perfunden. El bolo de fenilefrina es crítico; si no responde a fenilefrina, vasopresina o epinefrina, se valora la bomba.'},
+{t:'Esperar: siempre se recupera sola.',s:0,fb:'Algunos pacientes necesitan soporte para recuperar la presión.'},
+{t:'Atropina.',s:0,fb:'El problema es la perfusión coronaria tras el paro funcional del gasto, no la frecuencia.'}]},
+{p:'Tras desplegar la válvula aparece un bloqueo AV completo con FC de 34.',ev:{hr:34,sys:84,dia:46},worse:{hr:30,sys:70},src:'A cap. 10; C Fiorilli y cols.',opts:[
+{t:'Estimular por el cable de marcapasos del ventrículo derecho y valorar dejarlo después del procedimiento.',s:2,after:{hr:72,sys:150,dia:74},fb:'El bloqueo es más frecuente con TAVI que con cirugía. Se trata con marcapasos temporal; si persiste, definitivo. Un bloqueo nuevo de rama o de primer grado puede anunciar uno mayor.'},
+{t:'Esperar: el bloqueo es siempre transitorio.',s:0,fb:'Puede persistir o aparecer días después; hay que estimular.'},
+{t:'Isoproterenol y retirar el cable de marcapasos.',s:0,fb:'El cable ya colocado es el tratamiento inmediato.'}]},
+{p:'Con FC de 72 estimulada, la presión sube a 194/90.',ev:{sys:194,dia:90},src:'A cap. 10',opts:[
+{t:'Retirar los vasopresores y, si persiste, nicardipino o nitroglicerina.',s:2,after:{sys:140,dia:72},fb:'Al aliviar la estenosis baja la poscarga: los vasopresores se retiran rápido y a menudo hacen falta vasodilatadores.'},
+{t:'Mantener la fenilefrina por si vuelve a caer.',s:0,fb:'La hemodinámica cambia tras el despliegue; mantener el vasopresor empeora la hipertensión.'},
+{t:'Profundizar la sedación con propofol.',s:1,fb:'Puede bajar la presión, pero la causa es el cambio de poscarga y la conducta descrita es retirar el vasopresor y usar vasodilatador.'}]}]},
+
+{id:'hd2',proc:'Hemodinámica',lvl:'Avanzado',title:'TAVI con anestesia general que se complica',
+pt:'Hombre de 79 años, estenosis aórtica crítica, FE 30 %, insuficiencia mitral importante. Anestesia general con ETE.',
+v:{hr:68,sys:126,dia:64,spo2:95,etco2:35,rr:12,temp:36.4,rhythm:'sinus',capno:'normal'},
+steps:[
+{p:'¿Cómo planeas la inducción?',src:'C Fiorilli y cols.; A cap. 10',opts:[
+{t:'Línea arterial y parches antes; etomidato o inducción con opioide; evitar taquicardia e hipotensión; fenilefrina lista e inotrópico preventivo por la mala FE.',s:2,fb:'La inducción puede ser mortal: el VI hipertrófico necesita presión alta para perfundir las coronarias. Con mala función ventricular se considera inotrópico preventivo (epinefrina o milrinona).'},
+{t:'Propofol 2 mg/kg y efedrina si baja la presión.',s:0,fb:'Riesgo de hipotensión profunda. Además, la taquicardia acorta el llenado ventricular en la estenosis aórtica.'},
+{t:'Inducir y colocar la línea arterial después.',s:0,fb:'Con compromiso cardiovascular, la presión arterial invasiva se coloca antes de la inducción.'}]},
+{p:'Con las guías en el ventrículo, la presión cae a 64/40, la FC sube a 118 y la PVC pasa de 8 a 18.',ev:{sys:64,dia:40,hr:118},worse:{sys:48,dia:30,hr:128},src:'A cap. 10; C Fiorilli y cols.',opts:[
+{t:'Sospechar taponamiento por perforación: confirmar con ETE y pedir pericardiocentesis subxifoidea inmediata.',s:2,after:{sys:112,dia:62,hr:92},fb:'Hipotensión súbita inexplicada con PVC en aumento sugiere taponamiento. Se drena enseguida. Si el sangrado es venoso (cable de marcapasos), retirar el cable y revertir la heparina.'},
+{t:'Más volumen y vasopresor, y continuar.',s:0,fb:'Trata el síntoma y retrasa el diagnóstico de una causa mecánica.'},
+{t:'Atribuirlo a la anestesia y bajar el sevoflurano.',s:0,fb:'El aumento de la PVC no se explica por la anestesia: hay que buscar una causa mecánica.'}]},
+{p:'Tras desplegar la válvula aparece elevación del ST en derivaciones inferiores y la ETE muestra una alteración segmentaria nueva.',ev:{rhythm:'st',sys:76,dia:44,hr:104},worse:{sys:60,dia:36},src:'A cap. 10',opts:[
+{t:'Obstrucción del ostium coronario: soporte circulatorio e intervención coronaria percutánea (stent).',s:2,after:{rhythm:'sinus',sys:110,dia:60,hr:88},fb:'La obstrucción coronaria se manifiesta con cambios ST-T y alteración segmentaria, con colapso. En pacientes de alto riesgo se deja de antemano una guía en la coronaria.'},
+{t:'Nitroglicerina para la isquemia.',s:0,fb:'Con hipotensión empeora el cuadro y no resuelve la obstrucción mecánica.'},
+{t:'Desplegar una segunda válvula.',s:0,fb:'La segunda válvula es para la fuga transvalvular grave, no para la obstrucción coronaria.'}]},
+{p:'Pese a todo, el paciente entra en paro.',ev:{rhythm:'asys',sys:0,dia:0,spo2:72,etco2:6},worse:{spo2:55},src:'A cap. 10',opts:[
+{t:'Compresiones y fármacos; corregir causas mecánicas; si no se recupera rápido, bomba o ECMO según el plan acordado antes de empezar.',s:2,after:{rhythm:'sinus',hr:96,sys:88,dia:50,spo2:93,etco2:28},fb:'El plan ante un colapso persistente se acuerda antes de empezar. Si la reanimación no estabiliza rápido, se considera soporte mecánico.'},
+{t:'Solo compresiones hasta que llegue el cirujano.',s:1,fb:'Hay que tratar también las causas mecánicas y activar el soporte previsto.'},
+{t:'Suspender: el paciente no era candidato quirúrgico.',s:0,fb:'El paro durante TAVI se reanima y existe un plan previo para soporte mecánico.'}]}]},
+
+{id:'en1',proc:'Endoscopia',lvl:'Básico',title:'EGD en paciente con obesidad y apnea del sueño',
+pt:'Mujer de 45 años, IMC 41, apnea del sueño. EGD previa a cirugía bariátrica. Ayuno correcto. Plan: propofol con ventilación espontánea.',
+v:{hr:84,sys:142,dia:86,spo2:96,etco2:38,rr:16,temp:36.6,rhythm:'sinus',capno:'normal'},
+steps:[
+{p:'¿Cómo preparas a la paciente?',src:'B cap. 7; A cap. 14; B cap. 11',opts:[
+{t:'Decúbito lateral izquierdo con cabecera elevada y ligero anti-Trendelenburg; mordedor antes de sedar; oxígeno con medición de CO₂; cánula nasofaríngea con Mapleson C lista para después de inducir.',s:2,fb:'La posición reduce obstrucción y aspiración. En obesos con apnea la cánula nasofaríngea conectada a Mapleson C lleva oxígeno al 100 % a la glotis y permite algo de presión positiva.'},
+{t:'Intubación de rutina por la obesidad.',s:1,fb:'Es aceptable, pero no obligatoria: la intubación rara vez es necesaria para EGD en estos pacientes. Se decide por el riesgo individual de aspiración.'},
+{t:'Supino y plano, con el mordedor puesto después de la inducción.',s:0,fb:'Supino aumenta la obstrucción, y colocar el mordedor tras sedar arriesga dientes y labios.'}]},
+{p:'Propofol 1–1,5 mg/kg. La paciente queda en apnea unos 30 s.',ev:{capno:'flat',etco2:3,spo2:95},src:'A cap. 14',opts:[
+{t:'Introducir el endoscopio: la estimulación suele reiniciar la ventilación. Insertar la cánula nasofaríngea y vigilar la capnografía.',s:2,after:{capno:'normal',etco2:40,spo2:97},fb:'Una apnea de 30–45 s tras la inducción es común, y la estimulación del endoscopio reinicia la respiración.'},
+{t:'Intubar de inmediato.',s:0,fb:'Una apnea breve tras el propofol es esperable y no obliga a intubar.'},
+{t:'Dar flumazenil.',s:0,fb:'El flumazenil revierte benzodiazepinas, no propofol. El propofol no tiene reversor.'}]},
+{p:'A los 6 minutos desaparece la onda de CO₂ y la SpO₂ baja a 89 %.',ev:{capno:'flat',etco2:2,spo2:89,hr:104},worse:{spo2:80,hr:118},src:'B cap. 7; B cap. 11',opts:[
+{t:'Tracción mandibular, extensión del cuello y aspiración de orofaringe; si persiste la hipoxia, pedir que retiren el endoscopio y ventilar.',s:2,after:{capno:'normal',etco2:42,spo2:96,hr:92},fb:'Las maniobras simples se olvidan y deben usarse pronto. Si fallan y hay hipoxia, se pide retirar el endoscopio para el manejo definitivo.'},
+{t:'Esperar a que el endoscopista termine la biopsia.',s:0,fb:'La obstrucción mal manejada puede llevar a un evento cardiopulmonar fatal.'},
+{t:'Más propofol para evitar que tosa.',s:0,fb:'Profundizar empeora la obstrucción.'}]},
+{p:'El endoscopista ve abundante contenido gástrico espeso.',src:'B cap. 7',opts:[
+{t:'Retirar el endoscopio e intubar con secuencia rápida.',s:2,fb:'Con contenido abundante o espeso se retira el endoscopio y se intuba con secuencia rápida. Si fuera poco y fluido, se aspira por el endoscopio.'},
+{t:'Aspirarlo por el endoscopio y continuar.',s:1,fb:'Vale solo para volumen pequeño y no viscoso.'},
+{t:'Profundizar la sedación para suprimir el vómito.',s:0,fb:'Aumenta el riesgo de aspiración.'}]}]},
+
+{id:'en2',proc:'Endoscopia',lvl:'Avanzado',title:'Broncoscopia rígida con láser',
+pt:'Hombre de 66 años, EPOC, tumor que obstruye la tráquea distal. Broncoscopia rígida con láser y jet ventilación, bajo TIVA.',
+v:{hr:90,sys:136,dia:78,spo2:93,etco2:44,rr:14,temp:36.5,rhythm:'sinus',capno:'normal'},
+steps:[
+{p:'Van a empezar con el láser. ¿Qué ajustas?',src:'A cap. 16',opts:[
+{t:'FiO₂ por debajo de 0,4, sin óxido nitroso desde 3 min antes, jeringa de 50 ml de salina lista.',s:2,fb:'Las terapias «calientes» exigen FiO₂ menor de 0,4 y nada de óxido nitroso para reducir el riesgo de fuego en la vía aérea.'},
+{t:'FiO₂ 1,0 porque es un paciente con EPOC y poca reserva.',s:0,fb:'Una FiO₂ alta con láser favorece el fuego.'},
+{t:'Pasar a sevoflurano para una anestesia más estable.',s:0,fb:'Con broncoscopia y jet, los volátiles no llegan de forma constante: se prefiere TIVA.'}]},
+{p:'Ves una llama en la vía aérea.',ev:{spo2:88,hr:118,sys:162,dia:92},worse:{spo2:80},src:'A cap. 16',opts:[
+{t:'Anunciarlo, detener, retirar objetos inflamables (y el tubo si hay), cortar todos los gases y apagar con salina.',s:2,after:{spo2:90,hr:104},fb:'Esa es la secuencia. Después: ventilar con aire, seguir con TIVA y broncoscopia rígida para valorar la lesión y retirar restos.'},
+{t:'Subir el oxígeno al 100 % por la desaturación.',s:0,fb:'El oxígeno alimenta el fuego: primero se cortan los gases.'},
+{t:'Seguir ventilando con jet y aspirar.',s:0,fb:'Hay que detener el flujo de gases.'}]},
+{p:'Controlado el fuego, el desbridamiento sangra. SpO₂ 86 %.',ev:{spo2:86,hr:112},worse:{spo2:79},src:'A cap. 16',opts:[
+{t:'Girar al paciente hacia el lado que sangra, enclavar el broncoscopio en el segmento y dar 10–15 ml de salina helada (con o sin epinefrina).',s:2,after:{spo2:92,hr:98},fb:'Técnicas simples para el sangrado leve a moderado. El bloqueador, el tubo de doble luz o la intubación selectiva rara vez son necesarios.'},
+{t:'Poner al paciente sobre el lado sano.',s:0,fb:'Se gira hacia el lado que sangra para proteger el pulmón sano.'},
+{t:'Aspirar de forma continua hasta que deje de sangrar.',s:1,fb:'Aspirar no controla el sangrado y durante la hipoxia reduce el volumen corriente hasta un 75 %.'}]},
+{p:'Con la jet ventilación la presión cae a 72/40, la SpO₂ a 82 % y el hemitórax derecho no se expande.',ev:{sys:72,dia:40,spo2:82,hr:128},worse:{sys:58,dia:32,spo2:74},src:'A cap. 16',opts:[
+{t:'Sospechar neumotórax a tensión por barotrauma: descompresión con aguja.',s:2,after:{sys:118,dia:66,spo2:92,hr:104},fb:'El barotrauma es una complicación de la jet ventilación. El anestesiólogo debe saber hacer una descompresión con aguja.'},
+{t:'Subir la presión de impulso del jet.',s:0,fb:'Empeora el barotrauma.'},
+{t:'Esperar la radiografía antes de actuar.',s:0,fb:'Con inestabilidad, el neumotórax a tensión se trata sin esperar la imagen.'}]}]}
+];
+
+const QUIZ=[
+{q:'¿En qué zona de la RM conviene inducir y despertar a los pacientes?',a:['Zona II','Zona III','Zona IV','Zona I'],c:0,e:'La zona II (recepción y entrevista) está lejos de los riesgos del campo magnético. Fuente B cap. 16.'},
+{q:'Un paciente en el túnel de RM entra en fibrilación ventricular. ¿Qué haces?',a:['Sacarlo de la zona IV y desfibrilar fuera','Entrar el desfibrilador a la sala','Colocar parches dentro de la zona IV','Pedir un quench y desfibrilar dentro'],c:0,e:'No existe desfibrilador externo seguro para RM. Fuentes A cap. 19 y B cap. 16.'},
+{q:'¿Cuál es el riesgo principal de un «quench»?',a:['Hipoxia y asfixia por helio','Quemaduras por radiofrecuencia','Hipotermia del paciente','Artefactos en el ECG'],c:0,e:'El helio se expande 750:1; si escapa a la sala causa hipoxia. Fuente B cap. 16.'},
+{q:'Dexmedetomidina intranasal para RM en niños: ¿qué dosis fue más eficaz?',a:['4 µg/kg','1 µg/kg','2 µg/kg','0,5 µg/kg'],c:0,e:'4 µg/kg fue mejor que 3 µg/kg y requirió menos rescates. Fuente D Deen y cols.'},
+{q:'El gadolinio en un paciente con insuficiencia renal se asocia a:',a:['Fibrosis sistémica nefrogénica','Hipertermia maligna','Metahemoglobinemia','Hipotiroidismo'],c:0,e:'Se reduce la dosis y se considera diálisis después. Fuentes B cap. 16 y D.'},
+{q:'Meta de presión en el ictus antes, durante y después de la reperfusión:',a:['Menos de 185/110 mm Hg','Menos de 140/90 mm Hg','Sistólica mayor de 200','Sin meta definida'],c:0,e:'Fuentes A cap. 17 y B cap. 17.'},
+{q:'Embolización de MAV: ¿qué PaCO₂ se usa para reducir el flujo por la malformación?',a:['50–60 mm Hg','25–30 mm Hg','35–40 mm Hg','70–80 mm Hg'],c:0,e:'Hipoventilación leve con anestesia general y volátiles para bajar la presión. Fuente A cap. 17.'},
+{q:'¿Qué vasodilatador intraarterial aumenta la PIC con frecuencia, por lo que se recomienda monitorizarla?',a:['Papaverina','Milrinona','Fasudil','Colforsina'],c:0,e:'Fuente B cap. 17.'},
+{q:'Stent carotídeo: ¿qué ACT se busca tras la heparina?',a:['200–300 s','100–150 s','400–480 s','No se mide'],c:0,e:'Con protamina disponible por si hay hemorragia. Fuente A cap. 17.'},
+{q:'Reversión de dabigatrán:',a:['Idarucizumab o hemodiálisis','Vitamina K','Factor VIIa','Protamina'],c:0,e:'Fuente B cap. 17.'},
+{q:'Frecuencia de la estimulación ventricular rápida para valvuloplastia y despliegue en TAVI:',a:['160–200 lpm','80–100 lpm','100–120 lpm','250–300 lpm'],c:0,e:'Fuentes A cap. 10 y C Fiorilli y cols.'},
+{q:'En TAVI transfemoral, ¿qué es contraindicación absoluta de la sedación (MAC)?',a:['No poder estar acostado','FE menor de 40 %','Hipertensión pulmonar','Edad mayor de 85 años'],c:0,e:'Fuente C Fiorilli y cols.'},
+{q:'Complicación más común de la TAVI transfemoral:',a:['Lesión vascular femoral o ilíaca','Ruptura del anillo','Obstrucción coronaria','Embolización valvular'],c:0,e:'Por el tamaño del introductor y la aterosclerosis. Fuente A cap. 10.'},
+{q:'En estenosis aórtica, ¿por qué se prefiere la fenilefrina para subir la presión?',a:['Aumenta la poscarga y baja la FC por reflejo','Es inotrópica','Produce taquicardia','Dilata las coronarias'],c:0,e:'Fuente C Fiorilli y cols.'},
+{q:'Paros cardíacos en endoscopia: ¿qué porcentaje se relacionó con la vía aérea?',a:['72 %','20 %','45 %','95 %'],c:0,e:'El 90 % ocurrió con propofol. Fuentes B cap. 11 y D.'},
+{q:'En la escala para decidir intubación en endoscopia, ¿desde qué puntaje se considera asegurar la vía aérea?',a:['4 o más','2 o más','6 o más','8 o más'],c:0,e:'También con estómago lleno u obstrucción de salida gástrica. Fuente C.'},
+{q:'Laringoespasmo en CPRE: tratamiento farmacológico descrito.',a:['Propofol 30–50 mg y succinilcolina 10–20 mg','Atropina 1 mg','Midazolam 5 mg','Naloxona'],c:0,e:'Junto con detener el procedimiento, tracción mandibular y ventilación con bolsa. Fuente B cap. 9.'},
+{q:'Sospecha de embolia gaseosa en una necrosectomía. ¿Qué posición?',a:['Trendelenburg y decúbito lateral izquierdo','Anti-Trendelenburg','Prono','Decúbito lateral derecho'],c:0,e:'Más detener el procedimiento, oxígeno al 100 % y volumen. El diagnóstico es con ecocardiograma. Fuente B cap. 7.'},
+{q:'En POEM, un aumento brusco de la presión pico sugiere:',a:['Capnotórax','Enfisema subcutáneo','Broncoespasmo por propofol','Laringoespasmo'],c:0,e:'Un aumento brusco de EtCO₂ sugiere enfisema subcutáneo. Fuente B cap. 7.'},
+{q:'Dosis total máxima de lidocaína tópica en la vía aérea:',a:['8,2 mg/kg','3 mg/kg','12 mg/kg','15 mg/kg'],c:0,e:'La mayoría limita a 5–7 mg/kg. Fuentes A cap. 16 y C.'},
+{q:'Tubo endotraqueal para broncoscopia terapéutica o EBUS:',a:['Diámetro interno de 8–8,5 mm (o 2 mm mayor que el broncoscopio)','6,0 mm','7,0 mm','El más pequeño posible'],c:0,e:'Fuente A cap. 16.'},
+{q:'Perforación en colonoscopia:',a:['0,6–0,9 por 1000','1 por 100','5 por 1000','1 por 100 000'],c:0,e:'Más probable con sedación profunda. Fuente B cap. 8.'},
+{q:'Dosis de glucagón para relajar el tubo digestivo:',a:['0,2–0,5 mg IV','1–2 mg IV','5 mg IV','0,01 mg/kg'],c:0,e:'Precaución en diabetes e insulinoma. Fuente A cap. 14.'},
+{q:'Con propofol, el reflejo de deglución vuelve aproximadamente:',a:['15 min tras despertar','2 h tras despertar','Al instante','6 h tras despertar'],c:0,e:'Con midazolam queda deprimido unas 2 h. Fuente B cap. 8.'}
+];
+
+const $=s=>document.querySelector(s);
+const store={get(){try{return JSON.parse(localStorage.getItem('noraSim')||'{}')}catch(e){return {}}},set(o){try{localStorage.setItem('noraSim',JSON.stringify(o))}catch(e){}}};
+let best=store.get();
+let cur={},tgt={};
+let cs=null,si=0,log=[],timer=null,left=0,started=0;
+
+function caseList(){
+ $('#caseList').innerHTML=CASES.map(c=>`<button class="cc" data-id="${c.id}" aria-current="${cs&&cs.id===c.id}"><span class="tag ${c.lvl==='Avanzado'?'adv':''}">${c.lvl}</span> <small>${c.proc}</small><b>${c.title}</b><small>${best[c.id]!=null?'Mejor: '+best[c.id]+' %':'Sin intentar'}</small></button>`).join('');
+}
+$('#caseList').addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)openCase(b.dataset.id)});
+
+function openCase(id){
+ cs=CASES.find(c=>c.id===id);si=-1;log=[];stopTimer();
+ cur={...cs.v};tgt={...cs.v};started=Date.now();
+ caseList();
+ $('#panel').innerHTML=`<div class="pt"><div class="meta"><span class="tag ${cs.lvl==='Avanzado'?'adv':''}">${cs.lvl}</span>${cs.proc} · ${cs.steps.length} decisiones${cs.lvl==='Avanzado'?' · 30 s cada una':''}</div><h2>${cs.title}</h2><p>${cs.pt}</p></div><button class="go" id="begin">Comenzar el caso</button>`;
+ $('#begin').onclick=()=>next();
+}
+
+function next(){
+ si++;stopTimer();
+ if(si>=cs.steps.length)return debrief();
+ const st=cs.steps[si];
+ if(st.ev)Object.assign(tgt,st.ev);
+ $('#panel').innerHTML=`<div class="pt"><div class="meta"><span class="tag ${cs.lvl==='Avanzado'?'adv':''}">${cs.lvl}</span>Decisión ${si+1} de ${cs.steps.length}</div><h2>${cs.title}</h2></div>
+ ${cs.lvl==='Avanzado'?'<div class="timer" aria-hidden="true"><i id="tbar"></i></div>':''}
+ <div class="prompt">${st.p}</div>
+ <div class="opts" id="opts">${shuffle(st.opts.map((o,i)=>i)).map(i=>`<button class="opt" data-i="${i}">${st.opts[i].t}</button>`).join('')}</div>
+ <div id="fb"></div>`;
+ $('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)choose(+b.dataset.i)});
+ if(cs.lvl==='Avanzado')startTimer();
+}
+
+function startTimer(){
+ left=30;const bar=$('#tbar');
+ timer=setInterval(()=>{left--;if(bar)bar.style.width=(left/30*100)+'%';
+  if(left<=0){stopTimer();const st=cs.steps[si];st.late=true;Object.assign(tgt,st.worse||{spo2:Math.max(60,tgt.spo2-8)});
+   $('#fb').innerHTML='<div class="fb"><b class="s0">Se acabó el tiempo.</b> El paciente empeora. Decide ahora.</div>';}
+ },1000);
+}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+
+function choose(i){
+ stopTimer();
+ const st=cs.steps[si],o=st.opts[i];
+ const late=!!st.late;delete st.late;
+ const pts=Math.max(0,o.s-(late?1:0));
+ log.push({p:st.p,t:o.t,s:o.s,pts,fb:o.fb,src:st.src,late,best:st.opts.find(x=>x.s===2).t});
+ if(o.after)Object.assign(tgt,o.after);else if(o.s===0&&st.worse)Object.assign(tgt,st.worse);
+ document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const k=st.opts[+b.dataset.i].s;if(+b.dataset.i===i||k===2)b.classList.add('s'+k)});
+ const word=o.s===2?'Correcto.':o.s===1?'Parcial.':'Incorrecto.';
+ $('#fb').innerHTML=`<div class="fb"><b class="s${o.s}">${word}</b> ${o.fb}${late?' Respondiste fuera de tiempo (−1 punto).':''}<span class="src">Fuente: ${st.src}</span></div><div class="row" style="margin-top:10px"><button class="go" id="nx">${si+1<cs.steps.length?'Siguiente decisión':'Ver resultado'}</button></div>`;
+ $('#nx').onclick=next;$('#nx').focus();
+}
+
+function debrief(){
+ const max=cs.steps.length*2,got=log.reduce((a,b)=>a+b.pts,0),pct=Math.round(got/max*100);
+ if(best[cs.id]==null||pct>best[cs.id]){best[cs.id]=pct;store.set(best)}
+ caseList();
+ const n=CASES.findIndex(c=>c.id===cs.id),nx=CASES[(n+1)%CASES.length];
+ $('#panel').innerHTML=`<div class="pt"><div class="meta">${cs.proc} · ${cs.lvl}</div><h2>${cs.title}</h2><div class="score">${pct} %</div><p>${got} de ${max} puntos.${pct>=85?' Buen manejo.':pct>=60?' Revisa las decisiones marcadas.':' Repasa la sección de este procedimiento en el resumen.'}</p></div>
+ <ul class="deb">${log.map((l,k)=>`<li><b>${k+1}. ${l.p}</b><div class="you">Tu decisión: ${l.t}${l.late?' (fuera de tiempo)':''}</div><div class="fb" style="margin-top:6px"><b class="s${l.s}">${l.s===2?'Correcto':l.s===1?'Parcial':'Incorrecto'}.</b> ${l.s===2?'':'Lo indicado: '+l.best+' '}${l.fb}<span class="src">Fuente: ${l.src}</span></div></li>`).join('')}</ul>
+ <div class="row"><button class="go" id="again">Repetir</button><button class="go ghost" id="nextc">Siguiente caso: ${nx.title}</button></div>`;
+ $('#again').onclick=()=>openCase(cs.id);$('#nextc').onclick=()=>openCase(nx.id);
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* vitals drift */
+const KEYS=['hr','sys','dia','spo2','etco2','rr','temp'];
+setInterval(()=>{
+ for(const k of KEYS){const d=tgt[k]-cur[k];if(Math.abs(d)<.05)cur[k]=tgt[k];else cur[k]+=d*.12+Math.sign(d)*(k==='temp'?.01:.15)}
+ cur.rhythm=tgt.rhythm;cur.capno=tgt.capno;
+ if(cs)renderNums();
+},300);
+function setN(id,txt,al){const el=$(id);el.querySelector('strong').textContent=txt;el.classList.toggle('alarm',!!al)}
+function renderNums(){
+ const r=cur.rhythm,noPulse=r==='vf'||r==='asys';
+ setN('#nHR',noPulse?(r==='vf'?'FV':'0'):Math.round(cur.hr),noPulse||cur.hr<50||cur.hr>120);
+ setN('#nSp',noPulse?'--':Math.round(cur.spo2),cur.spo2<90||noPulse);
+ const s=Math.round(cur.sys),d=Math.round(cur.dia);
+ setN('#nBP',noPulse?'--/--':`${s}/${d}`,noPulse||s<90||s>180);
+ const co=cur.capno==='flat'?0:Math.round(cur.etco2);
+ setN('#nCO',`${co} · ${cur.capno==='flat'?0:Math.round(cur.rr)}`,co<10||co>55);
+ setN('#nT',cur.temp.toFixed(1),cur.temp<36||cur.temp>38);
+ $('#rhy').textContent={sinus:'Ritmo sinusal',st:'Sinusal con elevación del ST',vf:'Fibrilación ventricular',asys:'Asistolia'}[r]||'';
+ const t=Math.floor((Date.now()-started)/1000);$('#clock').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+}
+
+/* waveforms */
+const cv=$('#cv'),ctx=cv.getContext('2d');
+let Wd=0,Ht=0,dpr=1,x=0,last=[null,null,null],ph={e:0,p:0,c:0},gt=0;
+const ro=new ResizeObserver(()=>{dpr=window.devicePixelRatio||1;Wd=cv.clientWidth;Ht=cv.clientHeight;cv.width=Wd*dpr;cv.height=Ht*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,Wd,Ht);x=0;last=[null,null,null]});
+ro.observe(cv);
+const g=(p,m,s)=>Math.exp(-((p-m)**2)/(2*s*s));
+function ecg(){const r=cur.rhythm||'sinus';
+ if(r==='vf')return .45*Math.sin(gt*31)+.25*Math.sin(gt*53+1)+.1*Math.sin(gt*7);
+ if(r==='asys')return (Math.random()-.5)*.03;
+ const p=ph.e%1;let v=.12*g(p,.12,.03)-.14*g(p,.22,.008)+1*g(p,.25,.011)-.28*g(p,.28,.01)+.28*g(p,.45,.05);
+ if(r==='st')v+=.3*g(p,.36,.05);return v}
+function pleth(){const r=cur.rhythm;if(r==='vf'||r==='asys')return 0;const p=ph.e%1,a=cur.spo2<75?.35:cur.spo2<88?.65:1;return a*(g(p,.35,.08)+.35*g(p,.58,.07))}
+function capno(){if(cur.capno==='flat'||cur.rhythm==='asys')return 0;const p=ph.c%1,h=Math.min(1,cur.etco2/50);
+ if(p<.45)return 0;if(p<.52)return h*(p-.45)/.07*.92;if(p<.9)return h*(.92+.08*(p-.52)/.38);if(p<.95)return h*(1-(p-.9)/.05);return 0}
+const COLS=['#3ddc84','#3fd0ff','#ffd23f'];
+let lt=performance.now();
+function frame(now){
+ const dt=Math.min(.05,(now-lt)/1000);lt=now;
+ if(Wd>0&&cs){
+  const speed=Math.max(70,Wd/6);const n=Math.max(1,Math.round(speed*dt));const step=dt/n;
+  const band=Ht/3;
+  for(let k=0;k<n;k++){
+   gt+=step;const hr=(cur.rhythm==='vf'||cur.rhythm==='asys')?0:cur.hr;ph.e+=step*hr/60;ph.c+=step*Math.max(cur.rr,1)/60;
+   const vals=[ecg(),pleth(),capno()];
+   ctx.clearRect(x,0,14,Ht);
+   vals.forEach((v,i)=>{const base=band*i,y=i===0?base+band*.62-v*band*.5:base+band*.9-v*band*.65;
+    ctx.strokeStyle=COLS[i];ctx.lineWidth=2;ctx.beginPath();
+    if(last[i]!==null&&x>0){ctx.moveTo(x-1,last[i]);ctx.lineTo(x,y);ctx.stroke()}
+    last[i]=y});
+   x+=1;if(x>=Wd){x=0;last=[null,null,null]}
+  }
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* quiz */
+let qi=0,qs=0,qorder=[],qdone=false;
+function startQuiz(){qorder=shuffle(QUIZ.map((q,i)=>i));qi=0;qs=0;qdone=false;drawQ()}
+function drawQ(){
+ if(qi>=qorder.length){$('#quiz').innerHTML=`<div class="qcard"><h2>Repaso terminado</h2><div class="score">${qs}/${qorder.length}</div><p>${Math.round(qs/qorder.length*100)} % de aciertos.</p><button class="go" id="qr">Empezar de nuevo</button></div>`;$('#qr').onclick=startQuiz;return}
+ const q=QUIZ[qorder[qi]],ord=shuffle(q.a.map((a,i)=>i));qdone=false;
+ $('#quiz').innerHTML=`<div class="bar"><i style="width:${qi/qorder.length*100}%"></i></div><div class="qcard"><div class="meta">Pregunta ${qi+1} de ${qorder.length} · ${qs} aciertos</div><h2>${q.q}</h2><div class="opts" id="qo">${ord.map(i=>`<button class="opt" data-i="${i}">${q.a[i]}</button>`).join('')}</div><div id="qf"></div></div>`;
+ $('#qo').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||qdone)return;qdone=true;const i=+b.dataset.i,ok=i===q.c;if(ok)qs++;
+  document.querySelectorAll('#qo .opt').forEach(x=>{x.disabled=true;const k=+x.dataset.i;if(k===q.c)x.classList.add('s2');else if(k===i)x.classList.add('s0')});
+  $('#qf').innerHTML=`<div class="fb"><b class="${ok?'s2':'s0'}">${ok?'Correcto.':'Incorrecto.'}</b> ${q.e}</div><div class="row" style="margin-top:10px"><button class="go" id="qn">Siguiente</button></div>`;
+  $('#qn').onclick=()=>{qi++;drawQ()};$('#qn').focus()});
+}
+
+function view(v){const cases=v==='cases';$('#vCases').hidden=!cases;$('#vQuiz').hidden=cases;$('#tabCases').setAttribute('aria-selected',cases);$('#tabQuiz').setAttribute('aria-selected',!cases);if(!cases&&!qorder.length)startQuiz()}
+$('#tabCases').onclick=()=>view('cases');$('#tabQuiz').onclick=()=>view('quiz');
+
+caseList();openCase('rm1');renderNums();
+}
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+</body>
+</html>

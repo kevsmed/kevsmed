@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Antitrombóticos y anestesia regional · Anestesia Kevs</title>
+<meta name="author" content="Kevin Graciano · Anestesia Kevs">
+<meta name="description" content="Planeación de punción, catéter, retiro y reinicio de antitrombóticos en anestesia regional; manejo perioperatorio de anticoagulantes orales y antiagregantes.">
+<meta name="theme-color" content="#12304d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#ede3cf;--paper:#f8f1e2;--paper-2:#efe5d0;--line:#d6c6a4;--ink:#22190f;--muted:#5e5140;
+ --lapis:#1d4a73;--lapis-deep:#12304d;--gold:#b0812a;--gold-soft:#e7d3a3;--sang:#a3462c;--sage:#4f6b4a;
+ --ok:#2f6a3a;--ok-bg:#e3eedb;--warn:#8a5a00;--warn-bg:#f7e7c2;--stop:#9b2c1d;--stop-bg:#f6dcd3;--info:#1d4a73;--info-bg:#dfe7ef;
+ --f-hep:#2d6aa8;--f-doac:#c0552b;--f-ap:#a63c74;--f-otro:#6b7280;
+ --serif:"EB Garamond",Georgia,"Times New Roman",serif;--disp:Cinzel,Georgia,serif;
+ --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:12px;
+ color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#14110c;--paper:#1f1a13;--paper-2:#282117;--line:#3d3324;--ink:#efe6d3;--muted:#b6a789;
+ --lapis:#8db6dd;--lapis-deep:#0c2033;--gold:#d8ad5a;--gold-soft:#4a3a1c;--sang:#e08a6d;--sage:#9dbb94;
+ --ok:#93d3a0;--ok-bg:#1c3022;--warn:#f0c46b;--warn-bg:#3a2d12;--stop:#ff9e8c;--stop-bg:#3c1c16;--info:#9cc3ea;--info-bg:#18283a;
+ --f-hep:#6ea6e0;--f-doac:#e8875c;--f-ap:#df7fb0;--f-otro:#9aa1ad;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--serif);-webkit-text-size-adjust:100%}
+a{color:var(--lapis)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left)) 0 max(14px,env(safe-area-inset-right))}
+/* Cabecera */
+.hero{background:radial-gradient(120% 140% at 15% 0%,#2a5f8f 0%,#1d4a73 45%,#12304d 100%);color:#f4ead3;border-bottom:3px solid var(--gold)}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:16px}
+.hero h1{font:700 clamp(20px,3.2vw,30px)/1.15 var(--disp);letter-spacing:.04em;margin:0}
+.hero .kick{font:600 11px/1 var(--disp);letter-spacing:.28em;color:#e3c98e;margin-bottom:6px}
+.hero .sub{margin:6px 0 0;color:#dcd0b4;font-size:16px}
+.sello{display:grid;gap:4px;justify-items:end;text-align:right}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:#e3c98e;color:#3a2a08;padding:6px 10px;border-radius:999px}
+.firma{font:italic 16px/1.2 var(--serif);color:#f1e3c2}
+.firma b{font:600 13px/1 var(--disp);letter-spacing:.1em;font-style:normal}
+/* Pestañas */
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 6px 14px -12px rgba(0,0,0,.45)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:none;color:var(--muted);font:600 12.5px/1 var(--disp);letter-spacing:.08em;padding:15px 12px 12px;border-bottom:3px solid transparent;cursor:pointer;min-height:46px}
+.tab[aria-selected=true]{color:var(--lapis);border-bottom-color:var(--gold)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{padding:18px 0 56px}
+.panel{display:grid;gap:16px}
+.aviso{font-size:15px;color:var(--muted);border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:0}
+.aviso b{color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0;box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.card.deco{border-top:3px solid var(--gold)}
+h2{font:700 17px/1.25 var(--disp);letter-spacing:.05em;color:var(--lapis);margin:0}
+h3{font:600 19px/1.25 var(--serif);margin:0}
+p{margin:0}
+.lead{color:var(--muted);max-width:72ch}
+.note{font-size:14.5px;color:var(--muted)}
+.grid2{display:grid;gap:16px}
+@media (min-width:980px){.grid2{grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:start}}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.field{display:grid;gap:4px;min-width:0;align-content:start}
+.field.wide{grid-column:1/-1}
+label.l,.l{font:600 13px/1.2 var(--sans);color:var(--muted)}
+input,select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:16px/1.2 var(--sans)}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--lapis);margin:0;flex:none}
+.chk{display:flex;gap:9px;align-items:center;font-size:16px;cursor:pointer;min-height:36px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper-2)}
+.seg button{border:0;background:none;font:600 14px/1 var(--sans);color:var(--muted);padding:11px 13px;cursor:pointer;min-height:42px}
+.seg button[aria-pressed=true]{background:var(--lapis);color:#fff}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px/1 var(--sans);padding:11px 14px;border-radius:8px;cursor:pointer;min-height:42px}
+.btn.pri{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.btn.sm{min-height:34px;padding:7px 10px;font-size:13px}
+.btn.ghost{background:none;border-color:transparent;color:var(--lapis)}
+.btn.add{border-style:dashed;color:var(--lapis);width:100%}
+.dcr{font:14px/1.4 var(--sans);background:var(--paper-2);border-radius:8px;padding:9px 12px}
+.dcr b{font-size:17px}
+/* Fármacos */
+.drug{display:grid;gap:8px;padding:12px 0;border-top:1px dashed var(--line)}
+.drug:first-child{border-top:0;padding-top:0}
+.drug .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ago{display:flex;gap:6px;align-items:center;font:14px var(--sans);color:var(--muted)}
+.ago input{width:78px;text-align:right}
+/* Veredicto */
+.ver{border-radius:var(--r);padding:14px 16px;display:grid;gap:4px;border:1px solid var(--line);border-left:6px solid currentColor;position:sticky;top:52px;z-index:5;box-shadow:0 10px 22px -18px rgba(0,0,0,.6)}
+.ver .t{font:700 19px/1.2 var(--serif)}
+.ver .s{font:14px/1.35 var(--sans);opacity:.95}
+.v-ok{background:var(--ok-bg);color:var(--ok)}.v-warn{background:var(--warn-bg);color:var(--warn)}.v-stop{background:var(--stop-bg);color:var(--stop)}.v-info{background:var(--info-bg);color:var(--info)}
+.v-ok .s,.v-warn .s,.v-stop .s,.v-info .s{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.alert{border-radius:8px;padding:10px 12px;font-size:15.5px}
+.alert b{font-weight:600}
+/* Tarjeta de resultado */
+details.res{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);border-left:5px solid var(--fc,var(--line))}
+details.res>summary{list-style:none;cursor:pointer;padding:13px 14px;display:grid;gap:8px}
+details.res>summary::-webkit-details-marker{display:none}
+.rh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.fam{font:600 11.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--fc,var(--muted))}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:6px 14px}
+.k{font:600 12px/1.2 var(--sans);color:var(--muted)}
+.v{font:15px/1.3 var(--sans)}
+.more{font:600 13px var(--sans);color:var(--lapis)}
+details[open] .more .c,details:not([open]) .more .o{display:none}
+.det{padding:0 14px 14px;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+dl.rows{margin:0;display:grid;gap:9px}
+dl.rows>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px}
+@media (max-width:540px){dl.rows>div{grid-template-columns:1fr;gap:2px}}
+dt{font:600 13px/1.3 var(--sans);color:var(--muted)}
+dd{margin:0}
+.tm{font:600 14.5px var(--sans);font-variant-numeric:tabular-nums}
+.why{background:var(--paper-2);border-radius:8px;padding:10px 12px;display:grid;gap:6px;font-size:15.5px}
+.why .calc{font:13.5px/1.45 var(--sans);background:var(--paper);border-radius:6px;padding:7px 9px}
+ul.ls{margin:0;padding-left:20px;display:grid;gap:4px}
+/* Línea de tiempo */
+.tl{display:grid;gap:9px}
+.tl .ln{display:grid;gap:3px}
+.tl .nm{font:600 13px var(--sans)}
+.tl .tr{position:relative;height:14px;border-radius:7px;background:var(--paper-2);overflow:hidden}
+.tl .tr i{position:absolute;top:0;bottom:0}
+.tl .mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.tl .ax{position:relative;height:16px;font:11px var(--sans);color:var(--muted)}
+.tl .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font:12.5px var(--sans);color:var(--muted)}
+.leg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* Calendario perioperatorio */
+.cal{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;font:12px/1.2 var(--sans);text-align:center}
+.cal .d{border-radius:6px;padding:6px 2px;display:grid;gap:2px;min-height:62px;align-content:center}
+.cal .d b{font-size:13px}
+.cal .d small{font-size:10.5px;opacity:.85}
+.c-give{background:var(--ok-bg);color:var(--ok)}.c-hold{background:var(--stop-bg);color:var(--stop)}.c-br{background:var(--warn-bg);color:var(--warn)}.c-surg{background:var(--lapis);color:#fff}.c-opt{background:var(--info-bg);color:var(--info)}
+@media (max-width:620px){.cal{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.out{border-radius:9px;padding:12px 14px;display:grid;gap:6px}
+.out strong{font:600 18px/1.25 var(--serif)}
+/* Tablas */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%;font:14px/1.35 var(--sans);min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper-2);font-size:12.5px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+details.fold{background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+details.fold>summary{cursor:pointer;padding:13px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px;font:600 17px var(--serif)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font:18px var(--sans);color:var(--muted)}
+details.fold[open]>summary::after{content:"−"}
+details.fold>.fb{padding:0 16px 16px;display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:13.5px/1.2 var(--sans);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--paper)}
+.chip small{color:var(--muted)}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px}
+.steps li::marker{font:600 15px var(--disp);color:var(--gold)}
+.cite{font:600 12px var(--sans);text-decoration:none;vertical-align:super;line-height:0;padding:0 1px}
+ol.refs{margin:0;padding-left:26px;display:grid;gap:10px;font-size:15.5px;overflow-wrap:anywhere}
+ol.refs li:target{background:var(--gold-soft);border-radius:6px}
+.pkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.pkt span{background:var(--paper);border-radius:6px;padding:6px 8px;font:12.5px/1.3 var(--sans)}
+.pkt b{display:block;font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:16px 0 30px}
+footer .wrap{display:grid;gap:4px}
+@media (max-width:600px){body{font-size:16.5px}.ver{top:46px}.hero .sello{justify-items:start;text-align:left}}
+@media print{.tabs,.btn,.ver{position:static}.tabs{display:none}}
+</style>
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Barra de Anestesia Kevs -->
+<style>
+#kevs-bar{display:flex;align-items:center;gap:10px;margin:0;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));
+ background:linear-gradient(180deg,#245782,#12304d);border-bottom:2px solid #c99a3c;box-sizing:border-box;width:100%}
+#kevs-bar a{width:auto!important;max-width:100%;display:inline-flex;align-items:center;gap:8px;color:#f3e7cc;text-decoration:none;font:600 13px/1.2 Cinzel,Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
+#kevs-bar a:hover,#kevs-bar a:focus-visible{color:#ffffff;text-decoration:underline;text-underline-offset:3px}
+#kevs-bar a:focus-visible{outline:2px solid #e3c98e;outline-offset:3px}
+#kevs-bar svg{width:14px!important;height:14px!important;min-width:0!important;max-width:14px!important;flex:none!important;margin:0!important;display:block!important}
+#kevs-bar,#kevs-bar *{box-sizing:border-box}
+</style>
+<nav id="kevs-bar" aria-label="Sitio"><a href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H4m0 0 4-4M4 8l4 4"/></svg>Anestesia Kevs</a></nav>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <div class="kick">ANÆSTHESIA · DEORUM ARS</div>
+   <h1>Antitrombóticos y anestesia regional</h1>
+   <p class="sub">Punción, catéter, retiro y reinicio · anticoagulación oral perioperatoria · stents</p>
+  </div>
+  <div class="sello">
+   <span class="badge" title="Contenido en revisión">Versión preliminar 0.1 · sujeta a cambios</span>
+   <span class="firma"><b>KEVIN GRACIANO</b> · Anestesia Kevs</span>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones"><div class="wrap" role="tablist">
+ <button class="tab" role="tab" id="t-plan" aria-controls="p-plan" aria-selected="true">Planear</button>
+ <button class="tab" role="tab" id="t-cir" aria-controls="p-cir" aria-selected="false" tabindex="-1">Cirugía y ACO</button>
+ <button class="tab" role="tab" id="t-stent" aria-controls="p-stent" aria-selected="false" tabindex="-1">Stents</button>
+ <button class="tab" role="tab" id="t-blq" aria-controls="p-blq" aria-selected="false" tabindex="-1">Bloqueos</button>
+ <button class="tab" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1">Laboratorio</button>
+ <button class="tab" role="tab" id="t-hem" aria-controls="p-hem" aria-selected="false" tabindex="-1">Hematoma</button>
+ <button class="tab" role="tab" id="t-esp" aria-controls="p-esp" aria-selected="false" tabindex="-1">Especiales</button>
+ <button class="tab" role="tab" id="t-ref" aria-controls="p-ref" aria-selected="false" tabindex="-1">Fuentes</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- =============== PLANEAR =============== -->
+<section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
+ <p class="aviso"><b>Apoyo académico, versión en revisión.</b> No reemplaza el juicio clínico, la ficha técnica ni los protocolos de tu institución. No guarda datos del paciente.</p>
+ <div class="grid2">
+  <div class="panel">
+   <div class="card deco">
+    <h2>Procedimiento</h2>
+    <div class="seg" role="group" aria-label="Técnica" id="techSeg">
+     <button type="button" data-t="neuro" aria-pressed="true">Neuroeje</button>
+     <button type="button" data-t="deep" aria-pressed="false">Bloqueo profundo</button>
+     <button type="button" data-t="inter" aria-pressed="false">Intermedio</button>
+     <button type="button" data-t="sup" aria-pressed="false">Superficial</button>
+    </div>
+    <p class="note" id="techNote"></p>
+    <div class="row"><label class="chk"><input type="checkbox" id="cath" checked> Con catéter</label><label class="chk"><input type="checkbox" id="trauma"> Punción hemática o traumática</label></div>
+    <div class="fields">
+     <div class="field"><label class="l" for="punc">Punción prevista</label><input type="datetime-local" id="punc"></div>
+     <div class="field" id="remF"><label class="l" for="rem">Retiro del catéter (opcional)</label><input type="datetime-local" id="rem"></div>
+    </div>
+    <div class="row"><button class="btn sm" type="button" id="puncNow">Punción ahora</button></div>
+   </div>
+
+   <div class="card deco">
+    <h2>Antitrombóticos</h2>
+    <p class="note">Indica la última dosis (fecha y hora, o «hace … h»). Si aún no la sabes, la app te dice hasta cuándo puede darse.</p>
+    <div id="drugs"></div>
+    <button class="btn add" type="button" id="addDrug">+ Agregar fármaco</button>
+   </div>
+
+   <details class="card fold" id="patBox" open>
+    <summary>Paciente <span class="note" id="patSum" style="margin-left:auto;font:14px var(--sans)"></span></summary>
+    <div class="fb">
+     <div class="fields">
+      <div class="field"><label class="l" for="age">Edad (años)</label><input id="age" type="number" inputmode="numeric" min="12" max="110" value="70"></div>
+      <div class="field"><label class="l" for="wt">Peso (kg)</label><input id="wt" type="number" inputmode="decimal" value="75"></div>
+      <div class="field"><label class="l" for="sex">Sexo</label><select id="sex"><option value="m">Masculino</option><option value="f">Femenino</option></select></div>
+      <div class="field"><label class="l" for="cr">Creatinina</label><input id="cr" type="number" inputmode="decimal" step="0.01" value="1.0"></div>
+      <div class="field"><label class="l" for="crU">Unidad</label><select id="crU"><option value="mg">mg/dL</option><option value="um">µmol/L</option></select></div>
+      <div class="field"><label class="l" for="ht">Talla (cm, opcional)</label><input id="ht" type="number" inputmode="numeric" placeholder="cm"></div>
+      <div class="field wide"><label class="l" for="dcrM">o depuración medida (mL/min, reemplaza el cálculo)</label><input id="dcrM" type="number" inputmode="decimal" placeholder="opcional"></div>
+     </div>
+     <div class="dcr" id="dcrOut"></div>
+     <label class="chk"><input type="checkbox" id="preg"> Embarazo o puerperio</label>
+    </div>
+   </details>
+  </div>
+
+  <div class="panel" id="outCol">
+   <div class="ver v-info" id="ver" aria-live="polite"><span class="t">Calculando…</span></div>
+   <div id="alerts" class="panel" style="gap:8px"></div>
+   <div class="card" id="tlCard">
+    <div class="row" style="justify-content:space-between"><h2>Plan en el tiempo</h2><button class="btn sm" type="button" id="copy">Copiar resumen</button></div>
+    <div class="tl" id="tl"></div>
+    <div class="leg"><span><i style="background:var(--stop)"></i>Esperar</span><span><i style="background:var(--gold)"></i>Mínimo cumplido</span><span><i style="background:var(--ok)"></i>Intervalo cumplido</span><span><i style="background:var(--lapis);opacity:.5"></i>Reinicio permitido</span><span><i style="background:var(--ink);width:2px"></i>Punción</span></div>
+    <p class="note" id="copySt" role="status"></p>
+   </div>
+   <div id="res" class="panel" style="gap:10px"></div>
+   <p class="note">Intervalos de ASRA 5.ª ed. (2025)<a class="cite" href="#r1">[1]</a>; obstetricia según SOAP<a class="cite" href="#r5">[5]</a>; comparación con AHA/ACC 2026<a class="cite" href="#r2">[2]</a> y ESC 2022<a class="cite" href="#r3">[3]</a>.</p>
+  </div>
+ </div>
+</section>
+
+<!-- =============== CIRUGÍA Y ACO =============== -->
+<section class="panel" id="p-cir" role="tabpanel" aria-labelledby="t-cir" hidden>
+ <div class="card deco">
+  <h2>Anticoagulación oral crónica y cirugía programada</h2>
+  <p class="lead">Calendario de suspensión y reinicio según el riesgo hemorrágico de la cirugía y el riesgo trombótico del paciente (AHA/ACC 2026, tablas 13 y 14<a class="cite" href="#r2">[2]</a>), con los intervalos en horas de ESC 2022<a class="cite" href="#r3">[3]</a> y, si habrá neuroeje, los de ASRA<a class="cite" href="#r1">[1]</a>.</p>
+  <div class="fields">
+   <div class="field"><label class="l" for="cDrug">Anticoagulante</label><select id="cDrug"><option value="xa">Apixabán, rivaroxabán o edoxabán</option><option value="dabi">Dabigatrán</option><option value="warf">Warfarina (AVK)</option></select></div>
+   <div class="field"><label class="l" for="cDcr">Depuración de creatinina (mL/min)</label><input id="cDcr" type="number" inputmode="decimal"></div>
+   <div class="field"><label class="l" for="cBleed">Riesgo hemorrágico de la cirugía</label><select id="cBleed"><option value="min">Mínimo (catarata, dental o piel menor)</option><option value="low">Bajo/moderado (&lt;2 % a 30 días)</option><option value="high" selected>Alto (≥2 % a 30 días)</option></select></div>
+   <div class="field"><label class="l" for="cThr">Riesgo trombótico</label><select id="cThr"><option value="low">Bajo</option><option value="mod" selected>Moderado</option><option value="high">Alto</option></select></div>
+   <div class="field"><label class="l" for="cDate">Día y hora de la cirugía</label><input id="cDate" type="datetime-local"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="cNeuro" checked> Se planea neuroeje o bloqueo profundo</label>
+  <details class="fold"><summary>¿Cómo clasifico el riesgo trombótico?</summary><div class="fb">
+   <div class="tw"><table><thead><tr><th>Riesgo</th><th>TEV</th><th>Fibrilación auricular</th><th>Válvula mecánica y otros</th></tr></thead><tbody>
+    <tr><td><b>Bajo</b></td><td>TEV hace &gt;12 meses</td><td>CHA₂DS₂-VASc 1–4 sin ACV previo</td><td>Aórtica bivalva sin factores de riesgo de ACV</td></tr>
+    <tr><td><b>Moderado</b></td><td>TEV hace 3–12 meses; TEV recurrente; cáncer activo; trombofilia no grave</td><td>CHA₂DS₂-VASc 5–6</td><td>Aórtica bivalva con factores de riesgo de ACV</td></tr>
+    <tr><td><b>Alto</b></td><td>TEV hace &lt;3 meses; trombofilia grave; antifosfolípidos; cáncer de alto riesgo</td><td>CHA₂DS₂-VASc ≥7, ACV/AIT &lt;3 meses, valvulopatía reumática</td><td>Mitral mecánica; jaula-bola o disco; cualquier válvula mecánica con ACV/AIT &lt;3 meses; trombo de VI &lt;3 meses</td></tr>
+   </tbody></table></div>
+   <p class="note">Adaptado de AHA/ACC 2026, tabla 14<a class="cite" href="#r2">[2]</a>.</p>
+  </div></details>
+ </div>
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><h2>Calendario</h2><span class="note">Día 0 = cirugía</span></div>
+  <div class="cal" id="cal"></div>
+  <div class="leg"><span><i style="background:var(--ok-bg);border:1px solid var(--ok)"></i>Tomar</span><span><i style="background:var(--stop-bg);border:1px solid var(--stop)"></i>Suspender</span><span><i style="background:var(--warn-bg);border:1px solid var(--warn)"></i>Puente con heparina</span><span><i style="background:var(--info-bg);border:1px solid var(--info)"></i>Reinicio o puente según equipo</span></div>
+  <div id="cOut"></div>
+ </div>
+ <details class="fold"><summary>Puntos clave de las guías</summary><div class="fb"><ul class="ls">
+  <li>Cirugía de riesgo hemorrágico mínimo: operar sin suspender el anticoagulante; con ACOD, en el valle (12–24 h tras la última toma) (ESC I)<a class="cite" href="#r3">[3]</a>.</li>
+  <li>El puente con heparina no se recomienda de rutina: aumenta el sangrado sin reducir la tromboembolia (AHA/ACC 3: daño; ESC III)<a class="cite" href="#r2">[2]</a><a class="cite" href="#r3">[3]</a>. Se reserva para AVK con riesgo trombótico alto, p. ej., válvula mitral mecánica (AHA/ACC 2a).</li>
+  <li>Con ACOD nunca se hace puente previo: la suspensión por horas basta (PAUSE)<a class="cite" href="#r2">[2]</a>.</li>
+  <li>Procedimientos de riesgo muy alto como el neuroeje exigen interrupción completa: ≥3 días para anti-Xa y ≥4 días para dabigatrán (5–6 si DCr &lt;50) según AHA/ACC; «hasta 5 vidas medias» y reinicio a las 24 h según ESC (IIa)<a class="cite" href="#r2">[2]</a><a class="cite" href="#r3">[3]</a>.</li>
+  <li>Reinicio: 6–8 h tras hemostasia rápida y completa; si el riesgo de sangrado es alto, dosis plena a las 48–72 h con profilaxis mientras tanto (ESC)<a class="cite" href="#r3">[3]</a>. AHA/ACC: reiniciar cuando haya hemostasia (2a).</li>
+  <li>Cirugía urgente con ACOD: suspender de inmediato, pedir pruebas específicas y preferir anestesia general sobre la espinal (ESC)<a class="cite" href="#r3">[3]</a>.</li>
+  <li>Con ACOD y stent reciente, si se suspende el anticoagulante, sustituir con aspirina hasta reiniciarlo (AHA/ACC 1)<a class="cite" href="#r2">[2]</a>.</li>
+ </ul></div></details>
+</section>
+
+<!-- =============== STENTS =============== -->
+<section class="panel" id="p-stent" role="tabpanel" aria-labelledby="t-stent" hidden>
+ <div class="card deco">
+  <h2>Stent coronario y momento de la cirugía</h2>
+  <p class="lead">Cuánto esperar tras una intervención coronaria percutánea (ICP) antes de una cirugía no cardíaca que obligue a suspender ≥1 antiagregante (AHA/ACC 2026, sección 7.5<a class="cite" href="#r2">[2]</a>).</p>
+  <div class="fields">
+   <div class="field wide"><label class="l" for="sType">Tipo de ICP</label><select id="sType"><option value="bal">Angioplastia con balón, sin stent</option><option value="bms">Stent convencional (BMS)</option><option value="desacs" selected>Stent farmacoactivo por síndrome coronario agudo</option><option value="desccd">Stent farmacoactivo por enfermedad coronaria crónica</option></select></div>
+   <div class="field"><label class="l" for="sPci">Fecha de la ICP</label><input id="sPci" type="date"></div>
+   <div class="field"><label class="l" for="sSurg">Fecha de la cirugía</label><input id="sSurg" type="date"></div>
+   <div class="field"><label class="l" for="sUrg">Cirugía</label><select id="sUrg"><option value="el">Electiva</option><option value="ts">Con tiempo limitado (p. ej., cáncer)</option></select></div>
+  </div>
+  <div id="sOut"></div>
+ </div>
+ <div class="card">
+  <h2>Recuperación de la función plaquetaria</h2>
+  <div class="tw"><table><thead><tr><th>Fármaco</th><th>AHA/ACC 2026 (cirugía)</th><th>ASRA 2025 (neuroeje)</th><th>Reinicio con catéter</th></tr></thead><tbody>
+   <tr><td>Aspirina</td><td>4 días; mantener 75–100 mg si hay ICP previa</td><td>Sin intervalo</td><td>Sin restricción</td></tr>
+   <tr><td>Clopidogrel</td><td>5–7 días</td><td>5–7 días</td><td>Puede mantenerse 1–2 días sin carga</td></tr>
+   <tr><td>Prasugrel</td><td>7–10 días</td><td>7–10 días</td><td>Retirar antes de reiniciar</td></tr>
+   <tr><td>Ticagrelor</td><td>3–5 días</td><td>5 días</td><td>Retirar antes de reiniciar</td></tr>
+  </tbody></table></div>
+  <p class="note">AHA/ACC tabla 12<a class="cite" href="#r2">[2]</a>; ASRA<a class="cite" href="#r1">[1]</a>. ESC: en neurocirugía intracraneal o espinal y cirugía vitreorretiniana, suspender la aspirina ≥7 días (I)<a class="cite" href="#r3">[3]</a>.</p>
+ </div>
+ <details class="fold"><summary>Recomendaciones de AHA/ACC 2026</summary><div class="fb"><ul class="ls">
+  <li>Decisión multidisciplinaria y compartida (paciente, cirujano, anestesiólogo, cardiólogo) (1).</li>
+  <li>Balón sin stent: diferir la cirugía electiva ≥14 días (1).</li>
+  <li>ICP con stent ≤30 días: la cirugía electiva que suspenda un antiagregante es potencialmente dañina (3: daño).</li>
+  <li>Stent farmacoactivo por SCA: idealmente ≥12 meses (1). Por enfermedad coronaria crónica: ≥6 meses (2a). Tiempo limitado: ≥3 meses si diferir es peor que el riesgo de MACE (2b).</li>
+  <li>Si la cirugía no puede esperar (&lt;30 días de BMS o &lt;3 meses de DES), mantener la doble antiagregación salvo que el sangrado pese más (1).</li>
+  <li>Con ICP previa, mantener la aspirina si es posible (1). Puente IV (cangrelor) en alto riesgo trombótico: puede considerarse (2b).</li>
+  <li>Sin ICP previa, no iniciar aspirina de rutina (3: sin beneficio).</li>
+ </ul><p class="note">Para el neuroeje la aspirina sola no restringe (ASRA)<a class="cite" href="#r1">[1]</a>, pero un P2Y12 sí: si el cardiólogo no permite suspenderlo, considera técnicas superficiales o anestesia general.</p></div></details>
+</section>
+
+<!-- =============== BLOQUEOS =============== -->
+<section class="panel" id="p-blq" role="tabpanel" aria-labelledby="t-blq" hidden>
+ <div class="card deco">
+  <h2>Riesgo hemorrágico por tipo de bloqueo</h2>
+  <p class="lead">Lo que decide es si el sitio es profundo y no compresible, y qué tan grave sería un sangrado allí. Los bloqueos profundos siguen las reglas del neuroeje (ASRA)<a class="cite" href="#r1">[1]</a>; los superficiales pueden hacerse con antitrombóticos (ESAIC/ESRA)<a class="cite" href="#r4">[4]</a>. La clasificación base es la de AAGBI/OAA/RA-UK<a class="cite" href="#r9">[9]</a>; los marcados como «propuesto» no figuran en ella.</p>
+  <div class="field"><label class="l" for="bq">Buscar bloqueo</label><input id="bq" type="search" placeholder="p. ej., erector, TAP, poplíteo"></div>
+ </div>
+ <div id="bList" class="panel"></div>
+</section>
+
+<!-- =============== LABORATORIO =============== -->
+<section class="panel" id="p-lab" role="tabpanel" aria-labelledby="t-lab" hidden>
+ <div class="card deco">
+  <h2>Qué medir y cómo revertir</h2>
+  <div class="tw"><table><thead><tr><th>Fármaco</th><th>Prueba útil</th><th>Nivel aceptable</th><th>Reversión</th></tr></thead><tbody>
+   <tr><td>Warfarina</td><td>INR</td><td>Normal para puncionar; &lt;1,5 para retirar catéter</td><td>Vitamina K; CCP de 4 factores; plasma</td></tr>
+   <tr><td>HNF</td><td>TTPa; anti-Xa</td><td>TTPa normal</td><td>Protamina 1 mg por cada 100 UI</td></tr>
+   <tr><td>HBPM</td><td>Anti-Xa (heparina)</td><td>≤0,1 UI/mL (consenso)</td><td>Protamina: parcial para el anti-Xa</td></tr>
+   <tr><td>Fondaparinux</td><td>Anti-Xa calibrado para fondaparinux</td><td>≤0,1 UI/mL</td><td>Sin antídoto; la protamina no sirve</td></tr>
+   <tr><td>Apixabán, rivaroxabán, edoxabán</td><td>Anti-Xa calibrado para el fármaco</td><td>&lt;30 ng/mL</td><td>Andexanet alfa; CCP de 4 factores</td></tr>
+   <tr><td>Dabigatrán</td><td>Tiempo de trombina (normal descarta efecto); TT diluido o ecarina</td><td>&lt;30 ng/mL</td><td>Idarucizumab 5 g; CCP; hemodiálisis</td></tr>
+  </tbody></table></div>
+  <p class="note">TP y TTPa no sirven para descartar efecto de un ACOD. AHA/ACC 2026 tabla 15<a class="cite" href="#r2">[2]</a>; ASRA<a class="cite" href="#r1">[1]</a>. ASRA desaconseja revertir un anticoagulante solo para hacer un bloqueo electivo.</p>
+ </div>
+ <div class="card">
+  <h2>Vida media y eliminación de los anticoagulantes orales</h2>
+  <div class="tw"><table><thead><tr><th></th><th>Warfarina</th><th>Apixabán</th><th>Rivaroxabán</th><th>Edoxabán</th><th>Dabigatrán</th></tr></thead><tbody>
+   <tr><td>Diana</td><td>Factores K (II, VII, IX, X)</td><td>Xa</td><td>Xa</td><td>Xa</td><td>Trombina (IIa)</td></tr>
+   <tr><td>Pico</td><td>2–6 h</td><td>3–4 h</td><td>2–4 h</td><td>1–2 h</td><td>1,25–3 h</td></tr>
+   <tr><td>Vida media</td><td>36–48 h</td><td>9–14 h</td><td>6–9 h (11–13 h en ancianos)</td><td>10–14 h</td><td>12–15 h</td></tr>
+   <tr><td>Eliminación renal</td><td>0 %</td><td>27 %</td><td>33 %</td><td>37–59 %</td><td>85 %</td></tr>
+   <tr><td>Interacciones</td><td>CYP, P-gp</td><td>CYP3A4, P-gp</td><td>CYP3A4, P-gp</td><td>P-gp</td><td>P-gp</td></tr>
+  </tbody></table></div>
+  <p class="note">AHA/ACC 2026 tabla 15<a class="cite" href="#r2">[2]</a>. Con amiodarona, verapamilo o diltiazem los niveles preoperatorios de ACOD pueden quedar más altos (ESC)<a class="cite" href="#r3">[3]</a>.</p>
+ </div>
+ <div class="card">
+  <h2>Pruebas viscoelásticas (TEG y ROTEM)</h2>
+  <div class="tw"><table><thead><tr><th>Fase</th><th>TEG</th><th>ROTEM</th><th>Depende sobre todo de</th><th>Si está alterada</th></tr></thead><tbody>
+   <tr><td>Inicio del coágulo</td><td>R</td><td>CT</td><td>Factores de coagulación</td><td>Prolongado: déficit de factores o heparina. Muy corto: CID temprana</td></tr>
+   <tr><td>Formación</td><td>K, ángulo α</td><td>CFT, ángulo α</td><td>Fibrinógeno y, en parte, plaquetas</td><td>Lenta: hipofibrinogenemia o trombocitopenia</td></tr>
+   <tr><td>Firmeza máxima</td><td>MA</td><td>MCF</td><td>Número y función plaquetaria; fibrina</td><td>Baja: plaquetas o fibrinógeno insuficientes</td></tr>
+   <tr><td>Lisis</td><td>LY30</td><td>LI30</td><td>Fibrinólisis</td><td>Acelerada: hiperfibrinólisis</td></tr>
+  </tbody></table></div>
+  <p class="note">ATOTW 460<a class="cite" href="#r8">[8]</a>. Dan resultados en ~10 min y valoran plaquetas y fibrinólisis, que las pruebas convencionales no miden. En la gestante a término la curva normal es procoagulante: un trazado «normal» de no gestante puede indicar coagulopatía en desarrollo. Para decidir el neuroeje la evidencia es insuficiente (SOAP)<a class="cite" href="#r6">[6]</a>.</p>
+ </div>
+</section>
+
+<!-- =============== HEMATOMA =============== -->
+<section class="panel" id="p-hem" role="tabpanel" aria-labelledby="t-hem" hidden>
+ <div class="card deco">
+  <h2>Hematoma espinal o epidural</h2>
+  <p class="lead">Raro pero catastrófico: comprime la médula y deja déficit permanente si no se reconoce y evacúa pronto<a class="cite" href="#r7">[7]</a>.</p>
+  <div class="pkt">
+   <span><b>0,07 / 10 000</b>todas las técnicas neuroaxiales (auditoría NHS, 707 455)</span>
+   <span><b>0,5 / 10 000</b>epidurales perioperatorias (los 5 casos de la auditoría)</span>
+   <span><b>&lt;0,06 / 10 000</b>tras anestesia espinal en series previas</span>
+  </div>
+  <p class="note">Miller, cap. 45<a class="cite" href="#r7">[7]</a>.</p>
+ </div>
+ <div class="card">
+  <h2>Revisión neurológica</h2>
+  <p class="note">Marca lo que encuentres. Úsala en cada control mientras haya catéter y tras retirarlo.</p>
+  <div class="panel" style="gap:4px" id="hChecks">
+   <label class="chk"><input type="checkbox" data-h="red"> Dolor de espalda intenso o radicular, nuevo</label>
+   <label class="chk"><input type="checkbox" data-h="red"> Debilidad motora nueva o que progresa</label>
+   <label class="chk"><input type="checkbox" data-h="red"> Bloqueo que dura más de lo esperado para la técnica o no regresa al parar la infusión</label>
+   <label class="chk"><input type="checkbox" data-h="red"> Disfunción vesical o intestinal nueva</label>
+   <label class="chk"><input type="checkbox" data-h="red"> Déficit sensitivo que asciende o se extiende</label>
+   <label class="chk"><input type="checkbox" data-h="risk"> Recibe anticoagulante o antiagregante (o se reinició hace poco)</label>
+   <label class="chk"><input type="checkbox" data-h="risk"> Punción difícil o hemática</label>
+  </div>
+  <div id="hOut"></div>
+ </div>
+ <div class="card">
+  <h2>Qué hacer ante la sospecha</h2>
+  <ol class="steps">
+   <li><b>Suspender la infusión epidural</b> y reevaluar pronto: un bloqueo por anestésico local debe empezar a regresar.</li>
+   <li><b>Resonancia magnética urgente</b> (tomografía si no hay acceso inmediato) <a class="cite" href="#r7">[7]</a>.</li>
+   <li><b>Neurocirugía de inmediato:</b> la recuperación es mucho mejor cuando la descompresión se hace en las primeras 8 h desde los síntomas<a class="cite" href="#r1">[1]</a>.</li>
+   <li><b>Corregir la coagulación</b> con el antídoto o el hemoderivado que corresponda (pestaña Laboratorio).</li>
+   <li><b>No retirar el catéter</b> sin revisar la coagulación; el retiro también puede causar sangrado.</li>
+   <li><b>Documentar</b> horas de dosis, punción, retiro y de cada control neurológico.</li>
+  </ol>
+ </div>
+ <div class="card">
+  <h2>Factores de riesgo</h2>
+  <ul class="ls">
+   <li>Paciente: edad avanzada, sexo femenino, alteraciones de la columna, insuficiencia renal, coagulopatía o trombocitopenia<a class="cite" href="#r7">[7]</a><a class="cite" href="#r1">[1]</a>.</li>
+   <li>Técnica: inserción difícil o traumática de aguja o catéter; epidural más que espinal; catéter permanente y su retiro<a class="cite" href="#r7">[7]</a>.</li>
+   <li>Fármacos: anticoagulación en el momento de la punción o del retiro, combinaciones de antitrombóticos, reinicio precoz.</li>
+  </ul>
+  <p class="note">Para poder vigilar la función motora, usa durante la analgesia epidural concentraciones bajas de anestésico local.</p>
+ </div>
+</section>
+
+<!-- =============== ESPECIALES =============== -->
+<section class="panel" id="p-esp" role="tabpanel" aria-labelledby="t-esp" hidden>
+ <div class="card deco">
+  <h2>Embarazo: plaquetas</h2>
+  <div class="fields">
+   <div class="field"><label class="l" for="pc">Plaquetas (×10³/µL)</label><input id="pc" type="number" inputmode="numeric" value="85"></div>
+   <div class="field"><label class="l" for="pe">Causa</label><select id="pe"><option value="k">Conocida y estable (gestacional, PTI, preeclampsia sin HELLP)</option><option value="u">Desconocida o recuento que cae</option></select></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="pb"> Sangrado o sospecha de CID</label>
+  <div id="pOut"></div>
+  <p class="note">SOAP 2021<a class="cite" href="#r6">[6]</a>. En HELLP, tener un recuento de las 6 h previas a la punción o el retiro.</p>
+ </div>
+ <div class="card">
+  <h2>Embarazo: heparinas</h2>
+  <div class="tw"><table><thead><tr><th>Régimen</th><th>Antes del neuroeje</th><th>Reinicio tras punción</th><th>Tras retirar catéter</th></tr></thead><tbody>
+   <tr><td>HNF SC ≤5000 UI c/8–12 h</td><td>4–6 h o coagulación normal</td><td>≥1 h</td><td>≥1 h</td></tr>
+   <tr><td>HNF SC 7500–10 000 UI c/12 h</td><td>12 h y TTPa normal</td><td>≥1 h</td><td>≥1 h</td></tr>
+   <tr><td>HNF SC &gt;10 000 UI/dosis</td><td>24 h y TTPa normal</td><td>≥1 h</td><td>≥1 h</td></tr>
+   <tr><td>HBPM profiláctica</td><td>12 h</td><td>≥12 h</td><td>≥4 h</td></tr>
+   <tr><td>HBPM intermedia</td><td>Sin datos entre 12 y 24 h</td><td>—</td><td>≥4 h</td></tr>
+   <tr><td>HBPM terapéutica</td><td>24 h</td><td>≥24 h</td><td>≥4 h</td></tr>
+  </tbody></table></div>
+  <p class="note">SOAP 2018<a class="cite" href="#r5">[5]</a>. En urgencia, si la anestesia general es más riesgosa (vía aérea difícil, comorbilidad), puede ser razonable proceder con HNF a dosis baja o intermedia sin esperar. Considerar pasar a HNF a las 36 semanas.</p>
+ </div>
+ <div class="card">
+  <h2>Coagulopatías hereditarias</h2>
+  <p>En hemofilia, enfermedad de von Willebrand o PTI conocidas, las complicaciones hemorrágicas son poco frecuentes cuando el factor VIII, el factor de von Willebrand y la actividad del cofactor de ristocetina superan 0,5 UI/mL, o las plaquetas superan 50 000/µL antes del bloqueo. Los umbrales seguros siguen sin definirse<a class="cite" href="#r7">[7]</a>. Coordina con hematología.</p>
+ </div>
+ <div class="card">
+  <h2>Insuficiencia renal</h2>
+  <ul class="ls">
+   <li>Dabigatrán (85 % renal) es el más afectado: con DCr &lt;30 mL/min no puncionar salvo nivel &lt;30 ng/mL (ASRA)<a class="cite" href="#r1">[1]</a>.</li>
+   <li>HBPM con DCr &lt;30: la vida media puede llegar a 16 h; ESAIC/ESRA duplica el intervalo y ASRA sugiere medir anti-Xa<a class="cite" href="#r1">[1]</a><a class="cite" href="#r4">[4]</a>.</li>
+   <li>Fondaparinux con DCr &lt;30: vida media ~72 h; evitar el neuroeje<a class="cite" href="#r1">[1]</a>.</li>
+   <li>Usa depuración de creatinina (Cockcroft-Gault, mL/min), no la TFG estimada en mL/min/1,73 m².</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h2>Cirugía urgente con anticoagulante</h2>
+  <ul class="ls">
+   <li>Suspender el ACOD de inmediato; pedir TP, TTPa, fibrinógeno, plaquetas y, si hay, anti-Xa específico o TT diluido (ESC)<a class="cite" href="#r3">[3]</a>.</li>
+   <li>Preferir anestesia general sobre la espinal para reducir el riesgo de hematoma (ESC)<a class="cite" href="#r3">[3]</a>.</li>
+   <li>Revertir solo si hay sangrado relevante o la cirugía no puede esperar: idarucizumab para dabigatrán; andexanet o CCP para anti-Xa (ESC IIa).</li>
+   <li>Si la última toma fue hace &gt;24 h (más con DCr &lt;50), el efecto residual suele ser bajo: confirmar con laboratorio.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- =============== FUENTES =============== -->
+<section class="panel" id="p-ref" role="tabpanel" aria-labelledby="t-ref" hidden>
+ <div class="card deco">
+  <h2>Autoría y estado</h2>
+  <p><b>Kevin Graciano</b> · Residente de Anestesiología, UPB · <i>Anestesia Kevs</i>.</p>
+  <p class="lead">Versión preliminar 0.1 (diciembre de 2026), sujeta a cambios y revisión docente. Herramienta académica: no es un dispositivo médico. Los intervalos suponen la farmacocinética de poblaciones de referencia y no contemplan todas las interacciones.</p>
+  <p class="note">Idea de partida: la aplicación «Anestesia regional y anticoagulación» de CGVV (Anestesia UPB). Esta versión es un desarrollo propio que añade la planeación hacia atrás desde la hora de la punción, el calendario perioperatorio de AHA/ACC 2026 y ESC 2022, stents, pruebas viscoelásticas y el protocolo de hematoma.</p>
+ </div>
+ <div class="card">
+  <h2>Referencias</h2>
+  <ol class="refs">
+   <li id="r1">Kopp SL, Vandermeulen E, McBane RD, Perlas A, Leffert L, Horlocker T. Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy: American Society of Regional Anesthesia and Pain Medicine evidence-based guidelines (fifth edition). Reg Anesth Pain Med. 2025. doi:<a href="https://doi.org/10.1136/rapm-2024-105766" target="_blank" rel="noopener">10.1136/rapm-2024-105766</a></li>
+   <li id="r2">Thompson A, Fleischmann KE, Smilowitz NR, et al. 2026 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM guideline for perioperative cardiovascular management for noncardiac surgery. Circulation. 2026;154:e413–e504. doi:<a href="https://doi.org/10.1161/CIR.0000000000001472" target="_blank" rel="noopener">10.1161/CIR.0000000000001472</a></li>
+   <li id="r3">Halvorsen S, Mehilli J, Cassese S, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. Eur Heart J. 2022;43:3826–3924. doi:<a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">10.1093/eurheartj/ehac270</a></li>
+   <li id="r4">Kietaibl S, Ferrandis R, Godier A, et al. Regional anaesthesia in patients on antithrombotic drugs: joint ESAIC/ESRA guidelines. Eur J Anaesthesiol. 2022;39(2):100–32. doi:<a href="https://doi.org/10.1097/EJA.0000000000001600" target="_blank" rel="noopener">10.1097/EJA.0000000000001600</a></li>
+   <li id="r5">Leffert L, Butwick A, Carvalho B, et al. The Society for Obstetric Anesthesia and Perinatology consensus statement on the anesthetic management of pregnant and postpartum women receiving thromboprophylaxis or higher dose anticoagulants. Anesth Analg. 2018;126(3):928–44. doi:<a href="https://doi.org/10.1213/ANE.0000000000002530" target="_blank" rel="noopener">10.1213/ANE.0000000000002530</a></li>
+   <li id="r6">Bauer ME, Arendt K, Beilin Y, et al. The Society for Obstetric Anesthesia and Perinatology interdisciplinary consensus statement on neuraxial procedures in obstetric patients with thrombocytopenia. Anesth Analg. 2021;132(6):1531–44. doi:<a href="https://doi.org/10.1213/ANE.0000000000005355" target="_blank" rel="noopener">10.1213/ANE.0000000000005355</a></li>
+   <li id="r7">Brull R, Macfarlane AJR, Chan VWS. Anestesia intradural, epidural y caudal. En: Gropper MA, ed. Miller. Anestesia. 9.ª ed. Barcelona: Elsevier; 2021. cap. 45.</li>
+   <li id="r8">Weston Smith N, Pritchett C. Point-of-care coagulation testing: viscoelastic haemostatic assays. Anaesthesia Tutorial of the Week 460. WFSA; 2021.</li>
+   <li id="r9">Harrop-Griffiths W, Cook T, Gill H, et al. Regional anaesthesia and patients with abnormalities of coagulation. Anaesthesia. 2013;68:966–72. doi:<a href="https://doi.org/10.1111/anae.12359" target="_blank" rel="noopener">10.1111/anae.12359</a></li>
+  </ol>
+ </div>
+ <details class="fold"><summary>Criterios propios de esta versión</summary><div class="fb"><ul class="ls">
+  <li>«Anciano» para fondaparinux y rivaroxabán: ≥65 años (las guías no lo definen).</li>
+  <li>HBPM intermedia (categoría SOAP): se usan 24 h como límite conservador y no se mantiene catéter.</li>
+  <li>HNF SC fuera del embarazo: primera dosis ≥1 h tras la punción única.</li>
+  <li>Obesidad (peso &gt;120 % del ideal, con talla): Cockcroft-Gault también con peso ajustado y se usa el menor valor.</li>
+  <li>El porcentaje residual del fármaco es una estimación docente (cinética de primer orden con la vida media más larga del rango); manda el intervalo de la guía.</li>
+  <li>Calendario de ACO: transcribe la tabla 13 de AHA/ACC 2026. Con neuroeje, la última toma se calcula en horas con el intervalo más largo entre ASRA y AHA/ACC.</li>
+ </ul></div></details>
+</section>
+
+</div></main>
+<footer><div class="wrap"><span>Kevin Graciano · Anestesia Kevs · Versión preliminar 0.1, sujeta a cambios.</span><span>Uso académico. Verifica siempre con la guía original y el protocolo de tu institución.</span></div></footer>
+
+<script>
+(function(){
+"use strict";
+const VER="0.1",AUTOR="Kevin Graciano · Anestesia Kevs";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const H=36e5,D=24*H;
+const pad=n=>String(n).padStart(2,"0");
+const toIn=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const toDay=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=v=>{if(!v)return null;const d=new Date(v);return isNaN(d)?null:d;};
+const FMT=new Intl.DateTimeFormat("es-CO",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+const FMTD=new Intl.DateTimeFormat("es-CO",{weekday:"short",day:"numeric",month:"short"});
+const fmt=d=>FMT.format(d),fmtD=d=>FMTD.format(d);
+const nf=new Intl.NumberFormat("es-CO",{maximumFractionDigits:1});const n1=x=>nf.format(x);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REFN={1:"r1",2:"r2",3:"r3",4:"r4",5:"r5",6:"r6",7:"r7",8:"r8",9:"r9"};
+const rich=s=>esc(s).replace(/\[(\d)\]/g,(m,n)=>`<a class="cite" href="#${REFN[n]}">[${n}]</a>`);
+const plain=s=>String(s).replace(/\s*\[\d\]/g,"");
+function dur(h){h=Math.max(0,h);const m=Math.round(h*60),d=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;return d?`${d} d ${hh} h`:hh?`${hh} h ${mm} min`:`${mm} min`;}
+const left=(h,t)=>100*Math.pow(.5,h/t);
+
+/* ===== Fármacos (intervalos ASRA 5.ª ed. [1]; obstetricia SOAP [5]) ===== */
+const FAM={hep:["Heparina","var(--f-hep)"],doac:["ACOD","var(--f-doac)"],ap:["Antiagregante","var(--f-ap)"],otro:["Otro","var(--f-otro)"]};
+const old=c=>c.age!=null&&c.age>=65;
+const lowCr=(c,x)=>c.crcl!=null&&c.crcl<x;
+const DOAC_LAB=c=>lowCr(c,30)?" Con DCr <30 mL/min, ESAIC/ESRA pide confirmar con laboratorio [4].":"";
+const DRUGS=[
+ {id:"hnfp",g:"hep",n:"HNF SC profiláctica",d:"5000 UI c/8–12 h (≤15 000 UI/día)",ac:1,hep:1,
+  pre:c=>({h:4,hx:6,lab:"o coagulación normal",t:"4–6 h tras la última dosis, o coagulación normal."}),
+  cath:["si","Compatible con catéter."],rem:c=>({h:4,hx:6,t:"Retirar 4–6 h después de la última dosis."}),
+  post:c=>({p:1,r:c.preg?1:0,t:c.preg?"SOAP: ≥1 h tras la punción y tras el retiro [5].":"Tras el retiro puede darse de inmediato; tras punción única, ≥1 h [1]."}),
+  pk:{t:1.5,txt:"Efecto de 4–6 h; ~15 % prolonga el TTPa."}},
+ {id:"hnfi",g:"hep",n:"HNF SC intermedia",d:"7500–10 000 UI c/12 h (≤20 000 UI/día)",ac:1,hep:1,
+  pre:c=>({h:12,lab:"y TTPa normal",t:"≥12 h y TTPa normal."}),
+  cath:["cond","Seguridad no establecida: decisión individual con vigilancia neurológica."],rem:c=>({h:12,lab:"y TTPa normal",t:"Mismo intervalo que para la punción."}),
+  post:c=>({p:1,r:1,t:"≥1 h tras la punción y tras el retiro."})},
+ {id:"hnfa",g:"hep",n:"HNF SC alta",d:">10 000 UI por dosis o >20 000 UI/día",ac:1,hep:1,
+  pre:c=>({h:24,lab:"y TTPa normal",t:"≥24 h y TTPa normal."}),
+  cath:["cond","Seguridad no establecida: decisión individual con vigilancia neurológica."],rem:c=>({h:24,lab:"y TTPa normal",t:"Mismo intervalo que para la punción."}),
+  post:c=>({p:1,r:1,t:"≥1 h tras la punción y tras el retiro."})},
+ {id:"hnfiv",g:"hep",n:"HNF IV",d:"Infusión o bolo intraoperatorio",ac:1,hep:1,
+  pre:c=>({h:4,hx:6,lab:"y coagulación normal",t:"Suspender la infusión 4–6 h y confirmar coagulación normal."}),
+  cath:["cond","Aceptable con heparinización intraoperatoria; no con anticoagulación plena de circulación extracorpórea."],rem:c=>({h:4,hx:6,lab:"y coagulación normal",t:"Retirar 4–6 h tras suspender, con coagulación normal."}),
+  post:c=>({p:1,r:1,t:"Heparina IV ≥1 h tras la punción y ≥1 h tras el retiro."}),
+  pk:{t:1.5,txt:"Vida media de 30–150 min según la dosis."}},
+ {id:"hbpm1",g:"hep",n:"HBPM profiláctica, 1 vez al día",d:"Enoxaparina 40 mg/día · dalteparina 5000 UI/día",ac:1,hep:1,lm:1,
+  pre:c=>{const r={h:12,lab:"o anti-Xa ≤0,1 UI/mL",t:"≥12 h tras la última dosis."};if(lowCr(c,30)){r.hx=24;r.t+=" DCr <30: ESAIC/ESRA duplica el intervalo [4]; ASRA sugiere anti-Xa.";}return r;},
+  cath:["si","Sin otros antitrombóticos; la 2.ª dosis ≥24 h después de la 1.ª."],rem:c=>({h:12,t:"Retirar ≥12 h tras la última dosis."}),
+  post:c=>({p:12,r:4,t:"Primera dosis ≥12 h tras la punción y ≥4 h tras el retiro."}),tr:24,
+  pk:{t:5,tr:16,txt:"Vida media ~5 h (hasta 16 h con insuficiencia renal grave); pico anti-Xa a las 3–5 h."}},
+ {id:"hbpm2",g:"hep",n:"HBPM profiláctica, c/12 h",d:"Enoxaparina 30 mg c/12 h",ac:1,hep:1,lm:1,
+  pre:c=>{const r={h:12,lab:"o anti-Xa ≤0,1 UI/mL",t:"≥12 h tras la última dosis."};if(lowCr(c,30)){r.hx=24;r.t+=" DCr <30: ESAIC/ESRA duplica el intervalo [4].";}return r;},
+  cath:["no","Retirar el catéter antes de la primera dosis."],rem:c=>({h:12,t:"Si se dio con catéter, retirarlo ≥12 h después."}),
+  post:c=>({p:12,r:4,t:"Primera dosis ≥12 h tras la punción (idealmente al día siguiente) y ≥4 h tras el retiro."}),tr:24,
+  pk:{t:5,tr:16,txt:"Vida media ~5 h (hasta 16 h con insuficiencia renal grave)."}},
+ {id:"hbpmi",g:"hep",n:"HBPM intermedia",d:"Entre profiláctica y terapéutica (p. ej., enoxaparina 40 mg c/12 h o 60 mg/día)",ac:1,hep:1,lm:1,
+  pre:c=>({h:12,hx:24,lab:"",t:"Datos insuficientes entre 12 y 24 h (SOAP) [5]; 24 h es el límite conservador."}),
+  cath:["no","No mantener."],rem:c=>({h:12,hx:24,t:"Mismo intervalo que para la punción."}),
+  post:c=>({p:24,r:4,t:"24 h tras la punción y ≥4 h tras el retiro."}),tr:24,pk:{t:5,tr:16,txt:"Vida media ~5 h."}},
+ {id:"hbpmt",g:"hep",n:"HBPM terapéutica",d:"Enoxaparina 1 mg/kg c/12 h o 1,5 mg/kg/día · dalteparina 120 UI/kg c/12 h",ac:1,hep:1,lm:1,
+  pre:c=>{const r={h:24,lab:"",t:"≥24 h tras la última dosis; si es menos (>75 años, DCr ≤30), considerar anti-Xa."};if(lowCr(c,30)){r.hx=48;r.t+=" ESAIC/ESRA duplica el intervalo con DCr <30 [4].";}return r;},
+  cath:["no","Retirar ≥4 h antes de la primera dosis."],rem:c=>({h:24,t:"Si se dio con catéter, mismo intervalo que para la punción."}),
+  post:c=>({p:24,r:4,t:"≥24 h tras la punción y ≥4 h tras el retiro; 48–72 h si la cirugía es de alto riesgo hemorrágico."}),tr:24,
+  pk:{t:5,tr:16,txt:"Vida media ~5 h; con dosis terapéutica, a las 24 h hasta 60 % tiene anti-Xa mayor al esperado."}},
+ {id:"apixp",g:"doac",n:"Apixabán profiláctico",d:"2,5 mg c/12 h (artroplastia; prevención secundaria de TEV)",ac:1,doac:1,
+  pre:c=>({h:36,lab:"o apixabán <30 ng/mL",t:"≥36 h."+DOAC_LAB(c)}),cath:["no","No mantener."],rem:c=>({h:36,lab:"o nivel aceptable",t:"Si se dio con catéter, retirar a las 36 h o con nivel aceptable."}),
+  post:c=>({p:6,r:6,t:"≥6 h tras la punción o el retiro."}),tr:48,pk:{t:14,txt:"Vida media 9–14 h; 27 % renal."}},
+ {id:"apixt",g:"doac",n:"Apixabán terapéutico",d:"5 mg c/12 h, 2,5 mg c/12 h en FA con dosis reducida, 10 mg c/12 h al iniciar TEV",ac:1,doac:1,
+  pre:c=>({h:72,lab:"o apixabán <30 ng/mL",t:"≥72 h."+DOAC_LAB(c)}),cath:["no","No mantener."],rem:c=>({h:72,lab:"o nivel aceptable",t:"Si se dio con catéter, retirar a las 72 h o con nivel aceptable."}),
+  post:c=>({p:24,r:24,t:"≥24 h tras la punción o el retiro."}),tr:48,pk:{t:14,txt:"Vida media 9–14 h; 27 % renal."},
+  cmp:"AHA/ACC 2026: interrupción completa ≥3 días para el neuroeje [2]. ESC 2022: hasta 5 vidas medias (≈3 días) y reinicio a las 24 h [3]."},
+ {id:"rivap",g:"doac",n:"Rivaroxabán profiláctico",d:"10 mg/día; 2,5 mg c/12 h con aspirina",ac:1,doac:1,
+  pre:c=>{const h=lowCr(c,30)?30:24;return {h,lab:"o rivaroxabán <30 ng/mL",t:`≥${h} h${h===30?" (DCr <30)":""}.`+DOAC_LAB(c)};},cath:["no","No mantener."],
+  rem:c=>({h:lowCr(c,30)?30:24,lab:"o nivel aceptable",t:"Si se dio con catéter, mismo intervalo o nivel aceptable."}),
+  post:c=>({p:6,r:6,t:"≥6 h tras la punción o el retiro."}),tr:24,pk:{t:9,to:13,txt:"Vida media 6–9 h (11–13 h en ancianos); 33 % renal."}},
+ {id:"rivat",g:"doac",n:"Rivaroxabán terapéutico",d:"20 mg/día; 15 mg/día en FA con DCr 15–50; 15 mg c/12 h al iniciar TEV",ac:1,doac:1,
+  pre:c=>({h:72,lab:"o rivaroxabán <30 ng/mL",t:"≥72 h."+DOAC_LAB(c)}),cath:["no","No mantener."],rem:c=>({h:72,lab:"o nivel aceptable",t:"Si se dio con catéter, retirar a las 72 h o con nivel aceptable."}),
+  post:c=>({p:24,r:24,t:"≥24 h tras la punción o el retiro."}),tr:24,pk:{t:9,to:13,txt:"Vida media 6–9 h (11–13 h en ancianos); 33 % renal."},
+  cmp:"AHA/ACC 2026: ≥3 días [2]. ESC 2022: hasta 5 vidas medias y reinicio a las 24 h [3]."},
+ {id:"edox",g:"doac",n:"Edoxabán",d:"60 mg/día; 30 mg/día con DCr 15–50, ≤60 kg o inhibidores de P-gp",ac:1,doac:1,
+  pre:c=>({h:72,lab:"o edoxabán <30 ng/mL",t:"≥72 h."+DOAC_LAB(c)}),cath:["no","No mantener."],rem:c=>({h:72,lab:"o nivel aceptable",t:"Si se dio con catéter, retirar a las 72 h o con nivel aceptable."}),
+  post:c=>({p:24,r:24,t:"≥24 h tras la punción o el retiro."}),pk:{t:14,txt:"Vida media 10–14 h; 37–59 % renal."},
+  cmp:"AHA/ACC 2026: ≥3 días [2]. ESC 2022: hasta 5 vidas medias [3]."},
+ {id:"dabip",g:"doac",n:"Dabigatrán profiláctico",d:"220 mg/día tras artroplastia de cadera",ac:1,doac:1,cr:1,
+  pre:c=>lowCr(c,30)?{avoid:1,lab:"salvo nivel <30 ng/mL",t:"DCr <30: no puncionar salvo dabigatrán <30 ng/mL."}:{h:48,lab:"o dabigatrán <30 ng/mL",t:"≥48 h."},
+  cath:["no","No mantener."],rem:c=>({h:48,lab:"o nivel aceptable",t:"Si se dio con catéter, retirar a las 48 h o con nivel aceptable."}),
+  post:c=>({p:6,r:6,t:"≥6 h tras la punción o el retiro."}),pk:{t:15,txt:"Vida media 12–15 h; 85 % renal (hasta 27 h con DCr 15–29)."}},
+ {id:"dabit",g:"doac",n:"Dabigatrán terapéutico",d:"150 mg c/12 h; 75–110 mg c/12 h en FA con dosis reducida",ac:1,doac:1,cr:1,
+  pre:c=>{if(c.crcl==null)return {h:72,hx:120,lab:"o dabigatrán <30 ng/mL",t:"72 h si DCr ≥50; 120 h si 30–49; <30 no puncionar. Ingresa la creatinina."};
+   if(c.crcl<30)return {avoid:1,lab:"salvo nivel <30 ng/mL",t:"DCr <30: no puncionar salvo dabigatrán <30 ng/mL."};
+   return c.crcl<50?{h:120,lab:"o dabigatrán <30 ng/mL",t:"DCr 30–49: ≥120 h."}:{h:72,lab:"o dabigatrán <30 ng/mL",t:"DCr ≥50: ≥72 h."};},
+  cath:["no","No mantener."],rem:c=>({h:lowCr(c,50)?120:72,lab:"o nivel aceptable",t:"Si se dio con catéter, mismo intervalo o nivel aceptable."}),
+  post:c=>({p:24,r:24,t:"≥24 h tras la punción o el retiro."}),pk:{t:15,txt:"Vida media 12–15 h; 85 % renal."},
+  cmp:"AHA/ACC 2026: ≥4 días, 5–6 si DCr <50 [2]. ESC 2022: 4–5 días [3]."},
+ {id:"fondap",g:"otro",n:"Fondaparinux profiláctico",d:"2,5 mg/día",ac:1,cr:1,
+  pre:c=>{const lab="o anti-Xa calibrado ≤0,1 UI/mL";if(lowCr(c,30))return {avoid:1,lab:"",t:"DCr <30: evitar (vida media ~72 h)."};
+   if(lowCr(c,51))return {h:58,lab,t:"DCr 30–50: ≥58 h."};if(c.age==null)return {h:36,hx:42,lab,t:"36 h (joven) a 42 h (anciano)."};
+   return old(c)?{h:42,lab,t:"Anciano: ≥42 h."}:{h:36,lab,t:"≥36 h."};},
+  cath:["no","Retirar ≥6 h antes de la primera dosis."],rem:c=>({h:null,t:"Si se dio con catéter, retirar tras el intervalo previo o con anti-Xa calibrado ≤0,1."}),
+  post:c=>({p:6,r:6,t:"Primera dosis ≥6 h tras el retiro."}),pk:{t:17,txt:"Vida media 17 h (21 h anciano; 29 h con DCr 30–50; 72 h con <30)."}},
+ {id:"fondat",g:"otro",n:"Fondaparinux terapéutico",d:"5–10 mg/día según peso",ac:1,cr:1,
+  pre:c=>{const lab="o anti-Xa calibrado ≤0,1 UI/mL";if(lowCr(c,51))return {avoid:1,lab:"salvo anti-Xa calibrado ≤0,1",t:"DCr ≤50: evitar; ASRA solo da intervalo con función renal normal."};
+   if(c.age==null)return {h:70,hx:105,lab,t:"70 h (joven) a 105 h (anciano)."};return old(c)?{h:105,lab,t:"Anciano: ≥105 h."}:{h:70,lab,t:"≥70 h."};},
+  cath:["no","Retirar ≥6 h antes de la primera dosis."],rem:c=>({h:null,t:""}),post:c=>({p:6,r:6,t:"Primera dosis ≥6 h tras el retiro."}),pk:{t:21,txt:"Vida media 17–21 h."}},
+ {id:"warf",g:"otro",n:"Warfarina",d:"Dosis ajustada por INR",ac:1,
+  pre:c=>({h:120,lab:"y INR normal",t:"Suspender 5 días y confirmar INR normal."}),
+  cath:["cond","Retirar con INR <1,5; con INR 1,5–3 retirar con precaución; >3, suspender o reducir la warfarina."],rem:c=>({h:null,t:"Tras el retiro, vigilancia neurológica ≥48 h."}),
+  post:c=>({p:0,r:null,t:"Puede iniciarse con el catéter colocado, con INR diario; retirarlo idealmente en las primeras 24 h."}),pk:{txt:"Vida media 36–48 h y efecto de ~5 días más allá del INR: los factores II y X (vida media 25–80 h) son los últimos en recuperarse; el INR normal lo confirma."},
+  cmp:"AHA/ACC 2026: suspender del día −5 al 0; puente solo con riesgo trombótico alto [2]."},
+ {id:"idt",g:"otro",n:"Inhibidores de trombina IV",d:"Argatrobán, bivalirudina, desirudina",ac:1,
+  pre:c=>({avoid:1,lab:"",t:"No realizar técnicas neuroaxiales."}),cath:["no",""],rem:c=>({h:null,t:""}),post:c=>({p:null,r:null,t:"Sin recomendación."})},
+ {id:"tromb",g:"otro",n:"Trombolíticos",d:"Alteplasa, tenecteplasa",ac:1,
+  pre:c=>({h:48,lab:"y coagulación normal con fibrinógeno",t:"≥48 h y coagulación normal, incluido el fibrinógeno."}),
+  cath:["no","Si los recibe con catéter: vigilancia neurológica c/2 h por ≥48 h; fibrinógeno para decidir el retiro."],rem:c=>({h:null,t:""}),
+  post:c=>({p:null,r:null,t:"Evitar trombolíticos 10 días tras punción de un vaso no compresible."})},
+ {id:"aas",g:"ap",n:"Aspirina o AINE",d:"Cualquier dosis",ap:1,asa:1,
+  pre:c=>({h:0,t:"Sin intervalo para neuroeje ni bloqueos profundos."}),cath:["si","Sin restricción."],rem:c=>({h:0,t:""}),post:c=>({p:0,r:0,t:"Sin restricción."})},
+ {id:"clopi",g:"ap",n:"Clopidogrel",d:"75 mg/día",ap:1,p2y:1,
+  pre:c=>({h:120,hx:168,lab:"",t:"5–7 días."}),cath:["cond","Puede mantenerse 1–2 días si se reinicia sin dosis de carga."],rem:c=>({h:null,t:""}),
+  post:c=>({p:0,r:0,t:"Reinicio inmediato sin carga; con carga, 6 h tras el retiro."}),
+  rec:[[3,50],[5,75],[6,90]]},
+ {id:"prasu",g:"ap",n:"Prasugrel",d:"10 mg/día",ap:1,p2y:1,pre:c=>({h:168,hx:240,lab:"",t:"7–10 días."}),cath:["no","No mantener (inicio rápido)."],rem:c=>({h:null,t:"Retirar antes de reiniciar."}),
+  post:c=>({p:0,r:0,t:"Reinicio inmediato sin carga; con carga, 6 h tras el retiro."}),rec:[[6,50],[7,75],[9,90]]},
+ {id:"tica",g:"ap",n:"Ticagrelor",d:"90 mg c/12 h",ap:1,p2y:1,pre:c=>({h:120,lab:"",t:"5 días."}),cath:["no","No mantener (inicio rápido)."],rem:c=>({h:null,t:"Retirar antes de reiniciar."}),
+  post:c=>({p:0,r:0,t:"Reinicio inmediato sin carga; con carga, 6 h tras el retiro."})},
+ {id:"cilo",g:"ap",n:"Cilostazol",d:"100 mg c/12 h",ap:1,pre:c=>({h:48,lab:"",t:"2 días."}),cath:["no","No mantener."],rem:c=>({h:null,t:""}),post:c=>({p:null,r:6,t:"6 h tras retirar el catéter."})},
+ {id:"cang",g:"ap",n:"Cangrelor",d:"Infusión IV",ap:1,pre:c=>({h:3,lab:"",t:"≥3 h."}),cath:["no","No mantener."],rem:c=>({h:null,t:""}),post:c=>({p:null,r:8,t:"8 h tras retirar el catéter."})},
+ {id:"gpa",g:"ap",n:"Abciximab",d:"Inhibidor GP IIb/IIIa",ap:1,pre:c=>({h:24,hx:48,lab:"y función plaquetaria recuperada",t:"24–48 h."}),cath:["no","Contraindicado ≤4 semanas tras cirugía."],rem:c=>({h:null,t:""}),post:c=>({p:null,r:null,t:"Contraindicado en las 4 semanas posteriores a la cirugía."})},
+ {id:"gpe",g:"ap",n:"Eptifibatida o tirofibán",d:"Inhibidor GP IIb/IIIa",ap:1,pre:c=>({h:4,hx:8,lab:"y función plaquetaria recuperada",t:"4–8 h."}),cath:["no","Contraindicado ≤4 semanas tras cirugía."],rem:c=>({h:null,t:""}),post:c=>({p:null,r:null,t:"Contraindicado en las 4 semanas posteriores a la cirugía."})},
+ {id:"herb",g:"otro",n:"Plantas (ajo, ginkgo, ginseng)",d:"Suplementos",pre:c=>({h:0,t:"No exige suspenderlas."}),cath:["si","Sin restricción."],rem:c=>({h:0,t:""}),post:c=>({p:0,r:0,t:"Sin restricción."})}
+];
+const BY=Object.fromEntries(DRUGS.map(d=>[d.id,d]));
+const GROUPS=[["Heparinas",["hnfp","hnfi","hnfa","hnfiv","hbpm1","hbpm2","hbpmi","hbpmt"]],["Anticoagulantes orales directos",["apixp","apixt","rivap","rivat","edox","dabip","dabit"]],["Otros anticoagulantes",["fondap","fondat","warf","idt","tromb"]],["Antiagregantes",["aas","clopi","prasu","tica","cilo","cang","gpa","gpe"]],["Otros",["herb"]]];
+
+/* ===== Estado ===== */
+const st={tech:"neuro",drugs:[],u:0,open:new Set()};
+const TECHN={neuro:"Neuroeje: espinal, epidural o combinada.",deep:"Profundo o no compresible (paravertebral, plexo lumbar, infraclavicular…): mismas reglas que el neuroeje [1].",inter:"Intermedio (interescalénico, axilar, femoral, poplíteo, ESP…): decisión individual; se muestran los intervalos del neuroeje como referencia [1].",sup:"Superficial o de plano fascial (TAP, fascia ilíaca, canal aductor, distales): pueden hacerse con antitrombóticos [4]."};
+function num(id){const v=$(id).value;if(v==="")return null;const n=parseFloat(v.replace(",","."));return isFinite(n)?n:null;}
+const cg=(a,w,cr,sx)=>(140-a)*w/(72*cr)*(sx==="f"?.85:1);
+function ctx(){
+ const age=num("#age"),wt=num("#wt"),ht=num("#ht"),sx=$("#sex").value,dm=num("#dcrM");let cr=num("#cr");if(cr!=null&&$("#crU").value==="um")cr/=88.4;
+ let crcl=null,src="",extra="";
+ if(dm!=null&&dm>0){crcl=dm;src="depuración medida";}
+ else if(age!=null&&wt!=null&&cr>0){crcl=cg(age,wt,cr,sx);src="Cockcroft-Gault, peso real";
+  if(ht>=100){const ibw=(sx==="f"?45.5:50)+.91*(ht-152.4);if(ibw>0&&wt>1.2*ibw){const a=cg(age,ibw+.4*(wt-ibw),cr,sx);if(a<crcl){extra=`Con peso real: ${Math.round(crcl)} mL/min; se usa el menor.`;crcl=a;src="Cockcroft-Gault, peso ajustado";}}}}
+ const bad=crcl!=null&&(crcl<=0||crcl>250);
+ return {age,wt,crcl:bad?null:crcl,src,extra,bad,preg:$("#preg").checked,trauma:$("#trauma").checked,cath:$("#cath").checked&&st.tech!=="sup"};
+}
+
+/* ===== Lista de fármacos ===== */
+function opts(sel){return `<option value="">Elegir…</option>`+GROUPS.map(([g,ids])=>`<optgroup label="${esc(g)}">${ids.map(i=>`<option value="${i}"${i===sel?" selected":""}>${esc(BY[i].n)}</option>`).join("")}</optgroup>`).join("");}
+const agoOf=v=>{const d=parse(v);if(!d)return "";const h=(Date.now()-d)/H;return h<0?"":String(Math.round(h*2)/2);};
+function renderDrugs(focus){
+ const box=$("#drugs");
+ box.innerHTML=st.drugs.length?st.drugs.map((x,i)=>`<div class="drug" data-u="${x.u}">
+  <div class="hd"><label class="l" for="ds${x.u}">Fármaco ${i+1}</label><button class="btn ghost sm" type="button" data-a="del">Quitar</button></div>
+  <select id="ds${x.u}" data-k="id">${opts(x.id)}</select>
+  ${x.id?`<p class="note">${esc(BY[x.id].d)}</p>`:""}
+  <div class="fields"><div class="field"><label class="l" for="dl${x.u}">Última dosis</label><input id="dl${x.u}" type="datetime-local" data-k="last" value="${esc(x.last)}"></div>
+  <div class="field"><span class="l">o hace</span><div class="ago"><input type="number" min="0" step="0.5" inputmode="decimal" data-k="ago" value="${agoOf(x.last)}" placeholder="—" aria-label="Horas desde la última dosis"> h <button class="btn sm" type="button" data-a="now">Ahora</button></div></div></div>
+ </div>`).join(""):`<p class="note">Sin fármacos. Agrega al menos uno.</p>`;
+ if(focus){const f=$("#ds"+focus);if(f)f.focus();}
+}
+$("#drugs").addEventListener("input",e=>{const row=e.target.closest(".drug");if(!row)return;const x=st.drugs.find(y=>y.u==row.dataset.u);const k=e.target.dataset.k;if(!x||!k)return;
+ if(k==="ago"){const h=parseFloat(e.target.value.replace(",","."));if(isFinite(h)&&h>=0){const d=new Date(Date.now()-h*H);d.setSeconds(0,0);x.last=toIn(d);row.querySelector("[data-k=last]").value=x.last;}update();return;}
+ x[k]=e.target.value;if(k==="last"){row.querySelector("[data-k=ago]").value=agoOf(x.last);}
+ if(k==="id"){renderDrugs(x.u);}update();});
+$("#drugs").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const row=b.closest(".drug");const i=st.drugs.findIndex(y=>y.u==row.dataset.u);if(i<0)return;
+ if(b.dataset.a==="del"){st.drugs.splice(i,1);renderDrugs();}else{const d=new Date();d.setSeconds(0,0);st.drugs[i].last=toIn(d);renderDrugs();}update();});
+$("#addDrug").addEventListener("click",()=>{st.drugs.push({u:++st.u,id:"",last:""});renderDrugs(st.u);update();});
+
+/* ===== Cálculo ===== */
+const RANK={ok:0,range:1,pend:2,wait:3,stop:4};
+function evalDrug(x,c,T){
+ const d=BY[x.id];if(!d)return null;const p=d.pre(c),last=parse(x.last);
+ const r={u:x.u,d,p,last,st:"ok",msg:"",e:null,cons:null,el:null,latest:null,latestC:null};
+ if(p.avoid){r.st="stop";r.msg="No recomendado";return r;}
+ const mn=p.h||0,mx=p.hx!=null?p.hx:mn;
+ if(!mn){r.msg="Sin intervalo";return r;}
+ r.latest=new Date(T.getTime()-mn*H);r.latestC=new Date(T.getTime()-mx*H);
+ if(!last){r.st="pend";r.msg="Falta la última dosis";return r;}
+ r.e=new Date(last.getTime()+mn*H);r.cons=new Date(last.getTime()+mx*H);r.el=(T-last)/H;
+ if(r.el<0){r.st="wait";r.msg="Dosis posterior a la punción";}
+ else if(r.el>=mx){r.msg=p.lab&&/^y /.test(p.lab)?"Cumplido · confirma laboratorio":"Intervalo cumplido";}
+ else if(r.el>=mn){r.st="range";r.msg="Mínimo cumplido";}
+ else{r.st="wait";r.msg="Esperar";}
+ return r;
+}
+function restart(r,c,T,R){
+ const d=r.d,ps=d.post(c);let p=ps.p,adj=false;
+ if(c.trauma&&d.tr!=null&&p!=null&&d.tr>p){p=d.tr;adj=true;}
+ const mustRem=c.cath&&(d.cath[0]==="no"||(d.cath[0]==="cond"&&(d.lm||d.doac)));
+ const c1=[];if(p!=null)c1.push(T.getTime()+p*H);
+ let need=false;if(mustRem&&ps.r!=null){if(R)c1.push(R.getTime()+ps.r*H);else need=true;}
+ let txt,t=null;
+ if(p==null&&(ps.r==null||!mustRem))txt="ver regla";
+ else if(need)txt="tras retirar el catéter";
+ else if(!c1.length)txt="tras retirar el catéter";
+ else{t=new Date(Math.max(...c1));txt=(t-T)<=6e4&&!mustRem?"de inmediato":fmt(t);}
+ return {ps,p,adj,mustRem,need,t,txt};
+}
+function alertsFor(rows,c){
+ const a=[],ds=rows.map(r=>r.d),cat=st.tech;
+ const ac=ds.filter(d=>d.ac),ap=ds.filter(d=>d.ap&&!d.asa),asa=ds.some(d=>d.asa),lm=ds.some(d=>d.lm);
+ if(c.age!=null&&c.age<18)a.push(["warn","<b>Menor de 18 años:</b> estas guías y Cockcroft-Gault son de adultos."]);
+ if(c.cath&&cat!=="sup"&&lm&&ds.length>1)a.push(["stop","<b>HBPM con catéter:</b> no combinar con antiagregantes, otra heparina u otros antitrombóticos mientras haya catéter (ASRA IA) "+rich("[1]")+"."]);
+ if(ac.length>1)a.push(["warn","<b>Varios anticoagulantes:</b> efecto aditivo; usa el intervalo más largo y laboratorio específico."]);
+ if(ac.length&&(ap.length||asa))a.push(["warn","<b>Anticoagulante + antiagregante:</b> más riesgo de sangrado; la aspirina sola no restringe, pero combinada sí "+rich("[1]")+"."]);
+ if(ap.length>1)a.push(["warn","<b>Dos antiagregantes no aspirina:</b> efecto aditivo."]);
+ if(ds.some(d=>d.hep))a.push(["info","Heparina por más de 4 días: pide plaquetas antes de la punción o del retiro (TIH) "+rich("[1]")+"."]);
+ if(ds.some(d=>d.doac)&&c.preg)a.push(["warn","Los ACOD se evitan en el embarazo y la lactancia."]);
+ if(c.preg&&cat!=="sup")a.push(["info","Embarazo: mismas reglas (ASRA), pero en urgencia de alto riesgo la anestesia general puede ser más riesgosa; ver Especiales "+rich("[5]")+"."]);
+ if(c.trauma)a.push(["warn","<b>Punción hemática:</b> no obliga a cancelar; acuerda con cirugía el inicio de la anticoagulación. Los retrasos específicos ya se aplican al reinicio."]);
+ if(ds.some(d=>d.cr)&&c.crcl==null)a.push(["warn","Este fármaco depende del riñón: ingresa edad, peso y creatinina."]);
+ return a;
+}
+function timeline(rows,rsts,T,R){
+ const box=$("#tl");const L=rows.filter(r=>r.last);
+ if(!rows.length){box.innerHTML="";return;}
+ let a=Math.min(T.getTime()-12*H,...L.map(r=>r.last.getTime()-2*H));
+ let b=Math.max(T.getTime()+30*H,...rows.map(r=>r.cons?r.cons.getTime()+6*H:0),...rsts.map(x=>x.t?x.t.getTime()+8*H:0),R?R.getTime()+8*H:0);
+ const X=t=>Math.max(0,Math.min(100,(t-a)/(b-a)*100));
+ const seg=(t1,t2,col,op)=>t2>t1?`<i style="left:${X(t1)}%;width:${Math.max(0,X(t2)-X(t1))}%;background:${col};opacity:${op||1}"></i>`:"";
+ let h=rows.map((r,i)=>{let bar="";const rs=rsts[i];
+  if(r.p.avoid)bar=seg(a,b,"var(--stop)");
+  else if(!r.p.h)bar=seg(a,b,"var(--ok)",.35);
+  else if(r.last){const l=r.last.getTime(),e=r.e.getTime(),cn=r.cons.getTime();bar=seg(l,e,"var(--stop)")+seg(e,cn,"var(--gold)")+seg(cn,b,"var(--ok)",.7);}
+  if(rs.t)bar+=seg(rs.t.getTime(),b,"var(--lapis)",.55);
+  return `<div class="ln"><span class="nm" style="color:${FAM[r.d.g][1]}">${esc(r.d.n)} <span class="note">· ${esc(r.msg)}</span></span><div class="tr">${bar}<span class="mk" style="left:${X(T.getTime())}%"></span>${R?`<span class="mk" style="left:${X(R.getTime())}%;background:var(--lapis)"></span>`:""}</div></div>`;}).join("");
+ const ticks=[];const step=(b-a)/H>120?24*H:(b-a)/H>48?12*H:6*H;const t0=new Date(a);t0.setMinutes(0,0,0);
+ for(let t=Math.ceil(t0.getTime()/step)*step;t<=b;t+=step){const d=new Date(t);ticks.push(`<span style="left:${X(t)}%">${d.getHours()===0||step>=24*H?fmtD(d):pad(d.getHours())+":00"}</span>`);}
+ box.innerHTML=h+`<div class="ax">${ticks.filter((_,i)=>ticks.length<9||i%2===0).join("")}</div>`;
+}
+function why(r,c){
+ const d=r.d,pk=d.pk;const items=[];
+ if(pk&&pk.t&&r.p.h){let t=pk.t;if(pk.to&&old(c))t=pk.to;if(pk.tr&&lowCr(c,30))t=pk.tr;const iv=r.p.hx||r.p.h;
+  items.push(`<p class="calc">Vida media usada: ${n1(t)} h → a las ${iv} h han pasado ${n1(iv/t)} vidas medias → queda ≈${n1(left(iv,t))} % del fármaco.</p>`);}
+ if(d.rec)items.push(`<p class="calc">Recuperación tras suspender: ${d.rec.map(([dd,p])=>`≥${p} % de los pacientes al día ${dd}`).join(" · ")} [ASRA].</p>`);
+ if(!pk&&!d.rec)return "";
+ return `<div class="why"><b>¿Por qué este intervalo?</b>${pk?`<p>${esc(pk.txt)}</p>`:""}${items.join("")}<p class="note">ASRA busca ~2 vidas medias con dosis baja y ~5 con dosis alta antes de puncionar.</p></div>`;
+}
+function card(r,c,rs){
+ const d=r.d,p=r.p,pl={ok:["v-ok","Cumplido"],range:["v-warn","En rango"],wait:["v-stop","Esperar"],stop:["v-stop","No recomendado"],pend:["v-info","Falta dosis"]}[r.st];
+ const sup=st.tech==="sup";
+ const kP=p.avoid?"no recomendado":!p.h?"sin intervalo":r.e?"desde "+fmt(r.e):"última dosis hasta "+fmt(r.latest);
+ let kC="";if(c.cath){const rm=d.rem(c);kC=d.cath[0]==="no"?"no mantener":rm.h&&r.last?"retiro desde "+fmt(new Date(r.last.getTime()+rm.h*H)):({si:"puede mantenerse",cond:"con condiciones"}[d.cath[0]]||"—");}
+ const kR=rs.t?(rs.txt==="de inmediato"?rs.txt:"desde "+rs.txt):rs.txt;
+ const rows=[];
+ let pd=`<p>${rich(p.t)}</p>`;
+ if(p.h&&!p.avoid){pd+=`<p>Si la punción es ${fmt(new Date(r.latest.getTime()+p.h*H))}: última dosis admisible <span class="tm">${fmt(r.latest)}</span>${p.hx&&p.hx!==p.h?` · conservador <span class="tm">${fmt(r.latestC)}</span>`:""}${p.lab?` <span class="note">${esc(p.lab)}</span>`:""}.</p>`;
+  if(r.e)pd+=`<p>Con la última dosis registrada: punción desde <span class="tm">${fmt(r.e)}</span>${r.cons-r.e>6e4?` · conservador <span class="tm">${fmt(r.cons)}</span>`:""}.</p>`;}
+ rows.push(["Punción",pd]);
+ if(c.cath){const rm=d.rem(c);let t=`<p><b>${({si:"Puede mantenerse.",no:"No mantener.",cond:"Con condiciones."})[d.cath[0]]}</b> ${rich(d.cath[1])}</p>`;if(rm.t)t+=`<p>${rich(rm.t)}</p>`;
+  if(rm.h&&r.last)t+=`<p>Retiro desde <span class="tm">${fmt(new Date(r.last.getTime()+rm.h*H))}</span>${rm.hx?` · conservador <span class="tm">${fmt(new Date(r.last.getTime()+rm.hx*H))}</span>`:""}${rm.lab?` <span class="note">${esc(rm.lab)}</span>`:""}.</p>`;rows.push(["Catéter",t]);}
+ let rt=`<p>${rich(rs.ps.t)}</p>`;if(rs.t)rt+=`<p>Primera dosis desde <span class="tm">${fmt(rs.t)}</span>${rs.adj?" <span class=\"note\">(ajustada por punción hemática)</span>":""}.</p>`;else if(rs.need)rt+=`<p class="note">Indica la hora de retiro para calcularlo.</p>`;
+ rows.push(["Reinicio",rt]);
+ if(d.cmp)rows.push(["Otras guías",`<p>${rich(d.cmp)}</p>`]);
+ const ex=[];if(c.trauma&&d.tr)ex.push(`Punción hemática: retrasar ${d.tr} h la siguiente dosis.`);
+ return `<details class="res" data-u="${r.u}" style="--fc:${FAM[d.g][1]}"${st.open.has(r.u)?" open":""}><summary>
+  <span class="rh"><span><span class="fam">${FAM[d.g][0]}</span><h3>${esc(d.n)}</h3></span><span class="pill ${sup&&r.st!=="ok"?"v-info":pl[0]}">${esc(sup&&r.st!=="ok"?"Referencia":r.msg||pl[1])}</span></span>
+  <span class="keys"><span><span class="k">Punción</span><br><span class="v">${esc(kP)}</span></span>${c.cath?`<span><span class="k">Catéter</span><br><span class="v">${esc(kC)}</span></span>`:""}<span><span class="k">Reinicio</span><br><span class="v">${esc(kR)}</span></span></span>
+  <span class="more"><span class="c">Ver detalle y fundamento ▾</span><span class="o">Ocultar ▴</span></span></summary>
+  <div class="det"><dl class="rows">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${why(r,c)}${ex.length?`<ul class="ls">${ex.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`:""}</div></details>`;
+}
+let last=null;
+function update(){
+ const c=ctx();
+ $("#dcrOut").innerHTML=c.bad?"Depuración no plausible: revisa los datos.":c.crcl!=null?`Depuración de creatinina <b>${Math.round(c.crcl)} mL/min</b> · ${esc(c.src)}${c.extra?" · "+esc(c.extra):""}${c.preg?" · no validada en embarazo":""}`:"Ingresa edad, peso y creatinina (o la depuración medida).";
+ $("#patSum").textContent=[c.age!=null?c.age+" a":"",c.wt!=null?c.wt+" kg":"",c.crcl!=null?"DCr "+Math.round(c.crcl):"",c.preg?"embarazo":""].filter(Boolean).join(" · ");
+ $("#techNote").innerHTML=rich(TECHN[st.tech]);
+ $("#remF").hidden=!c.cath;$("#cath").disabled=st.tech==="sup";
+ const T=parse($("#punc").value)||new Date(),R=c.cath?parse($("#rem").value):null;
+ const rows=st.drugs.map(x=>evalDrug(x,c,T)).filter(Boolean);const rsts=rows.map(r=>restart(r,c,T,R));
+ let s="ok";rows.forEach(r=>{if(RANK[r.st]>RANK[s])s=r.st;});
+ const es=rows.filter(r=>r.e),E=es.length?new Date(Math.max(...es.map(r=>r.e))):null,C=es.length?new Date(Math.max(...es.map(r=>r.cons))):null;
+ const lats=rows.filter(r=>r.latest&&!r.last);
+ let cls="v-ok",t="Intervalos cumplidos",sub="";
+ if(!rows.length){cls="v-info";t="Agrega un fármaco";}
+ else if(st.tech==="sup"){t="Bloqueo superficial: puede realizarse";sub="Vigila el sangrado local y usa ecografía [4].";}
+ else if(s==="stop"){cls="v-stop";t="No recomendado con la información actual";sub="Un fármaco lo contraindica salvo laboratorio específico.";}
+ else if(s==="wait"){cls="v-stop";t="Esperar";}
+ else if(s==="pend"){cls="v-info";t="Falta la hora de alguna dosis";sub=lats.map(r=>`${r.d.n}: última dosis hasta ${fmt(r.latest)}`).join(" · ");}
+ else if(s==="range"){cls="v-warn";t="Mínimo cumplido; conservador pendiente";}
+ else if(rows.some(r=>r.p.lab&&/^y /.test(r.p.lab)&&r.p.h))t="Intervalo cumplido · confirma laboratorio";
+ if(st.tech==="inter"&&rows.length)t="Juicio individual · "+t.charAt(0).toLowerCase()+t.slice(1);
+ let tt="";if(E&&st.tech!=="sup"&&s!=="stop"){tt=E>Date.now()?`Faltan ${dur((E-Date.now())/H)} · desde ${fmt(E)}`:`Desde ${fmt(E)}`;if(C-E>6e4)tt+=` · conservador ${fmt(C)}`;}
+ const techLbl={neuro:"Neuroeje",deep:"Bloqueo profundo",inter:"Bloqueo intermedio",sup:"Bloqueo superficial"}[st.tech];
+ $("#ver").className="ver "+cls;
+ $("#ver").innerHTML=`<span class="t">${esc(t)}</span>${tt?`<span class="s"><b>${esc(tt)}</b></span>`:""}<span class="s">${esc(techLbl+(c.cath?" con catéter":"")+" · punción "+fmt(T)+($("#punc").value?"":" (ahora)"))}${sub?" · "+rich(sub):""}</span>`;
+ const al=alertsFor(rows,c);
+ $("#alerts").innerHTML=al.map(([k,h])=>`<div class="alert v-${k}">${h}</div>`).join("");
+ $("#res").innerHTML=rows.map((r,i)=>card(r,c,rsts[i])).join("")||`<p class="note">Agrega un fármaco para ver el resultado.</p>`;
+ timeline(rows,rsts,T,R);
+ last={c,rows,rsts,T,R,t,tt,al};
+}
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("res")){const u=+d.dataset.u;d.open?st.open.add(u):st.open.delete(u);}},true);
+function setTech(t){st.tech=t;$$("#techSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));update();}
+$("#techSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTech(b.dataset.t);});
+["#age","#wt","#sex","#cr","#crU","#ht","#dcrM","#preg","#trauma","#cath","#punc","#rem"].forEach(s=>{$(s).addEventListener("input",update);$(s).addEventListener("change",update);});
+$("#puncNow").addEventListener("click",()=>{const d=new Date();d.setSeconds(0,0);$("#punc").value=toIn(d);update();});
+$("#copy").addEventListener("click",()=>{
+ if(!last)return;const {c,rows,rsts,T,t,tt,al}=last;const L=[];
+ L.push(`Antitrombóticos y anestesia regional v${VER} (${AUTOR}) · resumen académico`);
+ L.push(`Técnica: ${$("#techSeg [aria-pressed=true]").textContent}${c.cath?", con catéter":""}. Punción: ${fmt(T)}.`);
+ L.push(`Paciente: ${c.age??"—"} años, ${c.wt??"—"} kg, DCr ${c.crcl!=null?Math.round(c.crcl)+" mL/min":"no calculada"}${c.preg?", embarazo":""}${c.trauma?", punción hemática":""}.`);
+ L.push(`Resultado: ${t}${tt?" — "+tt:""}.`);
+ rows.forEach((r,i)=>L.push(`- ${r.d.n}: última dosis ${r.last?fmt(r.last):"sin registrar"}. ${plain(r.p.t)} Reinicio: ${rsts[i].t?fmt(rsts[i].t):rsts[i].txt}.`));
+ al.forEach(a=>L.push("! "+a[1].replace(/<[^>]+>/g,"").replace(/\s*\[\d\]/g,"")));
+ L.push("Fuente: ASRA 5.ª ed. Reg Anesth Pain Med 2025. No reemplaza el juicio clínico.");
+ const txt=L.join("\n");
+ const ok=()=>$("#copySt").textContent="Resumen copiado.";
+ const fb=()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){$("#copySt").textContent="No se pudo copiar.";}ta.remove();};
+ try{navigator.clipboard.writeText(txt).then(ok,fb);}catch(e){fb();}
+});
+
+/* ===== Cirugía y ACO (AHA/ACC 2026, tabla 13) ===== */
+// Días −6 … +4. g=tomar, h=suspender, b=puente heparina, o=reinicio/puente según equipo
+function calPattern(drug,cr,bleed,thr){
+ const lo30=cr!=null&&cr<30,lo50=cr!=null&&cr<50;
+ if(bleed==="min")return "ggggggggggg";
+ if(drug==="xa"){if(lo30)return bleed==="high"?"ggghhhhhhgg":"gggghhhgggg";return bleed==="high"?"gggghhhhhgg":"ggggghhgggg";}
+ if(drug==="dabi"){if(lo50)return bleed==="high"?"gghhhhhhhgg":"gggghhhgggg";return bleed==="high"?"gggghhhhhgg":"ggggghhgggg";}
+ if(thr==="high")return bleed==="high"?"ghhbbbhggoo":"ghhbbbhgooo";
+ return "ghhhhhhgggg";
+}
+function escH(drug,cr,bleed){
+ if(bleed==="min")return "Sin interrupción; con ACOD, operar en el valle (12–24 h tras la última toma).";
+ if(drug==="warf")return "AVK: suspender 5 días y verificar INR el día previo.";
+ if(drug==="xa"){if(cr!=null&&cr<15)return "DCr <15: sin indicación formal de uso.";if(cr!=null&&cr<30)return `ESC 2022: última toma ≥${bleed==="high"?48:36} h antes.`;return `ESC 2022: última toma ≥${bleed==="high"?48:24} h antes.`;}
+ if(cr==null)return "ESC 2022 (dabigatrán): depende de la DCr — ≥80: 24/48 h; 50–79: 36/72 h; 30–49: 48/96 h (riesgo bajo/alto).";
+ if(cr<30)return "ESC 2022: dabigatrán no indicado con DCr <30.";
+ const [l,h]=cr>=80?[24,48]:cr>=50?[36,72]:[48,96];return `ESC 2022: última toma ≥${bleed==="high"?h:l} h antes (DCr ${Math.round(cr)}).`;
+}
+function neuroH(drug,cr){
+ if(drug==="warf")return {h:120,txt:"Warfarina: 5 días y INR normal (ASRA)."};
+ if(drug==="xa")return {h:72,txt:"Anti-Xa a dosis terapéutica: ≥72 h (ASRA) · ≥3 días (AHA/ACC)."};
+ if(cr!=null&&cr<30)return {h:null,txt:"Dabigatrán con DCr <30: no puncionar salvo nivel <30 ng/mL (ASRA)."};
+ if(cr!=null&&cr<50)return {h:144,txt:"Dabigatrán con DCr 30–49: ASRA 120 h; AHA/ACC 5–6 días → se usa 6 días (144 h)."};
+ if(cr==null)return {h:96,txt:"Dabigatrán: ≥72 h (ASRA) · ≥4 días (AHA/ACC) con DCr ≥50; más si DCr <50. Ingresa la DCr."};
+ return {h:96,txt:"Dabigatrán con DCr ≥50: ASRA 72 h; AHA/ACC ≥4 días → se usan 96 h."};
+}
+function renderCal(){
+ const drug=$("#cDrug").value,cr=num("#cDcr"),bleed=$("#cBleed").value,thr=$("#cThr").value,neu=$("#cNeuro").checked;
+ const S=parse($("#cDate").value);const pat=calPattern(drug,cr,bleed,thr).split("");
+ let lastAllowed=null,nh=null;
+ if(neu&&bleed!=="min"){nh=neuroH(drug,cr);if(nh.h&&S)lastAllowed=new Date(S.getTime()-nh.h*H);
+  if(nh.h){let ld;if(lastAllowed){const m=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x.getTime();};ld=Math.round((m(lastAllowed)-m(S))/D);}else ld=-Math.ceil(nh.h/24)-1;
+   for(let i=0;i<7;i++){const day=i-6;if(day>ld&&pat[i]==="g")pat[i]="h";if(day===ld&&pat[i]==="g"&&lastAllowed)pat[i]="l";}}}
+ if(neu&&bleed!=="min"&&drug!=="warf"){for(let i=7;i<11;i++){if(i===7&&pat[i]==="g")pat[i]="o";}}
+ const lab={g:["c-give","Tomar"],h:["c-hold","Suspender"],b:["c-br","Puente"],o:["c-opt","Según equipo"],l:["c-give","Última ≤ "+(lastAllowed?pad(lastAllowed.getHours())+":"+pad(lastAllowed.getMinutes()):"")]};
+ $("#cal").innerHTML=pat.map((k,i)=>{const day=i-6;const dt=S?new Date(S.getTime()+day*D):null;const cl=day===0?"c-surg":lab[k][0];
+  return `<div class="d ${cl}"><b>${day===0?"Cirugía":(day>0?"+":"")+day}</b><small>${dt?esc(fmtD(dt)):"&nbsp;"}</small><small>${day===0?(k==="h"?"sin dosis":"—"):lab[k][1]}</small></div>`;}).join("");
+ const L=[];
+ if(bleed==="min")L.push(["ok","Riesgo hemorrágico mínimo: no suspender. Con ACOD, programar en el valle."]);
+ else{
+  const lastDayIdx=Math.max(pat.slice(0,7).lastIndexOf("g"),pat.slice(0,7).lastIndexOf("l"));const lastDay=lastDayIdx-6;
+  L.push(["info",`Última toma: día ${lastDay}${S?" ("+fmtD(new Date(S.getTime()+lastDay*D))+")":""}. ${escH(drug,cr,bleed)}`]);
+  if(neu){L.push([nh.h?"warn":"stop",`<b>Neuroeje o bloqueo profundo:</b> ${esc(nh.txt)}${lastAllowed?` Última dosis no después de <b>${esc(fmt(lastAllowed))}</b>.`:""} Reinicio a dosis plena ≥24 h tras la punción o el retiro; sin catéter mientras reciba ACOD.`]);}
+  const resIdx=pat.slice(7).findIndex(x=>x==="g"||x==="o");
+  L.push(["info",`Reinicio: ${drug==="warf"?"día +1 (en la noche del día 0 si hay hemostasia)":"día +"+(resIdx+1)} si hay hemostasia; con riesgo hemorrágico alto, dosis plena a las 48–72 h y profilaxis mientras tanto (ESC).`]);
+  if(drug==="warf"&&thr==="high")L.push(["warn","AVK con riesgo trombótico alto: puente con heparina (HBPM terapéutica o HNF) cuando el INR baje del rango, última HBPM terapéutica ≥24 h antes de la cirugía (y del neuroeje). El puente posoperatorio es decisión del equipo (AHA/ACC 2a; PERIOP-2)."]);
+  else if(thr==="high")L.push(["warn","Riesgo trombótico alto con ACOD: tampoco se hace puente; considera diferir la cirugía si la trombosis es reciente."]);
+  else L.push(["ok","Sin puente con heparina (AHA/ACC 3: daño; ESC III)."]);
+ }
+ $("#cOut").innerHTML=`<div class="panel" style="gap:8px">${L.map(([k,h])=>`<div class="alert v-${k}">${h}</div>`).join("")}</div>`;
+}
+["#cDrug","#cDcr","#cBleed","#cThr","#cDate","#cNeuro"].forEach(s=>{$(s).addEventListener("input",renderCal);$(s).addEventListener("change",renderCal);});
+
+/* ===== Stents (AHA/ACC 2026) ===== */
+function renderStent(){
+ const ty=$("#sType").value,p=parse($("#sPci").value),s=parse($("#sSurg").value),ts=$("#sUrg").value==="ts";const o=$("#sOut");
+ if(!p||!s){o.innerHTML=`<p class="note">Indica ambas fechas.</p>`;return;}
+ const days=Math.round((s-p)/D),mo=days/30.44;let cls,head,body;
+ const need={bal:14,bms:30,desacs:365,desccd:183}[ty];const rec={bal:"≥14 días (1)",bms:"≥30 días (BMS hoy es raro)",desacs:"≥12 meses (1)",desccd:"≥6 meses (2a)"}[ty];
+ if(days<0){o.innerHTML=`<p class="note">La cirugía es anterior a la ICP.</p>`;return;}
+ if(ty!=="bal"&&days<=30){cls="v-stop";head="Potencialmente dañino suspender antiagregantes";body="ICP con stent hace ≤30 días: no hacer cirugía electiva que interrumpa un antiagregante (3: daño). Si no puede esperar, mantener la doble antiagregación.";}
+ else if(days>=need){cls="v-ok";head="Plazo recomendado cumplido";body=`Han pasado ${days} días (${n1(mo)} meses). Recomendado: ${rec}. Mantener aspirina si es posible.`;}
+ else if(ts&&ty.startsWith("des")&&days>=91){cls="v-warn";head="Aceptable si diferir es peor";body=`${n1(mo)} meses: con cirugía de tiempo limitado puede considerarse a partir de 3 meses (2b). Mantener aspirina y decidir con cardiología.`;}
+ else{cls="v-stop";head="Aún no";const f=new Date(p.getTime()+need*D);body=`Han pasado ${days} días (${n1(mo)} meses). Recomendado: ${rec} → desde ${fmtD(f)}.${ty.startsWith("des")&&days<91?" Si la cirugía no puede esperar, mantener la doble antiagregación salvo que el sangrado pese más (1).":""}`;}
+ o.innerHTML=`<div class="out ${cls}"><strong>${esc(head)}</strong><p style="color:var(--ink)">${esc(body)}</p></div>`;
+}
+["#sType","#sPci","#sSurg","#sUrg"].forEach(s=>{$(s).addEventListener("input",renderStent);$(s).addEventListener("change",renderStent);});
+
+/* ===== Bloqueos ===== */
+const BCAT={deep:["Profundo o no compresible","Reglas del neuroeje","v-stop"],inter:["Intermedio: perivascular o compresible","Juicio individual","v-warn"],sup:["Superficial o de plano fascial","Permitido","v-ok"]};
+const BL=[["Paravertebral torácico","deep"],["Paravertebral lumbar o cervical","deep"],["Plexo lumbar (psoas)","deep"],["Simpático lumbar","deep"],["Plexo celíaco","deep"],["Ganglio estrellado","deep"],["Plexo cervical profundo","deep"],["Infraclavicular","deep"],["Supraclavicular","deep"],["Ciático proximal (parasacro, transglúteo, anterior)","deep"],["Obturador","deep"],["Cuadrado lumbar anterior o transmuscular","deep",1],
+ ["Interescalénico","inter"],["Axilar","inter"],["Femoral","inter"],["Ciático poplíteo","inter"],["Ciático subglúteo","inter",1],["Intercostal","inter"],["Erector de la espina (ESP)","inter",1],["Cuadrado lumbar lateral o posterior","inter",1],["PENG","inter",1],["Supraescapular","inter",1],["iPACK","inter",1],
+ ["TAP","sup"],["Ilioinguinal / iliohipogástrico","sup"],["Fascia ilíaca","sup"],["Vaina de los rectos","sup",1],["PECS / serrato anterior","sup",1],["Canal aductor","sup"],["Tobillo","sup"],["Antebrazo y muñeca","sup"],["Digital","sup"],["Regional IV (Bier)","sup"],["Plexo cervical superficial","sup"],["Infiltración de herida","sup"]];
+const nrm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function renderBlocks(){
+ const q=nrm($("#bq").value||"");
+ $("#bList").innerHTML=Object.entries(BCAT).map(([k,[n,tag,cl]])=>{const l=BL.filter(b=>b[1]===k&&(!q||nrm(b[0]).includes(q)));if(!l.length)return "";
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(n)}</h3><span class="pill ${cl}">${esc(tag)}</span></div><div class="chips">${l.map(b=>`<button type="button" class="chip" data-b="${k}">${esc(b[0])}${b[2]?" <small>· propuesto</small>":""}</button>`).join("")}</div></div>`;}).join("")||`<p class="note">Sin coincidencias.</p>`;
+}
+$("#bq").addEventListener("input",renderBlocks);
+$("#bList").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;setTech(b.dataset.b);selTab("t-plan");});
+
+/* ===== Hematoma ===== */
+function renderHem(){
+ const red=$$("#hChecks [data-h=red]").filter(x=>x.checked).length,risk=$$("#hChecks [data-h=risk]").filter(x=>x.checked).length;let o;
+ if(red)o=`<div class="out v-stop"><strong>Sospecha de hematoma: actuar ya</strong><p style="color:var(--ink)">Suspende la infusión, pide resonancia urgente y llama a neurocirugía. El pronóstico depende de descomprimir en las primeras 8 h.${risk?" Con antitrombóticos o punción difícil el riesgo es mayor.":""}</p></div>`;
+ else o=`<div class="out v-ok"><strong>Sin signos de alarma</strong><p style="color:var(--ink)">Continúa los controles${risk?"; con factores de riesgo, hazlos más frecuentes y hasta 24–48 h después del retiro":""}.</p></div>`;
+ $("#hOut").innerHTML=o;
+}
+$("#hChecks").addEventListener("change",renderHem);
+
+/* ===== Plaquetas obstétricas (SOAP 2021) ===== */
+function renderPlt(){
+ const n=num("#pc"),k=$("#pe").value==="k",b=$("#pb").checked;let cls,h,t;
+ if(n==null){$("#pOut").innerHTML="";return;}
+ if(b){cls="v-stop";h="Evitar o consultar hematología";t="Con sangrado o sospecha de CID, puede ser razonable evitar el neuroeje (IIb).";}
+ else if(n>=70){cls="v-ok";h="Riesgo probablemente bajo";t="≥70 000/µL sin otros factores: razonable proceder (IIa).";}
+ else if(!k){cls="v-warn";h="Estudiar antes";t="<70 000/µL de causa desconocida: estudio hematológico previo (IIb).";}
+ else if(n>=50){cls="v-warn";h="Decisión individual";t="50 000–70 000/µL: puede justificarse según vía aérea, comorbilidad, urgencia y técnica (espinal mejor que epidural) (IIb).";}
+ else{cls="v-stop";h="Riesgo probablemente aumentado";t="<50 000/µL: puede ser razonable evitar el neuroeje (IIb).";}
+ $("#pOut").innerHTML=`<div class="out ${cls}"><strong>${h}</strong><p style="color:var(--ink)">${t}</p></div>`;
+}
+["#pc","#pe","#pb"].forEach(s=>{$(s).addEventListener("input",renderPlt);$(s).addEventListener("change",renderPlt);});
+
+/* ===== Pestañas ===== */
+const TABS=$$(".tab");
+function selTab(id,focus){TABS.forEach(t=>{const on=t.id===id;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;$("#"+t.getAttribute("aria-controls")).hidden=!on;if(on){if(focus)t.focus();t.scrollIntoView({block:"nearest",inline:"nearest"});}});
+ try{localStorage.setItem("kevs-anticoag-ui",id);}catch(e){} window.scrollTo({top:0});}
+TABS.forEach((t,i)=>{t.addEventListener("click",()=>selTab(t.id));t.addEventListener("keydown",e=>{let j=null;if(e.key==="ArrowRight")j=(i+1)%TABS.length;if(e.key==="ArrowLeft")j=(i-1+TABS.length)%TABS.length;if(j!=null){e.preventDefault();selTab(TABS[j].id,true);}});});
+document.addEventListener("click",e=>{const a=e.target.closest("a.cite");if(!a)return;e.preventDefault();selTab("t-ref");const el=document.getElementById(a.getAttribute("href").slice(1));if(el){requestAnimationFrame(()=>{el.scrollIntoView({block:"center"});history.replaceState(null,"","#"+el.id);});}});
+
+/* ===== Inicio con ejemplo ===== */
+const now=new Date();now.setSeconds(0,0);now.setMinutes(0);
+const pu=new Date(now.getTime()+2*H);$("#punc").value=toIn(pu);
+st.drugs=[{u:++st.u,id:"apixt",last:toIn(new Date(now.getTime()-60*H))},{u:++st.u,id:"aas",last:toIn(new Date(now.getTime()-12*H))}];st.open.add(1);
+const sd=new Date(now.getTime()+5*D);sd.setHours(7,0,0,0);$("#cDate").value=toIn(sd);$("#cDcr").value="65";
+const pci=new Date(now.getTime()-150*D);$("#sPci").value=toDay(pci);$("#sSurg").value=toDay(sd);
+renderDrugs();update();renderCal();renderStent();renderBlocks();renderHem();renderPlt();
+let saved=null;try{saved=localStorage.getItem("kevs-anticoag-ui");}catch(e){}
+if(saved&&document.getElementById(saved))selTab(saved);
+setInterval(()=>{if(!document.hidden)update();},60000);
+})();
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+</body>
+</html>
