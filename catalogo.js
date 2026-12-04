@@ -10,8 +10,8 @@
 //   - Si la página muestra un aviso rojo, revisa la línea que indica.
 //
 //  Dibujos disponibles para "dibujo": cusum, ekg, ventilacion,
-//  capnografia, procedimientos, preanestesia, registro, pacu,
-//  farmacologia, documento.
+//  capnografia, monitor, estudio, procedimientos, preanestesia,
+//  registro, pacu, farmacologia, documento.
 // =====================================================================
 
 window.CATALOGO = {
@@ -27,14 +27,21 @@ window.CATALOGO = {
   // ---- Pestaña "Aplicaciones" ---------------------------------------
   //  Cada app va en "items", con la categoría a la que pertenece.
   //  Una categoría sin apps aparece como "En preparación".
+  //  "autor" es opcional: úsalo para apps hechas por otra persona.
   aplicaciones: {
     categorias: [
       { nombre: "Registro y aprendizaje", dibujo: "cusum",
         descripcion: "Bitácoras de procedimientos y curvas de aprendizaje." },
+      { nombre: "Estudio y repaso", dibujo: "estudio",
+        descripcion: "Tarjetas, preguntas y repaso espaciado para fijar lo estudiado." },
+      { nombre: "Simulación", dibujo: "monitor",
+        descripcion: "Casos clínicos con monitor y decisiones en tiempo real." },
       { nombre: "Electrocardiografía", dibujo: "ekg",
         descripcion: "Lectura e interpretación del EKG en el perioperatorio." },
       { nombre: "Ventilación mecánica", dibujo: "ventilacion",
-        descripcion: "Modos, curvas y ajustes del ventilador." }
+        descripcion: "Modos, curvas y ajustes del ventilador." },
+      { nombre: "Anestesia regional", dibujo: "procedimientos",
+        descripcion: "Bloqueos, neuroeje y seguridad de las técnicas regionales." }
     ],
     items: [
       {
@@ -44,15 +51,56 @@ window.CATALOGO = {
         enlace: "apps/bitacora-cusum/",
         etiquetas: ["Registro", "Curva de aprendizaje", "Sin señal"],
         fecha: "2026-10"
+      },
+      {
+        nombre: "Repaso espaciado",
+        categoria: "Estudio y repaso",
+        descripcion: "Tarjetas con repetición espaciada de relajantes neuromusculares, reversión, ventilación mecánica e interacción corazón-pulmón, y casos por procedimiento (dosis, volúmenes, TOF) cuyos errores vuelven al repaso.",
+        enlace: "apps/repaso-espaciado/",
+        etiquetas: ["Relajantes", "Ventilación", "Casos"],
+        fecha: "2026-12"
+      },
+      {
+        nombre: "Simulador NORA",
+        categoria: "Simulación",
+        descripcion: "Casos de anestesia fuera del quirófano: resonancia, neurointervencionismo, hemodinámica y endoscopias, con monitor en vivo y decisiones contra reloj.",
+        enlace: "apps/simulador-nora/",
+        etiquetas: ["NORA", "Casos", "Monitor"],
+        fecha: "2026-12"
+      },
+      {
+        nombre: "EKG en marcapasos y DAI",
+        categoria: "Electrocardiografía",
+        descripcion: "Cómo cambia el trazo con y sin imán según el modo (AAI, VVI, DDD, DAI), el fabricante y la batería, con ejercicios de disfunción del dispositivo.",
+        enlace: "apps/ekg-marcapasos/",
+        etiquetas: ["Marcapasos", "DAI", "Imán"],
+        fecha: "2026-12"
+      },
+      {
+        nombre: "Antitrombóticos y anestesia regional",
+        categoria: "Anestesia regional",
+        descripcion: "Versión preliminar, sujeta a cambios. Planea punción, catéter, retiro y reinicio hacia adelante o hacia atrás; calendario perioperatorio de anticoagulantes orales, stents, laboratorio, TEG/ROTEM y protocolo de hematoma.",
+        enlace: "apps/anticoagulacion-regional/",
+        etiquetas: ["ASRA 2025", "AHA/ACC 2026", "Neuroeje", "Preliminar"],
+        autor: "Kevin Graciano",
+        fecha: "2026-12"
+      },
+      {
+        nombre: "Anestesia regional y anticoagulación",
+        categoria: "Anestesia regional",
+        descripcion: "Calculadora para anestesia regional en pacientes con anticoagulantes o antiagregantes: veredicto, fichas por fármaco con su regla horaria y mecanismos de la coagulación.",
+        enlace: "https://claude.ai/artifact/J41jJRBzgBCqgGERzJtnYr",
+        etiquetas: ["Anticoagulación", "Neuroeje"],
+        autor: "CGVV"
       }
 
       // Ejemplo de una app nueva (borra las barras // del inicio para activarlo):
       // ,{
-      //   nombre: "Ritmos en EKG",
-      //   categoria: "Electrocardiografía",
+      //   nombre: "Curvas del ventilador",
+      //   categoria: "Ventilación mecánica",
       //   descripcion: "Qué hace la app, en una o dos frases.",
-      //   enlace: "apps/ritmos-ekg/",
-      //   etiquetas: ["EKG"],
+      //   enlace: "apps/curvas-ventilador/",
+      //   etiquetas: ["Ventilación"],
       //   fecha: "2026-12"
       // }
     ]
