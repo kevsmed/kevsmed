@@ -1,0 +1,2 @@
+Aquí van las plantillas que se descargan desde la pestaña "Plantillas de anestesiología".
+Sube cada archivo a esta carpeta y agrégalo en catalogo.js.

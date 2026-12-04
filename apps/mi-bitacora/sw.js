@@ -1,5 +1,5 @@
 // Funcionamiento sin señal: guarda la app en el dispositivo. Los registros no pasan por aquí.
-const CACHE="mi-bitacora-ad34ac26f5";
+const CACHE="mi-bitacora-e0731c6f5b";
 const SHELL=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "config.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("mi-bitacora-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

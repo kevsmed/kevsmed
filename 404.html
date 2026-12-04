@@ -3,21 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Página no encontrada</title>
+<title>Página no encontrada · Anestesia Kevs</title>
 <meta name="color-scheme" content="light dark">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f5f5;--ink:#132327;--mute:#566b70;--acc:#0f766e}
-@media (prefers-color-scheme:dark){:root{--bg:#0e191c;--ink:#e3eef0;--mute:#97adb2;--acc:#4fd1c5;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:560px;margin:0 auto;padding:64px 16px}
-h1{font-size:26px;margin:0 0 8px}p{color:var(--mute);margin:0 0 18px}a{color:var(--acc);font-weight:500}
+:root{--bg:#ede3cf;--ink:#2a1f17;--mute:#6a5745;--lapis:#1d4a73;--gold:#b0812a}
+@media (prefers-color-scheme:dark){:root{--bg:#16110d;--ink:#efe2c9;--mute:#b4a185;--lapis:#7fa7c9;--gold:#d5ab58;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "EB Garamond",Georgia,serif}
+main{max-width:560px;margin:0 auto;padding:72px 16px;text-align:center}
+h1{font:600 26px/1.2 Cinzel,Georgia,serif;letter-spacing:.06em;margin:0 0 10px}
+p{color:var(--mute);font-style:italic;margin:0 0 22px}
+a{color:var(--lapis);font:600 14px Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
 </style>
 </head>
 <body>
 <main>
 <h1>No encontramos esa página</h1>
 <p>Puede que la dirección esté mal escrita o que la app se haya movido de carpeta.</p>
-<a href="/">Ir a la portada</a>
+<a id="home" href="/">Volver a Anestesia Kevs</a>
 </main>
+<script>
+// En GitHub Pages de proyecto (usuario.github.io/repositorio/) la portada está en /repositorio/.
+(function(){var seg=location.pathname.split("/")[1];if(/\.github\.io$/.test(location.hostname)&&seg&&!/^(apps|plantillas)$/.test(seg)&&!/\./.test(seg))document.getElementById("home").href="/"+seg+"/";})();
+</script>
 </body>
 </html>
