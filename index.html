@@ -276,7 +276,7 @@ footer .orn{color:var(--violet)}
 window.__catErr=null;
 window.addEventListener("error",function(e){if(e&&e.filename&&/catalogo\.js/.test(e.filename))window.__catErr={line:e.lineno}},true);
 </script>
-<script src="catalogo.js" onerror="window.__catMissing=true"></script>
+<script>/* siempre la versión más reciente del catálogo */document.write('<script src="catalogo.js?v='+Date.now()+'" onerror="window.__catMissing=true"><\/script>')</script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i)};
