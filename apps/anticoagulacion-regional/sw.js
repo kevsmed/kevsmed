@@ -1,5 +1,5 @@
 // Funcionamiento sin señal de esta app. Los datos de la app viven en el navegador, no aquí.
-const CACHE="kevs-anticoagulacion-regional-97764c6fbe";
+const CACHE="kevs-anticoagulacion-regional-9d65bf4cc7";
 const SHELL=["./","index.html"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("kevs-anticoagulacion-regional-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

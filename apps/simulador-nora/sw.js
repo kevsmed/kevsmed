@@ -1,5 +1,5 @@
 // Funcionamiento sin señal de esta app. Los datos de la app viven en el navegador, no aquí.
-const CACHE="kevs-simulador-nora-82afce9a56";
+const CACHE="kevs-simulador-nora-160e4de715";
 const SHELL=["./","index.html"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("kevs-simulador-nora-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

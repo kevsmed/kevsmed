@@ -67,19 +67,41 @@ li{margin:0 0 6px}
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Tema Anestesia Kevs (colores y fuentes) -->
+<style id="kevs-tema">
+html:root{--bg:#f4f5fa;--card:#ffffff;--tx:#23262d;--tx2:#5d6270;--bd:#dfe2ec;--acc:#3366d6;--accbg:#e4ebfb;--warn:#a8700f;--warnbg:#fcf0d4;--sp:#3366d6;--sh:#cf3f50;--trace:#23262d;--kv-ink:#23262d;--kv-sel:#d9e2fb;--kv-grad:radial-gradient(1100px 620px at 100% 0%,#d9def8 0%,rgba(217,222,248,0) 62%),radial-gradient(900px 640px at 0% 100%,#e8dff7 0%,rgba(232,223,247,0) 60%),#f4f5fa;color-scheme:light}
+@media (prefers-color-scheme:dark){html:root:not([data-theme=light]){--bg:#1d2026;--card:#2a2d35;--tx:#f1f2f5;--tx2:#a9adb8;--bd:#42454e;--acc:#7ba3f2;--accbg:#26324d;--warn:#f2c14e;--warnbg:#3e3318;--sp:#7ba3f2;--sh:#f07a87;--trace:#f1f2f5;--kv-ink:#f1f2f5;--kv-sel:#33406a;--kv-grad:radial-gradient(1100px 620px at 100% 0%,#2e3a5c 0%,rgba(46,58,92,0) 62%),radial-gradient(900px 640px at 0% 100%,#352b4e 0%,rgba(53,43,78,0) 60%),#1d2026;color-scheme:dark}}
+html:root[data-theme=dark]{--bg:#1d2026;--card:#2a2d35;--tx:#f1f2f5;--tx2:#a9adb8;--bd:#42454e;--acc:#7ba3f2;--accbg:#26324d;--warn:#f2c14e;--warnbg:#3e3318;--sp:#7ba3f2;--sh:#f07a87;--trace:#f1f2f5;--kv-ink:#f1f2f5;--kv-sel:#33406a;--kv-grad:radial-gradient(1100px 620px at 100% 0%,#2e3a5c 0%,rgba(46,58,92,0) 62%),radial-gradient(900px 640px at 0% 100%,#352b4e 0%,rgba(53,43,78,0) 60%),#1d2026;color-scheme:dark}
+html:root[data-theme=light]{--bg:#f4f5fa;--card:#ffffff;--tx:#23262d;--tx2:#5d6270;--bd:#dfe2ec;--acc:#3366d6;--accbg:#e4ebfb;--warn:#a8700f;--warnbg:#fcf0d4;--sp:#3366d6;--sh:#cf3f50;--trace:#23262d;--kv-ink:#23262d;--kv-sel:#d9e2fb;--kv-grad:radial-gradient(1100px 620px at 100% 0%,#d9def8 0%,rgba(217,222,248,0) 62%),radial-gradient(900px 640px at 0% 100%,#e8dff7 0%,rgba(232,223,247,0) 60%),#f4f5fa;color-scheme:light}
+
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;background:var(--kv-grad)!important;-webkit-font-smoothing:antialiased}
+h1{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--kv-ink)}
+h2{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:700!important;letter-spacing:-.01em!important}
+h3,h4{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:650!important}
+button,input,select,textarea,table,label{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.card{border-radius:18px!important;box-shadow:0 1px 2px rgba(35,38,45,.05),0 10px 28px -16px rgba(51,70,160,.28)}
+::selection{background:var(--kv-sel)}
+</style>
 </head>
 <body>
 <!-- Barra de Anestesia Kevs -->
 <style>
-#kevs-bar{display:flex;align-items:center;gap:10px;margin:0;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));
- background:linear-gradient(180deg,#245782,#12304d);border-bottom:2px solid #c99a3c;box-sizing:border-box;width:100%}
-#kevs-bar a{width:auto!important;max-width:100%;display:inline-flex;align-items:center;gap:8px;color:#f3e7cc;text-decoration:none;font:600 13px/1.2 Cinzel,Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
-#kevs-bar a:hover,#kevs-bar a:focus-visible{color:#ffffff;text-decoration:underline;text-underline-offset:3px}
-#kevs-bar a:focus-visible{outline:2px solid #e3c98e;outline-offset:3px}
-#kevs-bar svg{width:14px!important;height:14px!important;min-width:0!important;max-width:14px!important;flex:none!important;margin:0!important;display:block!important}
+#kevs-bar{display:flex;align-items:center;gap:10px;margin:0;padding:9px 16px;padding-top:calc(9px + env(safe-area-inset-top,0px));
+ background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-sizing:border-box;width:100%;position:relative;
+ border-bottom:1px solid #dfe2ec}
+#kevs-bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#3366d6,#7c5cd0 55%,#cf3f50)}
+#kevs-bar a{width:auto!important;max-width:100%;display:inline-flex;align-items:center;gap:8px;color:#23262d;text-decoration:none;
+ font:700 14px/1.2 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;padding:4px 10px 4px 6px;border-radius:999px}
+#kevs-bar a b{color:#3366d6;font-weight:800}
+#kevs-bar a:hover{background:#eef0f7}
+#kevs-bar a:focus-visible{outline:2px solid #3366d6;outline-offset:2px}
+#kevs-bar svg{width:15px!important;height:15px!important;min-width:0!important;max-width:15px!important;flex:none!important;margin:0!important;display:block!important}
 #kevs-bar,#kevs-bar *{box-sizing:border-box}
+@media (prefers-color-scheme:dark){#kevs-bar{background:rgba(29,32,38,.85);border-bottom-color:#42454e}#kevs-bar a{color:#f1f2f5}#kevs-bar a b{color:#7ba3f2}#kevs-bar a:hover{background:#33363f}}
 </style>
-<nav id="kevs-bar" aria-label="Sitio"><a href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H4m0 0 4-4M4 8l4 4"/></svg>Anestesia Kevs</a></nav>
+<nav id="kevs-bar" aria-label="Sitio"><a href="../../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4"/></svg>Anestesia <b>Kevs</b></a></nav>
 
 <main>
 <h1>EKG en marcapasos y DAI: con y sin imán</h1>

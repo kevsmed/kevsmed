@@ -88,6 +88,25 @@ a.dl:hover{border-color:var(--acc)}a.dl:focus-visible{outline:2px solid var(--ac
 .backlink{display:inline-block;font-size:13px;color:var(--mute);text-decoration:none;margin:0 0 8px}
 .backlink:hover,.backlink:focus-visible{color:var(--acc);text-decoration:underline}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Tema Anestesia Kevs (colores y fuentes) -->
+<style id="kevs-tema">
+html:root{--bg:#f4f5fa;--card:#ffffff;--ink:#23262d;--mute:#5d6270;--line:#dfe2ec;--acc:#3366d6;--onacc:#ffffff;--bad:#cf3f50;--ok:#1f7f63;--warn:#a8700f;--soft:#eef0f7;--kv-ink:#23262d;--kv-sel:#d9e2fb;--kv-grad:radial-gradient(1100px 620px at 100% 0%,#d9def8 0%,rgba(217,222,248,0) 62%),radial-gradient(900px 640px at 0% 100%,#e8dff7 0%,rgba(232,223,247,0) 60%),#f4f5fa;color-scheme:light}
+@media (prefers-color-scheme:dark){html:root:not([data-theme=light]){--bg:#1d2026;--card:#2a2d35;--ink:#f1f2f5;--mute:#a9adb8;--line:#42454e;--acc:#7ba3f2;--onacc:#10203f;--bad:#f07a87;--ok:#4cc79a;--warn:#f2c14e;--soft:#33363f;--kv-ink:#f1f2f5;--kv-sel:#33406a;--kv-grad:radial-gradient(1100px 620px at 100% 0%,#2e3a5c 0%,rgba(46,58,92,0) 62%),radial-gradient(900px 640px at 0% 100%,#352b4e 0%,rgba(53,43,78,0) 60%),#1d2026;color-scheme:dark}}
+html:root[data-theme=dark]{--bg:#1d2026;--card:#2a2d35;--ink:#f1f2f5;--mute:#a9adb8;--line:#42454e;--acc:#7ba3f2;--onacc:#10203f;--bad:#f07a87;--ok:#4cc79a;--warn:#f2c14e;--soft:#33363f;--kv-ink:#f1f2f5;--kv-sel:#33406a;--kv-grad:radial-gradient(1100px 620px at 100% 0%,#2e3a5c 0%,rgba(46,58,92,0) 62%),radial-gradient(900px 640px at 0% 100%,#352b4e 0%,rgba(53,43,78,0) 60%),#1d2026;color-scheme:dark}
+html:root[data-theme=light]{--bg:#f4f5fa;--card:#ffffff;--ink:#23262d;--mute:#5d6270;--line:#dfe2ec;--acc:#3366d6;--onacc:#ffffff;--bad:#cf3f50;--ok:#1f7f63;--warn:#a8700f;--soft:#eef0f7;--kv-ink:#23262d;--kv-sel:#d9e2fb;--kv-grad:radial-gradient(1100px 620px at 100% 0%,#d9def8 0%,rgba(217,222,248,0) 62%),radial-gradient(900px 640px at 0% 100%,#e8dff7 0%,rgba(232,223,247,0) 60%),#f4f5fa;color-scheme:light}
+
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;background:var(--kv-grad)!important;-webkit-font-smoothing:antialiased}
+h1{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--kv-ink)}
+h2{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:700!important;letter-spacing:-.01em!important}
+h3,h4{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:650!important}
+button,input,select,textarea,table,label{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.card{border-radius:18px!important;box-shadow:0 1px 2px rgba(35,38,45,.05),0 10px 28px -16px rgba(51,70,160,.28)}
+::selection{background:var(--kv-sel)}
+legend{font-weight:800!important;color:#9e2a2b!important}
+@media (prefers-color-scheme:dark){legend{color:#f08a8a!important}}
+</style>
 </head>
 <body>
 <main>

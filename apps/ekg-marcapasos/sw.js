@@ -1,5 +1,5 @@
 // Funcionamiento sin señal de esta app. Los datos de la app viven en el navegador, no aquí.
-const CACHE="kevs-ekg-marcapasos-a80b730b22";
+const CACHE="kevs-ekg-marcapasos-46e75170cd";
 const SHELL=["./","index.html"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("kevs-ekg-marcapasos-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

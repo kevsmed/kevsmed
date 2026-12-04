@@ -84,15 +84,8 @@ window.CATALOGO = {
         etiquetas: ["ASRA 2025", "AHA/ACC 2026", "Neuroeje", "Preliminar"],
         autor: "Kevin Graciano",
         fecha: "2026-12"
-      },
-      {
-        nombre: "Anestesia regional y anticoagulación",
-        categoria: "Anestesia regional",
-        descripcion: "Calculadora para anestesia regional en pacientes con anticoagulantes o antiagregantes: veredicto, fichas por fármaco con su regla horaria y mecanismos de la coagulación.",
-        enlace: "https://claude.ai/artifact/J41jJRBzgBCqgGERzJtnYr",
-        etiquetas: ["Anticoagulación", "Neuroeje"],
-        autor: "CGVV"
       }
+
 
       // Ejemplo de una app nueva (borra las barras // del inicio para activarlo):
       // ,{
@@ -120,6 +113,17 @@ window.CATALOGO = {
         descripcion: "Escalas, criterios de alta y hojas de recuperación." }
     ],
     items: [
+      {
+        nombre: "Valoración preanestésica Neuro",
+        categoria: "Valoración preanestésica",
+        descripcion: "Formato completo de consulta preanestésica con examen neurológico, vía aérea, análisis, plan y recomendaciones. Editable y listo para copiar a la historia clínica.",
+        archivo: "plantillas/valoracion-preanestesica-neuro.html",
+        formato: "Web",
+        etiquetas: ["Neuro", "Preanestesia"],
+        autor: "Kevin Graciano",
+        fecha: "2026-12"
+      }
+
       // Ejemplo de una plantilla (borra las barras // del inicio para activarlo):
       // {
       //   nombre: "Hoja de valoración preanestésica",

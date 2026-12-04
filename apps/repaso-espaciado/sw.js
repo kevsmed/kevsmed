@@ -1,5 +1,5 @@
 // Funcionamiento sin señal de esta app. Los datos de la app viven en el navegador, no aquí.
-const CACHE="kevs-repaso-espaciado-46dc6fc3a5";
+const CACHE="kevs-repaso-espaciado-e3d81065cd";
 const SHELL=["./","index.html"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("kevs-repaso-espaciado-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

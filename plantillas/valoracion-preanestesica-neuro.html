@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Valoración preanestésica Neuro · Anestesia Kevs</title>
+<meta name="theme-color" content="#f4f5fa">
+<link rel="icon" href="../favicon.png" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#f4f5fa;--paper:#fff;--paper2:#eef0f7;--line:#dfe2ec;--ink:#23262d;--muted:#5d6270;--blue:#3366d6;--violet:#7c5cd0;--rose:#cf3f50;--green:#1f7f63;--wine:#9e2a2b;
+ --grad:radial-gradient(1100px 620px at 100% 0%,#d9def8 0%,rgba(217,222,248,0) 62%),radial-gradient(900px 640px at 0% 100%,#e8dff7 0%,rgba(232,223,247,0) 60%),#f4f5fa;
+ --shadow:0 1px 2px rgba(35,38,45,.05),0 12px 32px -18px rgba(51,70,160,.32);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1d2026;--paper:#2a2d35;--paper2:#33363f;--line:#42454e;--ink:#f1f2f5;--muted:#a9adb8;--blue:#7ba3f2;--violet:#a993ef;--rose:#f07a87;--green:#4cc79a;--wine:#f08a8a;
+ --grad:radial-gradient(1100px 620px at 100% 0%,#2e3a5c 0%,rgba(46,58,92,0) 62%),radial-gradient(900px 640px at 0% 100%,#352b4e 0%,rgba(53,43,78,0) 60%),#1d2026;--shadow:0 12px 32px -18px rgba(0,0,0,.6);color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--grad);color:var(--ink);font:18px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:26px max(16px,env(safe-area-inset-left)) 60px max(16px,env(safe-area-inset-right))}
+.kick{font:700 13px/1.3 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);margin:0 0 6px}
+h1{font:800 clamp(32px,6vw,52px)/1.02 Inter,sans-serif;letter-spacing:-.03em;margin:0}
+h1 span{color:var(--blue)}
+.sub{color:var(--muted);margin:10px 0 0;max-width:60ch}
+.tools{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px -6px 14px;padding:10px 6px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px/1 Inter,sans-serif;padding:12px 16px;border-radius:999px;cursor:pointer;box-shadow:var(--shadow)}
+.btn.pri{background:#23262d;color:#fff;border-color:#23262d}
+@media (prefers-color-scheme:dark){.btn.pri{background:#f1f2f5;color:#1d2026;border-color:#f1f2f5}}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.st{font:600 14px Inter,sans-serif;color:var(--green)}
+.doc{background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:clamp(18px,4vw,36px);position:relative;outline:none}
+.doc::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--blue),var(--violet) 50%,var(--rose))}
+.doc .ttl{font:800 22px/1.2 Inter,sans-serif;letter-spacing:-.01em;text-align:center;margin:4px 0 18px;text-transform:uppercase}
+.doc h3{font:800 17px/1.3 Inter,sans-serif;color:var(--wine);text-decoration:underline;text-underline-offset:4px;margin:18px 0 4px}
+.doc h4{font:700 16.5px/1.3 Inter,sans-serif;margin:10px 0 2px}
+.doc p{margin:0 0 2px}
+.doc p.sp{margin:0;height:6px;overflow:hidden}
+.note{color:var(--muted);font-size:15px;margin:14px 4px 0}
+@media print{.tools,.note,#kevs-bar{display:none}body{background:#fff}.doc{box-shadow:none}}
+</style></head>
+<body>
+<!-- Barra de Anestesia Kevs -->
+<style>
+#kevs-bar{display:flex;align-items:center;gap:10px;margin:0;padding:9px 16px;padding-top:calc(9px + env(safe-area-inset-top,0px));
+ background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-sizing:border-box;width:100%;position:relative;
+ border-bottom:1px solid #dfe2ec}
+#kevs-bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#3366d6,#7c5cd0 55%,#cf3f50)}
+#kevs-bar a{width:auto!important;max-width:100%;display:inline-flex;align-items:center;gap:8px;color:#23262d;text-decoration:none;
+ font:700 14px/1.2 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;padding:4px 10px 4px 6px;border-radius:999px}
+#kevs-bar a b{color:#3366d6;font-weight:800}
+#kevs-bar a:hover{background:#eef0f7}
+#kevs-bar a:focus-visible{outline:2px solid #3366d6;outline-offset:2px}
+#kevs-bar svg{width:15px!important;height:15px!important;min-width:0!important;max-width:15px!important;flex:none!important;margin:0!important;display:block!important}
+#kevs-bar,#kevs-bar *{box-sizing:border-box}
+@media (prefers-color-scheme:dark){#kevs-bar{background:rgba(29,32,38,.85);border-bottom-color:#42454e}#kevs-bar a{color:#f1f2f5}#kevs-bar a b{color:#7ba3f2}#kevs-bar a:hover{background:#33363f}}
+</style>
+<nav id="kevs-bar" aria-label="Sitio"><a href="../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4"/></svg>Anestesia <b>Kevs</b></a></nav>
+
+<div class="wrap">
+ <p class="kick">Plantilla · Valoración preanestésica</p>
+ <h1>Valoración preanestésica <span>Neuro</span></h1>
+ <p class="sub">Formato de consulta preanestésica con examen neurológico. Puedes escribir sobre la plantilla y luego copiarla a la historia clínica: nada se guarda ni se envía.</p>
+ <div class="tools">
+  <button class="btn pri" type="button" id="copy">Copiar texto</button>
+  <button class="btn" type="button" id="txt">Descargar .txt</button>
+  <button class="btn" type="button" id="print">Imprimir</button>
+  <button class="btn" type="button" id="reset">Restaurar original</button>
+  <span class="st" id="st" role="status"></span>
+ </div>
+ <article class="doc" id="doc" contenteditable="true" spellcheck="true" aria-label="Plantilla editable">
+  <p class="ttl">Valoración preanestésica</p>
+<h3>Identificación:</h3>
+<p>Nombre: ; m/f de XX años de edad, residente en: ; vive con: ; ocupación: ; estado civil: ; hijos: ; religión: ; lateralidad: .</p>
+<p>Acompañante:</p>
+<p class="sp"><br></p>
+<h3>Cirugía programada:</h3>
+<p class="sp"><br></p>
+<h3>Diagnósticos</h3>
+<p class="sp"><br></p>
+<h3>Tratamiento actual:</h3>
+<p>No usa antiagregantes ni anticoagulantes.</p>
+<p class="sp"><br></p>
+<h3>Antecedentes personales</h3>
+<h4>Patológicos</h4>
+<h4>Quirúrgicos</h4>
+<h4>Anestésicos</h4>
+<h4>Farmacológicos</h4>
+<h4>Herbales o naturistas:</h4>
+<h4>Toxicológicos</h4>
+<h4>Alérgicos</h4>
+<h4>Hospitalizaciones / UCI-UCE</h4>
+<h4>Familiares</h4>
+<p>Niega Hipertermia maligna</p>
+<p>Niega Pseudocolinesterasa</p>
+<h4>Ginecológicos --&gt; ¿posibilidad de estar en embarazo?</h4>
+<p class="sp"><br></p>
+<h3>Subjetivo:</h3>
+<p>Independiente para su ABC básico y avanzado</p>
+<p>METs &gt;4</p>
+<p>Niega pérdida de peso</p>
+<p>Acompañante y paciente niegan deterioro cognitivo, convulsiones, o alteraciones del sensorio</p>
+<p>Niega dolor torácico, ortopnea, bendopnea, disnea paroxística nocturna, edema de miembros inferiores, palpitaciones o sangrados.</p>
+<p>Niega síncope, mareos, o perdida del tono postural.</p>
+<p>Niega disnea, disfonía, ronquera, ronquidos, apneas o síntomas respiratorios en los últimos 15 días</p>
+<p>Niega sintomas gastrointestinales, genitourinarios o presencia de fiebre.</p>
+<p class="sp"><br></p>
+<h3>Examen físico</h3>
+<h4>Aspecto general:</h4>
+<p>Encuentro paciente sentado/comiendo/etc...</p>
+<h4>Signos vitales</h4>
+<p>Presión arterial: ; Frecuencia cardiaca: ; Frecuencia respiratoria: ; Saturación de O2: ; Temperatura: .</p>
+<h4>Antropometría</h4>
+<p>Talla: ; Peso real: ; IMC: .</p>
+<h4>Evaluación sistemática:</h4>
+<h4>Evaluación de la vía aérea:</h4>
+<p>Cara = sin evidencia de trauma, deformidades o cirugías faciales, con/sin barba</p>
+<p>Cavidad oral = Mallampati II, piezas dentales sin alteracion, sin protesis</p>
+<p>Movilidad mandibular = ULBT I, apertura oral &gt;3 cm, protrusión mandibular adecuada, sin micrognatia</p>
+<p>Movilidad cervical = Bellhouse-Doré I, DTM &gt;6 cm; DM o SFR (Signo del predicador)?</p>
+<h4>Cabeza y cuello:</h4>
+<p>Longitud y diámetro cervical adecuado</p>
+<p>Sin masas cervicales</p>
+<p>Sin rigidez de nuca</p>
+<h4>Cardiovascular:</h4>
+<p>Ruidos cardíacos rítmicos, sin disociación latido pulso o presencia de latidos ectópicos, sin soplos cardíacos, o carotídeos ni ingurgitación yugular o edema periférico.</p>
+<h4>Respiratorio:</h4>
+<p>Murmullo vesicular conservados, sin sibilancias, crépitos, u otros ruidos patológicos sobreagregados.</p>
+<h4>Neurológico:</h4>
+<p>Consciente, orientado en las 3 esferas, Glasgow 15/15</p>
+<p>Funciones cognitivas superiores conservadas</p>
+<p>Sin deficit neurológico motor o sensitivo --&gt; Con déficit M y/o S en extremidad XX</p>
+<p>Marcha sin alteraciones</p>
+<p>Pares craneales sin alteraciones</p>
+<p class="sp"><br></p>
+<h3>Paraclínicos</h3>
+<p class="sp"><br></p>
+<h3>Ayudas diagnósticas</h3>
+<p class="sp"><br></p>
+<h3>Analisis</h3>
+<p>M/F de XX años de edad,</p>
+<p>hospitalizado bajo diagnóstico de XX, quien se encuentra programado para XX.</p>
+<p>ASA XX, con ADECUADA/INADECUADA Clase funcional, METS &gt;4; NYHA XX; FRAGIL/NO FRAGIL (justificar),</p>
+<p>con/sin antecedentes de XX,</p>
+<p>con/sin alteraciones cardiovasculares o respiratorios, con/sin compromiso neurológico.</p>
+<p>con/sin predictores de vía aérea difícil,</p>
+<p>Actualmente en tratamiento con XX (suspender?).</p>
+<p>Riesgo quirúrgico bajo/intermedio/alto;</p>
+<p>Riesgo de sangrado bajo/intermedio/alto.</p>
+<p>Se conversa con el paciente y su acompañante lo relacionado al formato de consentimiento informado, y se entrega para lectura y diligenciamiento a XX, con la indicación de retornarlo a la jefe de enfermería una vez diligenciado. Refieren entender y aceptar las conductas a tomar.</p>
+<p class="sp"><br></p>
+<h3>Plan</h3>
+<p>Aval por anestesia</p>
+<p>Ayuno preoperatorio: 2 horas para liquidos claros; &gt;8 horas para solidos.</p>
+<p>Se solicita XX</p>
+<p>Suspender XX</p>
+<p>Reserva de hemoderivados</p>
+<p>Reserva de UCI/UCE</p>
+<p>Premedicar con 1g de acetaminofén VO</p>
+<p>Tomar glucometría en preparación</p>
+<p>Recuperar consentimiento informado</p>
+<p>Tener acompañante en el postoperatorio</p>
+<p>Avisar cambios, gracias!</p>
+<p class="sp"><br></p>
+<h3>Recomendaciones</h3>
+<p>Se conversa con el paciente y su acompañante sobre los beneficios, riesgos, procedimientos y complicaciones asociados a la anestesia general tales como: efectos adversos a medicamentos, lesión de vía aérea, laringosespasmo, broncoespasmo, nauseas y vomito, alergias, shock anafiláctico, IAM, ACV, alteración de la presión arterial, de la oxigenación, de la ventilación y del ritmo cardiaco, sangrado, infección, reintervención, dolor, complicaciones del monitoreo invasivo pertinente, traslado a unidades de alta dependencia, complicaciones mayores y muerte.</p>
+<p class="sp"><br></p>
+<p>* Valorado por Dr Kevin A. Graciano Mejía, residente de Anestesiología UPB</p>
+<p class="sp"><br></p>
+<p>Paciente CON voluntad anticipada notariada, no desea reanimación cardiopulmonar ni medidas avanzadas de soporte vital que prolonguen la vida de forma artificial. ?????????????</p>
+ </article>
+ <p class="note">No incluyas datos que identifiquen al paciente en dispositivos compartidos. Kevin Graciano · Anestesia Kevs.</p>
+</div>
+<script>
+(function(){
+var doc=document.getElementById("doc"),orig=doc.innerHTML,st=document.getElementById("st");
+function text(){var out=[];doc.querySelectorAll(".ttl,h3,h4,p").forEach(function(n){out.push(n.classList.contains("sp")?"":n.innerText.replace(/\n+$/,""))});return out.join("\n").replace(/\n{3,}/g,"\n\n").trim()+"\n"}
+function say(m){st.textContent=m;setTimeout(function(){st.textContent=""},2500)}
+document.getElementById("copy").onclick=function(){var t=text();
+ function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");say("Copiado.")}catch(e){say("No se pudo copiar.")}a.remove()}
+ try{navigator.clipboard.writeText(t).then(function(){say("Copiado.")},fb)}catch(e){fb()}};
+document.getElementById("txt").onclick=function(){var b=new Blob([text()],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Valoracion_preanestesica_neuro.txt";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+document.getElementById("print").onclick=function(){window.print()};
+document.getElementById("reset").onclick=function(){doc.innerHTML=orig;say("Plantilla restaurada.")};
+})();
+</script>
+</body></html>
